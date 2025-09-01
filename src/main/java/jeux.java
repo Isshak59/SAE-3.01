@@ -1,3 +1,5 @@
+package main.java;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -8,37 +10,34 @@ public class jeux {
         boolean encours = false;
         afficherMenu("ressource/image.csv");
         while (encours) {
-            
+
         }
 
     }
-
 
     public static void afficherCSV(String cheminFichier) {
         try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
-        String ligne;
-        while ((ligne = br.readLine()) != null) {
-        String[] valeurs = ligne.split(","); 
-        for (String val : valeurs) {
-        System.out.print(val + "\t"); 
-        }
-        System.out.println(); 
-        }
-        } 
-        catch (IOException e) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                String[] valeurs = ligne.split(",");
+                for (String val : valeurs) {
+                    System.out.print(val + "\t");
+                }
+                System.out.println();
+            }
+        } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
         }
     }
-    public static void afficherLigne(){
+
+    public static void afficherLigne() {
         System.out.println("---------------------------------------------------------------------------");
     }
 
-
-
-    public static void afficherMenu(String cheminDuFichier){
+    public static void afficherMenu(String cheminDuFichier) {
         clearTerminale();
         afficherCSV(cheminDuFichier);
-        
+
         afficherLigne();
         System.out.println("                      1. Nouvelle Partie");
         System.out.println("                      2. Charger partie");
@@ -47,8 +46,9 @@ public class jeux {
         afficherLigne();
 
     }
-    public static void clearTerminale(){
-        for(int i=0;i<50;i++){
+
+    public static void clearTerminale() {
+        for (int i = 0; i < 50; i++) {
             System.out.println();
         }
     }

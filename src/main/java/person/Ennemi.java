@@ -1,0 +1,25 @@
+package main.java.person;
+
+public class Ennemi extends Personnage {
+    private String type; // les aventuriers genre guerrier , soigneur , tank et le reste je sais pas 
+
+    // Constructeur qui utilise le constructeur de Personnage
+    public Ennemi(String type, int hpmax, int niveau, STAT statistique) {
+        super(hpmax, niveau, statistique); 
+        this.type = type;
+    }
+
+    // Getter et Setter du type d'ennemi
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    /*c'est vraiment l'ennemi basique. faudra ajouter d'autres truc mais ça sera plus la gestion des attaques et des sorts je sais pas
+    
+    */
+   
+}

@@ -57,6 +57,11 @@ public class Person {
         return experience;
     }
 
+    /**
+     * Sets the experience points for the character and checks for level up.
+     * 
+     * @param experience The amount of experience to set.
+     */
     public void setExperience(float experience) {
         this.experience = experience;
         if (this.experience >= this.niveau) {

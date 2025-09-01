@@ -1,4 +1,4 @@
-# Sprint X
+# Sprint 0
 
 Scrum Master : Jules Neuville
 
@@ -15,7 +15,7 @@ Donnez ici la liste des histoires utilisateurs que vous vous engagez à terminer
 
 ### Sur quoi avons nous butté ?
 Lister ici tout ce qui s'est parfaitement bien passé et ce qui n'a pas été parfait.
-* Qu'est ce qu'il s'est parfaitement bien passé pendant le sprint (démo, rétro, organisation, répartition des US, répartition des taches, prédictibilité, technique, git, java, ide, etc.
+* Qu'est ce qu'il s'est parfaitement bien passé pendant le sprint (démo, rétro, organisation, répartition des US, répartition des taches, prédictibilité, technique, git, java, ide, etc.)
 * Qu’est-ce qui m'a irrité ? dérangé ?
 
 ### PDCA

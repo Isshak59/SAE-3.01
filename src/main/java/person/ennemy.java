@@ -1,10 +1,10 @@
 package main.java.person;
 
-public class Ennemi extends Personnage {
+public class Ennemy extends Person {
     private String type; // les aventuriers genre guerrier , soigneur , tank et le reste je sais pas 
 
     // Constructeur qui utilise le constructeur de Personnage
-    public Ennemi(String type, int hpmax, int niveau, STAT statistique) {
+    public Ennemi(String type, int hpmax, int niveau, Stats statistique) {
         super(hpmax, niveau, statistique); 
         this.type = type;
     }

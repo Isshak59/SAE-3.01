@@ -38,6 +38,12 @@ public class Stats {
                 damage, health, defense, dodge_chance);
     }
 
+    /**
+     * Creates a copy of the current Stats object.
+     * 
+     * @return (Stats): A new Stats object with the same values as the current
+     *         object.
+     */
     public Stats copy() {
         return new Stats(damage, health, defense, dodge_chance, drop_luck);
     }
@@ -60,5 +66,23 @@ public class Stats {
 
     public void setDefense(float defense) {
         this.defense = defense;
+    }
+
+    /**
+     * Adding stats to a user when he levels up
+     * This method increases the stats by the given amounts.
+     * 
+     * @param damage       (float): Number of damage to add to the stats
+     * @param health       (float): Number of health to add to the stats
+     * @param defense      (float): Number of defense to add to the stats
+     * @param dodge_chance (float): Number of dodge chance to add to the stats
+     * @param drop_luck    (float): Number of drop luck to add to the stats
+     */
+    public void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
+        this.damage += damage;
+        this.health += health;
+        this.defense += defense;
+        this.dodge_chance += dodge_chance;
+        this.drop_luck += drop_luck;
     }
 }

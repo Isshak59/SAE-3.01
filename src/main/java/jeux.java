@@ -8,7 +8,7 @@ public class jeux {
 
     public static void main(String[] args) {
         boolean encours = false;
-        afficherMenu("ressource/image.csv");
+        afficherMenu("ressources/image.csv");
         while (encours) {
 
         }

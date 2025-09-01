@@ -3,14 +3,30 @@ package main.java;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import main.java.utils.io;
 
 public class jeux {
 
     public static void main(String[] args) {
-        boolean encours = false;
+        boolean encours = true;
         afficherMenu("ressources/image.csv");
+        java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
         while (encours) {
-
+            int choix = io.readInt(possibilitiesList);
+            if (choix==1) {
+                System.out.println("Vous avez choisi de commencer une nouvelle partie.");
+            }
+            else if (choix == 2) {
+                System.out.println("Vous avez choisi de charger une partie.");
+            }
+            else if (choix == 3) {
+                System.out.println("Vous avez choisi de sauvegarder une partie.");
+            }
+            else if (choix == 4) {
+                System.out.println("Vous avez choisi de quitter.");
+            }
+            encours = false;
         }
 
     }

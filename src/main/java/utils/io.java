@@ -1,20 +1,24 @@
 package main.java.utils;
 
+import java.util.List;
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class io {
-    public String readString(String[] possibilities) {
+    private static final Scanner in = new Scanner(System.in);
+
+    public static String readString(String[] possibilities) {
         String choice = readString();
         while (!arrayIncludes(possibilities, choice)) {
-            System.out.println("Choix invalide! Pour rappel, voici les possibilitées : " + possibilities.toString());
+            System.out.println("Choix invalide! Pour rappel, voici les possibilitées : " + Arrays.toString(possibilities));
             choice = readString();
         }
 
         return choice;
     }
 
-    public String readString() {
-        try (Scanner in = new Scanner(System.in)) {
+    public static String readString() {
+        try {
             String choice = in.nextLine();
             return choice;
         } catch (Exception e) {
@@ -23,17 +27,19 @@ public class io {
         }
     }
 
-    public int readInt() {
-        try (Scanner in = new Scanner(System.in)) {
+    public static int readInt() {
+        try {
             int choice = in.nextInt();
+            in.nextLine(); // consume newline
             return choice;
         } catch (Exception e) {
             System.out.println("Il y avait une erreur : " + e.getMessage());
+            in.nextLine(); // clear invalid input
             return -1;
         }
     }
 
-    public int readInt(int[] possibilities) {
+    public static int readInt(List<Integer> possibilities) {
         int choice = readInt();
 
         while (!arrayIncludes(possibilities, choice)) {
@@ -44,9 +50,9 @@ public class io {
         return choice;
     }
 
-    private boolean arrayIncludes(int[] possibilities, int i) {
+    private static boolean arrayIncludes(List<Integer> possibilities, int i) {
         for (int j : possibilities) {
-            if (j==i) {
+            if (j == i) {
                 return true;
             }
         }
@@ -54,7 +60,7 @@ public class io {
         return false;
     }
 
-    private boolean arrayIncludes(String[] possibilities, String i) {
+    private static boolean arrayIncludes(String[] possibilities, String i) {
         for (String j : possibilities) {
             if (j.equals(i)) {
                 return true;

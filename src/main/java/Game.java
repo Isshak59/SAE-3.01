@@ -1,5 +1,7 @@
 package main.java;
 
+import java.util.List;
+
 import main.java.ennemies.Knight;
 import main.java.person.Enemy;
 import main.java.person.Person;
@@ -45,20 +47,34 @@ public class Game {
     }
 
     static void combat(Person player, Wave wave) {
-        io.clearTerminal();        
-        while (!wave.estTerminee()){
-            Enemy enemy = wave.prochainEnnemi();
-            
-            
-            while (enemy.isAlive()) {
-                System.out.println("        === Combat ===");
-                enemy.afficher();
-                menuInCombat(player, enemy);
+        io.clearTerminal();
+        while (!wave.estTerminee()) {
+            List<Enemy> enemies = wave.prochainEnnemi();
+            if (enemies.size() > 1) {
+                System.out.println("Plusieurs ennemis arrivent !");
+                // for (Enemy enemy : enemies) {
+
+                // while (enemy.isAlive()) {
+                // System.out.println(" === Combat ===");
+                // enemy.afficher();
+                // menuInCombat(player, enemy);
+                // }
+                // }
+                io.printMultiEnemies(enemies);
+                menuInCombat(player, enemies);
+            } else {
+
+                Enemy enemy = enemies.get(0);
+                while (enemy.isAlive()) {
+                    System.out.println("        === Combat ===");
+                    enemy.afficher();
+                    menuInCombat(player, enemies);
+                }
             }
         }
     }
 
-    static void menuInCombat(Person player, Enemy enemy) {
+    static void menuInCombat(Person player, List<Enemy> enemy) {
         io.printLine();
         System.out.println("=== Menu de Combat ===");
         System.out.println(" 1. Attaquer");
@@ -74,7 +90,12 @@ public class Game {
 
         switch (combatChoice) {
             case 1:
-                player.attack(enemy);
+                if (enemy.size() > 1) {
+                    System.out.println("Plusieurs ennemis détectés ! mais vsy on les attaques pas j'ai la flemme");
+                    return;
+                }
+                Enemy enemyTarget = enemy.get(0);
+                player.attack(enemyTarget);
                 try {
                     Thread.sleep(1000);
                 } catch (Exception e) {

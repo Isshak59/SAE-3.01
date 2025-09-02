@@ -79,16 +79,7 @@ public class Main {
                     testPerson2.heal(20);
                     System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     break;
-                case 7:
-                    System.out.println("Vous avez choisi de passer à la vague d'ennemis.");
-                    Wave wave = new Wave(5);
-                    while (!wave.estTerminee()) {
-                        wave.afficherEtat();
-                        Enemy e = wave.prochainEnnemi();
-                        e.afficher();
-                        System.out.println(e);
-                    }
-                    break;
+
                 case 8:
                     System.out.println("Vous allez faire un choix:");
                     try {
@@ -106,14 +97,15 @@ public class Main {
 
                 case 9:
                     System.out.println("test sort");
-                    
+
                     // Créons le sort Frostbite
                     Spell frostbite = new Spell(SpellType.FROSTBITE);
 
                     // Pour simplifier, on met testPerson2 dans une liste d'ennemis
                     java.util.List<Enemy> targets = new java.util.ArrayList<>();
                     // On doit caster Frostbite sur un Enemy, mais testPerson2 est un Person
-                    // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort directement sur HP
+                    // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort
+                    // directement sur HP
                     Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5));
                     targets.add(enemyTarget);
 

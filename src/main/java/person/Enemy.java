@@ -43,6 +43,10 @@ public abstract class Enemy extends Person {
                 "\n==============\n";
     }
 
+    public String getAsciiContent() {
+        return io.readFile(asciiPath);
+    }
+
     /**
      * Affiche l'ennemi avec son Ascii Art
      */

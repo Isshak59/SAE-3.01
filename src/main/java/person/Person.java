@@ -1,8 +1,6 @@
 package main.java.person;
 
-import java.lang.Math;
-
-import main.java.utils.io;
+import main.java.utils.Dice;
 
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
@@ -10,7 +8,9 @@ public class Person {
     private final double LEVELUP_DEFENSE = 3.0;
     private final double LEVELUP_DODGE_CHANCE = 1.0;
     private final double LEVELUP_DROP_LUCK = 0.5;
-    
+    private final double HEAL_PERCENTAGE = 0.2;
+
+    private String name;
     private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
     private float hpmax;
     private float hpactuel;
@@ -20,12 +20,17 @@ public class Person {
     private int healCooldown;
     private int lastHealWave = 0;
 
-    public Person(int hpmax, int niveau, Stats statistique) {
+    public Person(String name, int hpmax, int niveau, Stats statistique) {
         this.hpmax = hpmax;
         this.hpactuel = hpmax;
         this.niveau = niveau;
         this.experience = 0;
         this.statistique = statistique;
+        this.healCooldown = 3; // Cooldown de 3 vagues avant de pouvoir se soigner à nouveau
+    }
+
+    public String getName() {
+        return name;
     }
 
     public boolean isAlive() {
@@ -104,7 +109,7 @@ public class Person {
      * @param target The target to attack.
      */
     public void attack(Person target) {
-        double damage = this.statistique.getDamage();
+        double damage = this.statistique.getDamage() + Dice.roll(12);
         System.out.println("A pris " + damage + " de dégâts");
         target.takeDamage(damage);
     }
@@ -126,9 +131,9 @@ public class Person {
      * Ce heal ne prends pas en compte le cooldown
      * @param amount
      */
-    public void heal(int amount) {
-        System.out.println("soin");
-        this.hpactuel += amount;
+    public void heal() {
+        int amount = (int) (hpmax * HEAL_PERCENTAGE);
+        hpactuel += amount;
         if (hpactuel > hpmax) {
             hpactuel = hpmax;
         }
@@ -140,53 +145,11 @@ public class Person {
      * @param currentWave
      * @param healAmount
      */
-    public void heal(int currentWave, int healAmount){
+    public void heal(int currentWave) {
         if(currentWave >= lastHealWave + healCooldown) {
-            heal(healAmount);
+            heal();
             lastHealWave = currentWave;
-            System.out.println("Soig de " + healAmount + " PV !");
-        }
-    }
-
-    public void doSomething(Person other){
-        
-        io.printLine();
-        System.out.println(" 1. Attaquer");
-        System.out.println(" 2. Se soigner");
-        io.printLine();
-
-        java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2));
-
-        
-        int choiceUser = io.readInt(possibilitiesList);
-        // System.out.println("DEBUG choiceUser = " + choiceUser);
-        
-        switch (choiceUser){
-            case 1:
-                this.attack(other);
-                System.out.println("Person2 current health: " + other.getHpactuel());
-                try{
-                    Thread.sleep(1000);
-                }
-                catch(Exception e){
-                    System.err.println(e);
-                }
-                break;
-            case 2:
-                this.heal(20);
-                System.out.println("Person2 current health: " + this.getHpactuel());
-                try{
-                    Thread.sleep(1000);
-                }
-                catch(Exception e){
-                    System.err.println(e);
-                }
-                break;
-            /* default:
-                System.out.println("Choix invalide. Veuillez réessayer.");
-                
-                break; */
+            System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");
         }
     }
 }

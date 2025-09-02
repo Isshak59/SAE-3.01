@@ -13,7 +13,7 @@ public class Boss extends Person {
     private List<Spell> spells = new ArrayList<Spell>();
 
     Boss(int hpmax, int niveau, Stats statistique) {
-        super(hpmax, niveau, statistique);
+        super("BOSS [WIP AUTORISER L'USER DE METTRE LE SIEN]", hpmax, niveau, statistique);
     }
 
     public Stats getStatistique() {

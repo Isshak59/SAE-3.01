@@ -72,7 +72,6 @@ public class Game {
                         e.afficher();
                         System.out.println(e);
                         termine = wave.estTerminee();
-
                     }
                     break;
                 default:

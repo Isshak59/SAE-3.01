@@ -24,7 +24,7 @@ public class Person {
         this.hpmax = hpmax;
         this.hp = hpmax;
         this.niveau = niveau;
-        this.experience = (niveau*(niveau+10))/2;
+        this.experience = (niveau * (niveau + 10)) / 2;
         this.statistique = statistique;
         this.healCooldown = 3; // Cooldown de 3 vagues avant de pouvoir se soigner à nouveau
     }
@@ -62,7 +62,7 @@ public class Person {
     }
 
     public int getNiveau() {
-        return niveau;
+        return this.niveau;
     }
 
     public void setNiveau(int niveau) {
@@ -70,7 +70,7 @@ public class Person {
     }
 
     public double getExperience() {
-        return experience;
+        return this.experience;
     }
 
     /**

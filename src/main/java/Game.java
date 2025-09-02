@@ -139,8 +139,8 @@ public class Game {
                 System.out.println("Vous avez vaincu l'ennemi !");
                 // Join le vec pour avoir les name sur une ligne join par virgule
                 String enemyNames = enemies.size() > 1
-                        ? String.join(", ", enemies.stream().map(Enemy::getName).toList())
-                        : enemies.get(0).getName();
+                        ? String.join(", ", enemies.stream().map(Enemy::getType).toList())
+                        : enemies.get(0).getType();
                 System.out.println("Ennemis vaincus : " + enemyNames);
                 // fais le total des xp des enemies via map
                 System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +

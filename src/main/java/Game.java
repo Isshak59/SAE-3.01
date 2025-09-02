@@ -16,12 +16,34 @@ public class Game {
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
+        
+        
+        
         while (running) {
             int choice = io.readInt(possibilitiesList);
 
             switch (choice) {
                 case 1:
+                    io.clearTerminal();
                     System.out.println("Vous avez choisi de commencer une nouvelle partie.");
+                    try{
+                        Thread.sleep(1000);
+                    }
+                    catch(Exception e){
+                        System.err.println(e);
+                    }
+                    io.clearTerminal();
+
+                    Story.afficheStory();
+                    try{
+                        Thread.sleep(5000);
+                    }
+                    catch(Exception e){
+                        System.err.println(e);
+                    }
+                    
+                    io.clearTerminal();
+                    
                     break;
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");

@@ -113,4 +113,12 @@ public class Person {
             this.alive = false;
         }
     }
+
+    public void heal(int amount) {
+        this.hpactuel += amount;
+        if (hpactuel > hpmax) {
+            hpactuel = hpmax;
+        }
+        System.out.println("Votre potion de soins vous a restauré " + amount + " PV !");
+    }
 }

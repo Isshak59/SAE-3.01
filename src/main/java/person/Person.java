@@ -24,7 +24,7 @@ public class Person {
         this.hpmax = hpmax;
         this.hp = hpmax;
         this.niveau = niveau;
-        this.experience = 0;
+        this.experience = (niveau*(niveau+10))/2;
         this.statistique = statistique;
         this.healCooldown = 3; // Cooldown de 3 vagues avant de pouvoir se soigner à nouveau
     }

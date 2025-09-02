@@ -13,12 +13,4 @@ public class Knight extends Enemy {
         super.afficher();
         System.out.println("Je suis un chevalier !");
     }
-
-    public void act(int currentWave, Person target) {
-        if (getHpactuel() < getHpmax() * 0.4){
-            heal(currentWave, 20);
-        } else {
-            attack(target);
-        }
-    }
 }

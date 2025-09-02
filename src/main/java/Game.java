@@ -28,13 +28,14 @@ public class Game {
 
         int gameChoice = io.readInt(possibilitiesList);
         
+        Wave wave = new Wave((int) (Math.random() * 5));
+        
         switch (gameChoice) {
             case 1:
-                Wave wave = new Wave((int) (Math.random() * 5));
                 combat(player, wave);
                 break;
             case 2:
-                player.heal(gameChoice, gameChoice);
+                player.heal(wave.getWave());
                 break;
             case 3:
                 System.exit(0);

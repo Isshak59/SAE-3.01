@@ -15,8 +15,8 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
 
-        Person testPerson = new Person(100, 1, new Stats(4, 100, 5, 0.1, 0.5));
-        Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
+        Person testPerson = new Person("TestPerson", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+        Person testPerson2 = new Person("TestPerson2", 80, 1, new Stats(8, 80, 3, 0.2, 0.3));
 
         while (running) {
             printMenu("ressources/image.csv");

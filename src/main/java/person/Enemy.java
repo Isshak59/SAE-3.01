@@ -7,14 +7,14 @@ public abstract class Enemy extends Person {
     private String asciiPath; // Le chemin vers le fichier ASCII de l'ennemi
 
     // Constructeur qui utilise le constructeur de Personnage
-    public Enemy(String type, int hpmax, int niveau, Stats statistique, String asciiPath) {
-        super(hpmax, niveau, statistique);
+    public Enemy(String type, int hpmax, int niveau, Stats statistiques, String asciiPath) {
+        super(type.toUpperCase(), hpmax, niveau, statistiques);
         this.type = type;
         this.asciiPath = asciiPath;
     }
 
-    public Enemy(String type, int hpmax, int niveau, Stats statistique) {
-        this(type, hpmax, niveau, statistique, "ressources/enemies/" + type + ".txt");
+    public Enemy(String type, int hpmax, int niveau, Stats statistiques) {
+        this(type, hpmax, niveau, statistiques, "ressources/enemies/" + type + ".txt");
     }
 
     // Getter et Setter du type d'ennemi
@@ -48,6 +48,14 @@ public abstract class Enemy extends Person {
      */
     public void afficher() {
         io.printTXT(this.asciiPath);
+    }
+
+    public void act(int currentWave, Person target) {
+        if (getHpactuel() < getHpmax() * 0.4){
+            heal(currentWave);
+        } else {
+            attack(target);
+        }
     }
 
 }

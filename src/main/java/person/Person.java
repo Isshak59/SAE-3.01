@@ -1,5 +1,4 @@
 package main.java.person;
-import java.lang.Math
 
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;

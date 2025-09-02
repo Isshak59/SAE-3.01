@@ -10,33 +10,48 @@ public class Game {
         boolean running = true;
         printMenu("ressources/image.csv");
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
         // testPerson is like a player and testPerson2 can be interpret as a
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
         while (running) {
             int choice = io.readInt(possibilitiesList);
-            if (choice == 1) {
-                System.out.println("Vous avez choisi de commencer une nouvelle partie.");
-            } else if (choice == 2) {
-                System.out.println("Vous avez choisi de charger une partie.");
-            } else if (choice == 3) {
-                System.out.println("Vous avez choisi de sauvegarder une partie.");
-            } else if (choice == 4) {
-                System.out.println("Vous avez choisi de quitter.");
-            } else if (choice == 5) {
-                System.out.println("Person give damage to person2");
-                testPerson.attack(testPerson2);
-                System.out.println("Person2 current health: " + testPerson2.getStatistique().getHealth());
-                if (!testPerson2.isAlive()) {
-                    System.out.println("Person2 is dead.");
-                }
 
+            switch (choice) {
+                case 1:
+                    System.out.println("Vous avez choisi de commencer une nouvelle partie.");
+                    break;
+                case 2:
+                    System.out.println("Vous avez choisi de charger une partie.");
+                    break;
+                case 3:
+                    System.out.println("Vous avez choisi de sauvegarder une partie.");
+                    break;
+                case 4:
+                    System.out.println("Vous avez choisi de quitter.");
+                    break;
+                case 5:
+                    System.out.println("Person give damage to person2");
+                    testPerson.attack(testPerson2);
+                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
+                    if (!testPerson2.isAlive()) {
+                        System.out.println("Person2 is dead.");
+                    }
+                    break;
+                case 6:
+                    System.out.println("Heal the person2");
+                    testPerson2.heal(20);
+                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
+                    break;
+                default:
+                    System.out.println("Choix invalide. Veuillez réessayer.");
+                    break;
             }
+
+            // Optional: Uncomment to stop the loop
             // running = false;
         }
-
     }
 
     public static void printMenu(String cheminDuFichier) {

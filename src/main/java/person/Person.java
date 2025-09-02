@@ -121,6 +121,11 @@ public class Person {
         }
     }
 
+    /**
+     * NE PAS UTILISER CE HEAL
+     * Ce heal ne prends pas en compte le cooldown
+     * @param amount
+     */
     public void heal(int amount) {
         System.out.println("soin");
         this.hpactuel += amount;
@@ -129,11 +134,17 @@ public class Person {
         }
     }
 
+    /**
+     * UTILISE CE HEAL ET PAS L'AUTRE
+     * Ce heal prends en compte le cooldown
+     * @param currentWave
+     * @param healAmount
+     */
     public void heal(int currentWave, int healAmount){
         if(currentWave >= lastHealWave + healCooldown) {
             heal(healAmount);
             lastHealWave = currentWave;
-            System.out.println("Le chevalier vient de se soigné de " + healAmount + " PV !");
+            System.out.println("Soig de " + healAmount + " PV !");
         }
     }
 

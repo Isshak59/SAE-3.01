@@ -34,7 +34,7 @@ public class Game {
                 combat(player, wave);
                 break;
             case 2:
-
+                player.heal(gameChoice, gameChoice);
                 break;
             case 3:
                 System.exit(0);

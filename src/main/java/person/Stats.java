@@ -2,13 +2,13 @@ package main.java.person;
 import java.lang.Math;
 
 public class Stats {
-    private double damage;
+    private float damage;
     private double health;
     private double defense;
     private double dodge_chance;
     private double drop_luck;
 
-    public Stats(double damage, double health, double defense, double dodge_chance, double drop_luck) {
+    public Stats(float damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage = damage;
         this.health = health;
         this.defense = defense;
@@ -17,7 +17,7 @@ public class Stats {
         this.drop_luck = drop_luck;
     }
 
-    public double getDamage() {
+    public float getDamage() {
         return damage;
     }
 

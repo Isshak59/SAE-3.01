@@ -1,5 +1,7 @@
 package main.java;
 
+
+
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
@@ -53,6 +55,7 @@ public class Game {
                         Enemy e = wave.prochainEnnemi();
                         System.out.println(e);
                         termine = wave.estTerminee();
+                        
                     }
                     break;
                 default:

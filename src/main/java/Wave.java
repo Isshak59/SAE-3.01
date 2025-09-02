@@ -12,14 +12,14 @@ public class Wave {
     private final List<Enemy> ennemisList = new ArrayList<>();
     private List<Enemy> enemies;
     private int indexCourant; // pour suivre quel ennemi vient ensuite
-    public static int numeroVague = 0;
+    public static int wave = 0;
 
     public Wave(int nombreEnnemis) {
         ennemisList.add(new Knight(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Boot(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Magician(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         indexCourant = 0;
-        numeroVague++;
+        wave++;
 
         for (int i = 0; i < nombreEnnemis; i++) {
             Enemy enemy = ennemisList.get((int) (Math.random() * ennemisList.size()));
@@ -67,5 +67,9 @@ public class Wave {
 
     public void afficherEtat() {
         System.out.println("Ennemis restants : " + (enemies.size() - indexCourant));
+    }
+
+    public int getWave(){
+        return wave;
     }
 }

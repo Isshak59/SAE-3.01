@@ -1,7 +1,5 @@
 package main.java;
 
-
-
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
@@ -18,9 +16,7 @@ public class Game {
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
-        
-        
-        
+
         while (running) {
             int choice = io.readInt(possibilitiesList);
 
@@ -28,24 +24,22 @@ public class Game {
                 case 1:
                     io.clearTerminal();
                     System.out.println("Vous avez choisi de commencer une nouvelle partie.");
-                    try{
+                    try {
                         Thread.sleep(1000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
                     io.clearTerminal();
 
                     Story.afficheStory();
-                    try{
+                    try {
                         Thread.sleep(5000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
-                    
+
                     io.clearTerminal();
-                    
+
                     break;
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
@@ -78,7 +72,7 @@ public class Game {
                         e.afficher();
                         System.out.println(e);
                         termine = wave.estTerminee();
-                        
+
                     }
                     break;
                 default:

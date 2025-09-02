@@ -16,7 +16,7 @@ public class Knight extends Enemy {
         super.afficher();
         System.out.println("Je suis un chevalier !");
     }
-
+    
     public void heal(int currentWave, int healAmount){
         if(currentWave >= lastHealWave + healCooldown) {
             heal(healAmount);
@@ -32,7 +32,4 @@ public class Knight extends Enemy {
             attack(target);
         }
     }
-
-
-    
 }

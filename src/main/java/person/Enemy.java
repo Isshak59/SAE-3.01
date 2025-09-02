@@ -50,4 +50,6 @@ public abstract class Enemy extends Person {
         io.printTXT(this.asciiPath);
     }
 
+    
+
 }

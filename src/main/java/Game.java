@@ -51,6 +51,7 @@ public class Game {
                     Wave wave = new Wave(5);
                     while (!termine) {
                         Enemy e = wave.prochainEnnemi();
+                        e.afficher();
                         System.out.println(e);
                         termine = wave.estTerminee();
                     }

@@ -114,7 +114,7 @@ public class Main {
                     java.util.List<Enemy> targets = new java.util.ArrayList<>();
                     // On doit caster Frostbite sur un Enemy, mais testPerson2 est un Person
                     // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort directement sur HP
-                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5), 3);
+                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5));
                     targets.add(enemyTarget);
 
                     // Lancer le sort

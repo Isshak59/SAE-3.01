@@ -10,7 +10,7 @@ public class Game {
     public static void main(String[] args) {
         boolean running = true;
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
         // testPerson is like a player and testPerson2 can be interpret as a
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
@@ -102,6 +102,23 @@ public class Game {
                      * System.out.println("Choix invalide. Veuillez réessayer.");
                      * break;
                      */
+
+                case 9:
+                    System.out.println("test sort");
+                    
+                    // Créons le sort Frostbite
+                    Spell frostbite = new Spell(SpellType.FROSTBITE);
+
+                    // Pour simplifier, on met testPerson2 dans une liste d'ennemis
+                    java.util.List<Enemy> targets = new java.util.ArrayList<>();
+                    // On doit caster Frostbite sur un Enemy, mais testPerson2 est un Person
+                    // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort directement sur HP
+                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5), 3);
+                    targets.add(enemyTarget);
+
+                    // Lancer le sort
+                    frostbite.cast(testPerson, targets);
+                    break;
             }
 
             // Optional: Uncomment to stop the loop8

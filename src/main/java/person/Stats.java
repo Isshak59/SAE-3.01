@@ -99,4 +99,7 @@ public class Stats {
         this.dodge_chance += dodge_chance;
         this.drop_luck += drop_luck;
     }
+
+      
+
 }

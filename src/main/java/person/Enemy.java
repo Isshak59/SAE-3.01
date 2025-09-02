@@ -26,6 +26,10 @@ public abstract class Enemy extends Person {
         this.type = type;
     }
 
+    @Override
+    public String toString(){
+        return "\nEnnemi"
+    }
     /*
      * c'est vraiment l'ennemi basique. faudra ajouter d'autres truc mais ça sera
      * plus la gestion des attaques et des sorts je sais pas

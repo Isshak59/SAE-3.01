@@ -15,7 +15,7 @@ public class Wave {
     public static int wave = 0;
 
     public Wave(int nombreEnnemis) {
-        ennemisList.add(new Knight(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
+        ennemisList.add(new Knight(10, 10, new Stats(10, 50, 5, 0.1, 0.05), wave));
         ennemisList.add(new Boot(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Magician(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         indexCourant = 0;
@@ -30,7 +30,7 @@ public class Wave {
                     // gerer aleatoiremet les stats
                     actualStats.setDamage(15);
                     actualStats.setDefense(10);
-                    enemies.add(new Knight(50, 1, actualStats));
+                    enemies.add(new Knight(50, 1, actualStats, wave));
                     break;
                 case "main.java.ennemies.Boot":
                     // gerer aleatoirement les stats plus tard

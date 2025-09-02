@@ -25,41 +25,37 @@ public class Game {
                 case 1:
                     io.clearTerminal();
                     System.out.println("Vous avez choisi de commencer une nouvelle partie.");
-                    try{
+                    try {
                         Thread.sleep(1000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
                     io.clearTerminal();
 
                     Story.afficheStory();
-                    try{
+                    try {
                         Thread.sleep(5000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
-                    
+
                     io.clearTerminal();
-                    
+
                     break;
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
-                    try{
+                    try {
                         Thread.sleep(1000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
                     io.clearTerminal();
                     break;
                 case 3:
                     System.out.println("Vous avez choisi de sauvegarder une partie.");
-                    try{
+                    try {
                         Thread.sleep(1000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
                     io.clearTerminal();
@@ -94,17 +90,18 @@ public class Game {
                     break;
                 case 8:
                     System.out.println("Vous allez faire un choix:");
-                    try{
+                    try {
                         Thread.sleep(1000);
-                    }
-                    catch(Exception e){
+                    } catch (Exception e) {
                         System.err.println(e);
                     }
                     io.clearTerminal();
-                    testPerson.doSomething(testPerson2);
-                /* default:
-                    System.out.println("Choix invalide. Veuillez réessayer.");
-                    break; */
+                    // testPerson.doSomething(testPerson2);
+                    /*
+                     * default:
+                     * System.out.println("Choix invalide. Veuillez réessayer.");
+                     * break;
+                     */
             }
 
             // Optional: Uncomment to stop the loop8

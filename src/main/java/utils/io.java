@@ -113,6 +113,26 @@ public class io {
         }
     }
 
+    /**
+     * Affiche un fichier .txt ligne par ligne
+     * @param possibilities
+     * @param i
+     */
+    public static void printTXT(String path) {
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                String[] valeurs = ligne.split(",");
+                for (String val : valeurs) {
+                    System.out.print(val + "\t");
+                }
+                System.out.println();
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+        }
+    }
+
     private static boolean arrayIncludes(List<Integer> possibilities, int i) {
         for (int j : possibilities) {
             if (j == i) {

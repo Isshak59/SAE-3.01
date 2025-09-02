@@ -1,8 +1,6 @@
 package main.java.person;
 
-import java.lang.Math;
-
-import main.java.utils.io;
+import main.java.utils.Dice;
 
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
@@ -111,7 +109,7 @@ public class Person {
      * @param target The target to attack.
      */
     public void attack(Person target) {
-        double damage = this.statistique.getDamage();
+        double damage = this.statistique.getDamage() + Dice.roll(12);
         System.out.println("A pris " + damage + " de dégâts");
         target.takeDamage(damage);
     }

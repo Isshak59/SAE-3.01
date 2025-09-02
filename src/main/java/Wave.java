@@ -9,7 +9,6 @@ public class Wave {
     private List<Enemy> enemies;
     private int indexCourant; // pour suivre quel ennemi vient ensuite
     public static int numeroVague = 0;
-
     public Wave(int nombreEnnemis) {
         enemies = new ArrayList<>();
         indexCourant = 0;

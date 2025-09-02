@@ -13,10 +13,9 @@ public class Main {
     public static void main(String[] args) {
         boolean running = true;
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
         Person testPerson = new Person("TestPerson", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
-        Person testPerson2 = new Person("TestPerson2", 80, 1, new Stats(8, 80, 3, 0.2, 0.3));
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -35,8 +34,8 @@ public class Main {
                     // io.clearTerminal();
 
                     Story.afficheStory();
-                    System.out.println("\nAppuyez sur entrée pour continuer...");
-                    io.readString();
+                    System.out.println("\n");
+                    Game.continu();
 
                     Game.play(testPerson);
 
@@ -67,35 +66,6 @@ public class Main {
                     // io.clearTerminal();
                     break;
                 case 5:
-                    System.out.println("Vous avez choisi d'attaquer le personnage 2.");
-                    testPerson.attack(testPerson2);
-                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
-                    if (!testPerson2.isAlive()) {
-                        System.out.println("Person2 is dead.");
-                    }
-                    break;
-                case 6:
-                    System.out.println("Vous avez choisi de soigner le personnage 2.");
-                    testPerson2.heal(20);
-                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
-                    break;
-
-                case 8:
-                    System.out.println("Vous allez faire un choix:");
-                    try {
-                        Thread.sleep(1000);
-                    } catch (Exception e) {
-                        System.err.println(e);
-                    }
-                    // io.clearTerminal();
-                    // testPerson.doSomething(testPerson2);
-                    /*
-                     * default:
-                     * System.out.println("Choix invalide. Veuillez réessayer.");
-                     * break;
-                     */
-
-                case 9:
                     System.out.println("test sort");
 
                     // Créons le sort Frostbite
@@ -114,7 +84,7 @@ public class Main {
                     break;
             }
 
-            // Optional: Uncomment to stop the loop8
+            // Optional: Uncomment to stop the loop
             // running = false;
         }
     }

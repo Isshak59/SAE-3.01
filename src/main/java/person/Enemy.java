@@ -37,7 +37,7 @@ public abstract class Enemy extends Person {
         return "\n=== ENNEMI ===" +
                 "\nType        : " + type +
                 "\nNiveau      : " + getNiveau() +
-                "\nHP          : " + getHpactuel() + " / " + getHpmax() +
+                "\nHP          : " + getHp() + " / " + getHpmax() +
                 "\nExpérience  : " + getExperience() +
                 "\nStatistiques: " + getStatistique() +
                 "\n==============\n";
@@ -55,7 +55,7 @@ public abstract class Enemy extends Person {
     }
 
     public void act(int currentWave, Person target) {
-        if (getHpactuel() < getHpmax() * 0.4){
+        if (getHp() < getHpmax() * 0.4){
             heal(currentWave);
         } else {
             attack(target);

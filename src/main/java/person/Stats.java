@@ -45,12 +45,12 @@ public class Stats {
     @Override
     public String toString() {
         return "\n--- STATISTIQUES ---" +
-                "\nDégâts       : " + (damage * 10) +
-                "\nSanté        : " + (health * 10) +
-                "\nDéfense      : " + (defense * 10) +
-                "\nEsquive      : " + (Math.round(dodge_chance * 1000) / 10.0) + "%" + // converti en pourcentage car
+                "\nDégâts       : " + (damage) +
+                "\nSoins        : " + (health) +
+                "\nDéfense      : " + (defense) +
+                "\nEsquive      : " + (Math.round(dodge_chance * 100) / 10.0) + "%" + // converti en pourcentage car
                                                                                        // c'est mieux
-                "\nChance Loot  : " + (Math.round(drop_luck * 1000) / 10.0) + "%" +
+                "\nChance Loot  : " + (Math.round(drop_luck * 100) / 10.0) + "%" +
                 "\n--------------------";
     }
 

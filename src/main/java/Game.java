@@ -1,8 +1,12 @@
 package main.java;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import main.java.ennemies.Boot;
+import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
+import main.java.ennemies.Magician;
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
@@ -10,10 +14,67 @@ import main.java.utils.io;
 
 public class Game {
     public static void play(Person player) {
-        boolean dead = false;
 
-        while (!dead) {
-            inGameMenu(player);
+        while (player.isAlive()) {
+            io.clearTerminal();
+            System.out.println("=========== Menu ===========");
+            System.out.println(" 1. Bouter un ennemi");
+            System.out.println(" 2. Se soigner");
+            System.out.println(" 3. Sauvegarder et quitter");
+            System.out.println(" 4. <DEMO>. choisir un ennemi");
+            System.out.println("============================");
+
+            java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
+            possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+
+            int gameChoice = io.readInt(possibilitiesList);
+            Wave wave = new Wave((int) (Math.random() * 5));
+            
+            switch (gameChoice) {
+                case 1:
+                    combat(player, wave);
+                    break;
+                case 2:
+                    player.heal(wave.getWave());
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    io.clearTerminal();
+                    System.out.println(" 1. Chevalier");
+                    System.out.println(" 2. Mage");
+                    System.out.println(" 3. Bottes");
+                    System.out.println(" 4. Homer");
+
+                    java.util.List<Integer> enemyList = new java.util.ArrayList<>();
+                    enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+                    int enemyChoice = io.readInt(enemyList);
+
+                    Enemy e;
+
+                    switch (enemyChoice) {
+                        case 1:
+                            e = new Knight(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            break;
+                        case 2:
+                            e = new Magician(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            break;
+                        case 3:
+                            e = new Boot(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            break;
+                        case 4:
+                            e = new Homer(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            break;
+                        default:
+                            e = new Knight(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            break;
+                    }
+
+                    menuInCombat(player, e);
+
+                    break;
+
+            }
         }
     }
 
@@ -43,12 +104,11 @@ public class Game {
                 System.exit(0);
                 break;
         }
-
     }
 
     static void combat(Person player, Wave wave) {
         // io.clearTerminal();
-        while (!wave.estTerminee()) {
+        while (!wave.estTerminee() && player.isAlive()) {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
@@ -71,6 +131,18 @@ public class Game {
                     menuInCombat(player, enemies);
                 }
             }
+            
+            /* if (!player.isAlive()) {
+                io.clearTerminal();
+                System.out.println("Vous êtes mort !");
+                continu();
+            } else {
+                System.out.println("Vous avez vaincu l'ennemi !");
+                System.out.println("Vous gagnez " + enemies.getExperience() + " points d'expérience.");
+                player.setExperience(enemy.getExperience() + player.getExperience());
+                continu();
+            } */
+
         }
     }
 
@@ -81,12 +153,15 @@ public class Game {
         System.out.println(" 2. Utiliser de la magie");
         System.out.println(" 3. Voir mes statistiques");
         System.out.println(" 4. Voir les statistiques de l'ennemi");
+        System.out.println(" 5. <DEMO> Tuer l'ennemi");
+        System.out.println(" 6. <DEMO> Se tuer");
         System.out.println("=======================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
 
         int combatChoice = io.readInt(possibilitiesList);
+        io.clearTerminal();
 
         switch (combatChoice) {
             case 1:
@@ -104,24 +179,32 @@ public class Game {
                 // io.clearTerminal();
                 break;
             case 2:
-                System.out.println("La magie n'est pas encore complètement implémentée");
-                System.out.println("Appuyez sur entrée pour continuer...");
-                // io.readString();
+                System.out.println("WIP");
+                continu();
                 break;
             case 3:
                 // io.clearTerminal();
                 System.out.println(player.getStatistique());
-                System.out.println("Appuyez sur entrée pour continuer...");
-                io.readString();
-                // io.clearTerminal();
+                continu();
+                io.clearTerminal();
                 break;
             case 4:
                 // io.clearTerminal();
                 System.out.println(enemy);
-                System.out.println("Appuyez sur entrée pour continuer...");
-                io.readString();
-                // io.clearTerminal();
+                continu();
+                io.clearTerminal();
+                break;
+            case 5:
+                /* enemy.kill(); */
+                break;
+            case 6:
+                player.kill();
                 break;
         }
+    }
+
+    public static void continu(){
+        System.out.println("Appuyez sur entrée pour continuer...");
+        io.readString();
     }
 }

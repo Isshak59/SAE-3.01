@@ -18,7 +18,7 @@ public class Spell {
 
     public void cast(Person caster, List<Enemy> targets) {
         if (!canCast()) {
-            System.out.println(type.getName() + " est en cooldown ! (" + currentCooldown + " tours restants)");
+            System.out.println(type.getName() + " est en cooldown :( (" + currentCooldown + " tours restants)");
             return;
         }
 

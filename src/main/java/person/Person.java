@@ -13,7 +13,7 @@ public class Person {
     private String name;
     private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
     private float hpmax;
-    private float hpactuel;
+    protected float hp;
     private int niveau;
     private float experience;
     private boolean alive = true;
@@ -22,7 +22,7 @@ public class Person {
 
     public Person(String name, int hpmax, int niveau, Stats statistique) {
         this.hpmax = hpmax;
-        this.hpactuel = hpmax;
+        this.hp = hpmax;
         this.niveau = niveau;
         this.experience = 0;
         this.statistique = statistique;
@@ -53,12 +53,12 @@ public class Person {
         this.hpmax = hpmax;
     }
 
-    public float getHpactuel() {
-        return hpactuel;
+    public float getHp() {
+        return hp;
     }
 
-    public void setHpactuel(float hpactuel) {
-        this.hpactuel = hpactuel;
+    public void setHp(float hp) {
+        this.hp = hp;
     }
 
     public int getNiveau() {
@@ -120,10 +120,14 @@ public class Person {
      * @param damage The amount of damage to take.
      */
     public void takeDamage(double damage) {
-        this.hpactuel -= Math.max(0, damage - this.statistique.getDefense());
-        if (this.hpactuel <= 0) {
+        this.hp -= Math.max(0, damage - this.statistique.getDefense());
+        if (this.hp <= 0) {
             this.alive = false;
         }
+    }
+
+    public void kill(){
+        this.alive = false;
     }
 
     /**
@@ -133,9 +137,9 @@ public class Person {
      */
     public void heal() {
         int amount = (int) (hpmax * HEAL_PERCENTAGE);
-        hpactuel += amount;
-        if (hpactuel > hpmax) {
-            hpactuel = hpmax;
+        hp += amount;
+        if (hp > hpmax) {
+            hp = hpmax;
         }
     }
 

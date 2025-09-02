@@ -24,12 +24,11 @@ public class Spell {
 
         if (type == SpellType.RAY_OF_FROST) {
             Enemy target = targets.get(0); // un seul ennemi
-            target.takeDamage(caster.getStatistique().getDamage() * 0.3);
-            // target.paralyze(1); // paralysé 1 tour à créer pour enemy
+            target.takeDamage(caster.getStatistique().getDamage() * 1.4);
             System.out.println("Vous lancez Ray of Frost sur " + target.getType());
         } else if (type == SpellType.FROSTBITE) {
             for (Enemy enemy : targets) {
-                int dmg = (int) (caster.getStatistique().getDamage() * 3.0);
+                int dmg = (int) (caster.getStatistique().getDamage() * 0.3);
                 enemy.takeDamage(dmg);
                 System.out.println("Vous lancez Frostbite sur " + enemy.getType() + " (" + dmg + " dégâts)");
             }

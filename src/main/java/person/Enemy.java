@@ -24,4 +24,15 @@ public class Enemy extends Person {
      * 
      */
 
+    @Override
+    public String toString() {
+        return "\n=== ENNEMI ===" +
+               "\nType        : " + type +
+               "\nNiveau      : " + getNiveau() +
+               "\nHP          : " + getHpactuel() + " / " + getHpmax() +
+               "\nExpérience  : " + getExperience() +
+               "\nStatistiques: " + getStatistique() + 
+               "\n==============\n";
+    }
+
 }

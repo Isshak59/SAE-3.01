@@ -2,7 +2,7 @@ package main.java.person;
 
 public enum SpellType {
     RAY_OF_FROST("Ray of Frost", 0, 3), // 3 tours de cooldown
-    FROSTBITE("Frostbite", 0, 5);       //cooldown 5 tours
+    FROSTBITE("Frostbite", 0, 5); // cooldown 5 tours
 
     private final String name;
     private final int baseDamage;
@@ -14,7 +14,15 @@ public enum SpellType {
         this.cooldown = cooldown;
     }
 
-    public String getName() { return name; }
-    public int getBaseDamage() { return baseDamage; }
-    public int getCooldown() { return cooldown; }
+    public String getName() {
+        return name;
+    }
+
+    public int getBaseDamage() {
+        return baseDamage;
+    }
+
+    public int getCooldown() {
+        return cooldown;
+    }
 }

@@ -72,7 +72,7 @@ public class Stats {
         return drop_luck;
     }
 
-    public void setDamage(double damage) {
+    public void setDamage(float damage) {
         this.damage = damage;
     }
 

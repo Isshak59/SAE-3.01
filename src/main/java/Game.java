@@ -1,5 +1,6 @@
 package main.java;
 
+import main.java.ennemies.Knight;
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
@@ -17,6 +18,7 @@ public class Game {
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
 
+ 
         while (running) {
             int choice = io.readInt(possibilitiesList);
 

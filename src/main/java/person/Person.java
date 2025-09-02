@@ -1,5 +1,7 @@
 package main.java.person;
 
+import java.lang.Math;
+
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
     private final double LEVELUP_HEALTH = 10.0;
@@ -108,8 +110,8 @@ public class Person {
      * @param damage The amount of damage to take.
      */
     private void takeDamage(double damage) {
-        this.statistique.setHealth(this.statistique.getHealth() - damage);
-        if (this.statistique.getHealth() <= 0) {
+        this.hpactuel -= Math.max(0, damage - this.statistique.getDefense());
+        if (this.hpactuel <= 0) {
             this.alive = false;
         }
     }
@@ -119,7 +121,6 @@ public class Person {
         if (hpactuel > hpmax) {
             hpactuel = hpmax;
         }
-        System.out.println("Votre potion de soins vous a restauré " + amount + " PV !");
     }
 
 }

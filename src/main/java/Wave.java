@@ -10,7 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Wave {
-    private final int LUCK_GET_MULTI_ENNEMY = 100;
+    private final int LUCK_GET_MULTI_ENNEMY = 50;
+    private final int RANDOM_NUMBER_TO_ADD = 3;
     private final List<Enemy> ennemisList = new ArrayList<>();
     private List<Enemy> enemies;
     private int indexCourant; // pour suivre quel ennemi vient ensuite
@@ -67,7 +68,10 @@ public class Wave {
 
         int random = (int) (Math.random() * 100);
         if (random <= LUCK_GET_MULTI_ENNEMY) {
-            emptyList.add(enemies.get(indexCourant));
+            int rd = (int) (Math.random() * RANDOM_NUMBER_TO_ADD);
+            for (int i = 0; i < rd; i++) {
+                emptyList.add(enemies.get(indexCourant));
+            }
         }
         Enemy e = enemies.get(indexCourant);
         emptyList.add(e);

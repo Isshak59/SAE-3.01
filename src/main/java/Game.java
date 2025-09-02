@@ -70,6 +70,7 @@ public class Game {
                     boolean termine = false;
                     Wave wave = new Wave(5);
                     while (!termine) {
+                        wave.afficherEtat();
                         Enemy e = wave.prochainEnnemi();
                         e.afficher();
                         System.out.println(e);

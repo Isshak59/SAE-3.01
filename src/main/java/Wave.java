@@ -1,4 +1,5 @@
 package main.java;
+import main.java.ennemies.Knight;
 import main.java.person.Enemy;
 import main.java.person.Stats;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class Wave {
 
         for (int i = 0; i < nombreEnnemis; i++) {
             Stats stats = new Stats(10, 50, 5, 0.1, 0.05);
-            Enemy enemy = new Enemy("Guerrier", 50, 1, stats);
+            Enemy enemy = new Knight(50, 1, stats);
             enemies.add(enemy);
         }
     }

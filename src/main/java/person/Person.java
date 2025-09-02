@@ -1,5 +1,7 @@
 package main.java.person;
 
+import java.lang.Math;
+
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
     private final double LEVELUP_HEALTH = 10.0;
@@ -12,6 +14,7 @@ public class Person {
     private float hpactuel;
     private int niveau;
     private float experience;
+    private boolean alive = true;
 
     public Person(int hpmax, int niveau, Stats statistique) {
         this.hpmax = hpmax;
@@ -19,6 +22,10 @@ public class Person {
         this.niveau = niveau;
         this.experience = 0;
         this.statistique = statistique;
+    }
+
+    public boolean isAlive() {
+        return alive;
     }
 
     public Stats getStatistique() {
@@ -86,4 +93,34 @@ public class Person {
     private void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.statistique.levelUp(damage, health, defense, dodge_chance, drop_luck);
     }
+
+    /**
+     * Attacks the specified target.
+     * 
+     * @param target The target to attack.
+     */
+    public void attack(Person target) {
+        double damage = this.statistique.getDamage();
+        target.takeDamage(damage);
+    }
+
+    /**
+     * Takes damage from an attack.
+     * 
+     * @param damage The amount of damage to take.
+     */
+    private void takeDamage(double damage) {
+        this.hpactuel -= Math.max(0, damage - this.statistique.getDefense());
+        if (this.hpactuel <= 0) {
+            this.alive = false;
+        }
+    }
+
+    public void heal(int amount) {
+        this.hpactuel += amount;
+        if (hpactuel > hpmax) {
+            hpactuel = hpmax;
+        }
+    }
+
 }

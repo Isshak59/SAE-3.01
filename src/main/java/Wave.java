@@ -1,4 +1,6 @@
 package main.java;
+
+import main.java.ennemies.Boot;
 import main.java.ennemies.Knight;
 import main.java.person.Enemy;
 import main.java.person.Stats;
@@ -6,17 +8,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Wave {
+    private final List<Enemy> ennemisList = new ArrayList<>();
     private List<Enemy> enemies;
     private int indexCourant; // pour suivre quel ennemi vient ensuite
     public static int numeroVague = 0;
+
     public Wave(int nombreEnnemis) {
-        enemies = new ArrayList<>();
+        ennemisList.add(new Knight(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
+        ennemisList.add(new Boot(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         indexCourant = 0;
         numeroVague++;
 
         for (int i = 0; i < nombreEnnemis; i++) {
-            Stats stats = new Stats(10, 50, 5, 0.1, 0.05);
-            Enemy enemy = new Knight(10, 10, stats);
+            Enemy enemy = ennemisList.get((int) (Math.random() * ennemisList.size()));
+            Stats actualStats = enemy.getStatistique();
+            switch (enemy.getClass().getName()) {
+                case "main.java.ennemies.Knight":
+                    // gerer aleatoiremet les stats
+                    actualStats.setDamage(15);
+                    actualStats.setDefense(10);
+                    enemies.add(new Knight(50, 1, actualStats));
+                    break;
+                case "main.java.ennemies.Boot":
+                    // gerer aleatoirement les stats plus tard
+                    actualStats.setDamage(10);
+                    actualStats.setDefense(5);
+                    enemies.add(new Boot(50, 1, actualStats));
+                    break;
+                default:
+                    break;
+            }
             enemies.add(enemy);
         }
     }

@@ -8,11 +8,9 @@ public class Boot extends Enemy {
         super("Boot", hpmax, niveau, statistique);
     }
 
-    
-
     @Override
     public void afficher() {
         super.afficher();
-        System.out.println("Nous sommes des bottes pleins de terre !");
+        System.out.println("Nous sommes des bottes pleines de terre !");
     }
 }

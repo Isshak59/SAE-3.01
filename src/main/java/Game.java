@@ -15,9 +15,7 @@ public class Game {
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
-        
-        
-        
+
         while (running) {
             printMenu("ressources/image.csv");
 
@@ -86,14 +84,12 @@ public class Game {
                     break;
                 case 7:
                     System.out.println("Vous avez choisi de passer à la vague d'ennemis.");
-                    boolean termine = false;
                     Wave wave = new Wave(5);
-                    while (!termine) {
+                    while (!wave.estTerminee()) {
                         wave.afficherEtat();
                         Enemy e = wave.prochainEnnemi();
                         e.afficher();
                         System.out.println(e);
-                        termine = wave.estTerminee();
                     }
                     break;
                 case 8:

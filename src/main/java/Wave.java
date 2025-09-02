@@ -20,7 +20,7 @@ public class Wave {
         ennemisList.add(new Boot(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Magician(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Homer(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
-        indexCourant = nombreEnnemis;
+        indexCourant = nombreEnnemis - 1;
         wave++;
         enemies = new ArrayList<>();
         System.out.println("Initing wave with " + nombreEnnemis + " enemies.");

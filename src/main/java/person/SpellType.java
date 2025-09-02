@@ -8,7 +8,7 @@ public enum SpellType {
     private final int baseDamage;
     private final int cooldown;
 
-    SpellType(String name, int baseDamage, int cooldown) {
+    SpellType(String name, int baseDamage, int cooldown) { ///liste des spells
         this.name = name;
         this.baseDamage = baseDamage;
         this.cooldown = cooldown;

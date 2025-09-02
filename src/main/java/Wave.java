@@ -1,6 +1,7 @@
 package main.java;
 
 import main.java.ennemies.Boot;
+import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
 import main.java.ennemies.Magician;
 import main.java.person.Enemy;
@@ -18,16 +19,17 @@ public class Wave {
         ennemisList.add(new Knight(10, 10, new Stats(10, 50, 5, 0.1, 0.05), wave));
         ennemisList.add(new Boot(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
         ennemisList.add(new Magician(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
-        indexCourant = 0;
+        ennemisList.add(new Homer(10, 10, new Stats(10, 50, 5, 0.1, 0.05)));
+        indexCourant = nombreEnnemis;
         wave++;
-
+        enemies = new ArrayList<>();
+        System.out.println("Initing wave with " + nombreEnnemis + " enemies.");
         for (int i = 0; i < nombreEnnemis; i++) {
             Enemy enemy = ennemisList.get((int) (Math.random() * ennemisList.size()));
             Stats actualStats = enemy.getStatistique();
-            enemies = new ArrayList<>();
             switch (enemy.getClass().getName()) {
                 case "main.java.ennemies.Knight":
-                    // gerer aleatoiremet les stats
+                    // gerer aleatoirement les stats
                     actualStats.setDamage(15);
                     actualStats.setDefense(10);
                     enemies.add(new Knight(50, 1, actualStats, wave));
@@ -44,9 +46,16 @@ public class Wave {
                     actualStats.setDefense(8);
                     enemies.add(new Magician(50, 1, actualStats));
                     break;
+                case "main.java.ennemies.Homer":
+                    // gerer aleatoirement les stats plus tard
+                    actualStats.setDamage(3);
+                    actualStats.setDefense(2);
+                    enemies.add(new Homer(50, 1, actualStats));
+                    break;
                 default:
                     break;
             }
+            System.out.println("Adding enemy: " + enemy.getClass().getSimpleName());
             enemies.add(enemy);
         }
     }
@@ -55,21 +64,21 @@ public class Wave {
     public Enemy prochainEnnemi() {
 
         Enemy e = enemies.get(indexCourant);
-        indexCourant++;
+        indexCourant--;
         return e;
 
     }
 
     // Vérifie si la vague est finie
     public boolean estTerminee() {
-        return indexCourant >= enemies.size();
+        return indexCourant < 0;
     }
 
     public void afficherEtat() {
-        System.out.println("Ennemis restants : " + (enemies.size() - indexCourant));
+        System.out.println("Ennemis restants : " + indexCourant);
     }
 
-    public int getWave(){
+    public int getWave() {
         return wave;
     }
 }

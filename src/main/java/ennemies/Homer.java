@@ -4,7 +4,7 @@ import main.java.person.Enemy;
 
 public class Homer extends Enemy {
     public Homer(int hpmax, int niveau, main.java.person.Stats statistique) {
-        super("Homer", hpmax, niveau, statistique, "ressources/ennemies/homer.txt");
+        super("Homer", hpmax, niveau, statistique, "ressources/enemies/homer.txt");
     }
 
     @Override

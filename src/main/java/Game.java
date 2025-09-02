@@ -11,7 +11,7 @@ public class Game {
         boolean running = true;
         printMenu("ressources/image.csv");
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7));
         // testPerson is like a player and testPerson2 can be interpret as a
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
@@ -47,13 +47,14 @@ public class Game {
                     break;
                 case 7:
                     System.out.println("Vague d'ennemie");
-                        boolean termine = false;
-                        Wave wave = new Wave(1);
-                        while (!termine) {
-                            Enemy e = wave.prochainEnnemi();
-                            System.out.println(e);
-                            
-                        }
+                    boolean termine = false;
+                    Wave wave = new Wave(5);
+                    while (!termine) {
+                        Enemy e = wave.prochainEnnemi();
+                        System.out.println(e);
+                        termine = wave.estTerminee();
+                    }
+                    break;
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
                     break;

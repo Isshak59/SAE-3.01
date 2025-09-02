@@ -13,11 +13,4 @@ public class Knight extends Enemy {
         System.out.println("Je suis un chevalier !");
     }
 
-    public void attack(Person cible) {
-        float degat = this.getStatistique().getDamage();
-        cible.setHpactuel(cible.getHpactuel() - degat);
-        System.out.println("The " + getType() + " attacks and deals " + degat + "damage");
-
-    }
-
 }

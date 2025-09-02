@@ -1,4 +1,5 @@
 package main.java.person;
+import java.lang.Math
 
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
@@ -121,4 +122,5 @@ public class Person {
         }
         System.out.println("Votre potion de soins vous a restauré " + amount + " PV !");
     }
+
 }

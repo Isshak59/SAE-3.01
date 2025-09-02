@@ -2,6 +2,7 @@ package main.java;
 
 import main.java.ennemies.Boot;
 import main.java.ennemies.Knight;
+import main.java.ennemies.Magician;
 import main.java.person.Enemy;
 import main.java.person.Stats;
 import java.util.ArrayList;
@@ -34,6 +35,12 @@ public class Wave {
                     actualStats.setDamage(10);
                     actualStats.setDefense(5);
                     enemies.add(new Boot(50, 1, actualStats));
+                    break;
+                case "main.java.ennemies.Magician":
+                    // gerer aleatoirement les stats plus tard
+                    actualStats.setDamage(12);
+                    actualStats.setDefense(8);
+                    enemies.add(new Magician(50, 1, actualStats));
                     break;
                 default:
                     break;

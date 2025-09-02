@@ -35,12 +35,12 @@ public abstract class Enemy extends Person {
     @Override
     public String toString() {
         return "\n=== ENNEMI ===" +
-               "\nType        : " + type +
-               "\nNiveau      : " + getNiveau() +
-               "\nHP          : " + getHpactuel() + " / " + getHpmax() +
-               "\nExpérience  : " + getExperience() +
-               "\nStatistiques: " + getStatistique() + 
-               "\n==============\n";
+                "\nType        : " + type +
+                "\nNiveau      : " + getNiveau() +
+                "\nHP          : " + getHpactuel() + " / " + getHpmax() +
+                "\nExpérience  : " + getExperience() +
+                "\nStatistiques: " + getStatistique() +
+                "\n==============\n";
     }
 
     /**
@@ -49,7 +49,5 @@ public abstract class Enemy extends Person {
     public void afficher() {
         io.printTXT(this.asciiPath);
     }
-
-    
 
 }

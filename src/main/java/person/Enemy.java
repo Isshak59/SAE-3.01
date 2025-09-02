@@ -1,6 +1,6 @@
 package main.java.person;
 
-public class Enemy extends Person {
+public abstract class Enemy extends Person {
     private String type; // les aventuriers genre guerrier , soigneur , tank et le reste je sais pas
 
     // Constructeur qui utilise le constructeur de Personnage

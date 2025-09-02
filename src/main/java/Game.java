@@ -1,5 +1,6 @@
 package main.java;
 
+import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
@@ -44,6 +45,15 @@ public class Game {
                     testPerson2.heal(20);
                     System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     break;
+                case 7:
+                    System.out.println("Vague d'ennemie");
+                        boolean termine = false;
+                        Wave wave = new Wave(1);
+                        while (!termine) {
+                            Enemy e = wave.prochainEnnemi();
+                            System.out.println(e);
+                            
+                        }
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
                     break;

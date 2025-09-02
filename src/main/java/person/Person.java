@@ -12,6 +12,7 @@ public class Person {
     private float hpactuel;
     private int niveau;
     private float experience;
+    private boolean alive = true;
 
     public Person(int hpmax, int niveau, Stats statistique) {
         this.hpmax = hpmax;
@@ -85,5 +86,27 @@ public class Person {
      */
     private void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.statistique.levelUp(damage, health, defense, dodge_chance, drop_luck);
+    }
+
+    /**
+     * Attacks the specified target.
+     * 
+     * @param target The target to attack.
+     */
+    public void attack(Person target) {
+        double damage = this.statistique.getDamage();
+        target.takeDamage(damage);
+    }
+
+    /**
+     * Takes damage from an attack.
+     * 
+     * @param damage The amount of damage to take.
+     */
+    private void takeDamage(double damage) {
+        this.statistique.setHealth(this.statistique.getHealth() - damage);
+        if (this.statistique.getHealth() <= 0) {
+            this.alive = false;
+        }
     }
 }

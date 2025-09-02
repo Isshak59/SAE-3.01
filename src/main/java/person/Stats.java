@@ -1,13 +1,13 @@
 package main.java.person;
 
 public class Stats {
-    private float damage;
-    private float health;
-    private float defense;
-    private float dodge_chance;
-    private float drop_luck;
+    private double damage;
+    private double health;
+    private double defense;
+    private double dodge_chance;
+    private double drop_luck;
 
-    public Stats(float damage, float health, float defense, float dodge_chance, float drop_luck) {
+    public Stats(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage = damage;
         this.health = health;
         this.defense = defense;
@@ -16,19 +16,19 @@ public class Stats {
         this.drop_luck = drop_luck;
     }
 
-    public float getDamage() {
+    public double getDamage() {
         return damage;
     }
 
-    public float getHealth() {
+    public double getHealth() {
         return health;
     }
 
-    public float getDefense() {
+    public double getDefense() {
         return defense;
     }
 
-    public float getDodgeChance() {
+    public double getDodgeChance() {
         return dodge_chance;
     }
 
@@ -48,23 +48,23 @@ public class Stats {
         return new Stats(damage, health, defense, dodge_chance, drop_luck);
     }
 
-    public void setDodgeChance(float dodge_chance) {
+    public void setDodgeChance(double dodge_chance) {
         this.dodge_chance = dodge_chance;
     }
 
-    public float getDropLuck() {
+    public double getDropLuck() {
         return drop_luck;
     }
 
-    public void setDamage(float damage) {
+    public void setDamage(double damage) {
         this.damage = damage;
     }
 
-    public void setHealth(float health) {
+    public void setHealth(double health) {
         this.health = health;
     }
 
-    public void setDefense(float defense) {
+    public void setDefense(double defense) {
         this.defense = defense;
     }
 
@@ -72,11 +72,11 @@ public class Stats {
      * Adding stats to a user when he levels up
      * This method increases the stats by the given amounts.
      * 
-     * @param damage       (float): Number of damage to add to the stats
-     * @param health       (float): Number of health to add to the stats
-     * @param defense      (float): Number of defense to add to the stats
-     * @param dodge_chance (float): Number of dodge chance to add to the stats
-     * @param drop_luck    (float): Number of drop luck to add to the stats
+     * @param damage       (double): Number of damage to add to the stats
+     * @param health       (double): Number of health to add to the stats
+     * @param defense      (double): Number of defense to add to the stats
+     * @param dodge_chance (double): Number of dodge chance to add to the stats
+     * @param drop_luck    (double): Number of drop luck to add to the stats
      */
     public void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage += damage;

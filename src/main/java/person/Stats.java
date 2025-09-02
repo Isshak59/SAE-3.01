@@ -1,4 +1,5 @@
 package main.java.person;
+import java.lang.Math;
 
 public class Stats {
     private double damage;
@@ -32,11 +33,24 @@ public class Stats {
         return dodge_chance;
     }
 
+    /*
     @Override
     public String toString() {
         return String.format("Stats{damage=%d, health=%d, defense=%d, dodge_chance=%d}",
                 damage, health, defense, dodge_chance);
     }
+    */
+        @Override
+    public String toString() {
+        return "\n--- STATISTIQUES ---" +
+            "\nDégâts       : " + (damage * 10) +
+            "\nSanté        : " + (health * 10) +
+            "\nDéfense      : " + (defense * 10) +
+            "\nEsquive      : " + (Math.round(dodge_chance * 1000) / 10.0) + "%" + // converti en pourcentage car c'est mieux
+            "\nChance Loot  : " + (Math.round(drop_luck * 1000) / 10.0) + "%" +
+            "\n--------------------";
+    }
+
 
     /**
      * Creates a copy of the current Stats object.

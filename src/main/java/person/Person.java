@@ -1,4 +1,5 @@
 package main.java.person;
+import java.lang.Math
 
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
@@ -112,5 +113,16 @@ public class Person {
         if (this.statistique.getHealth() <= 0) {
             this.alive = false;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "\n=== ENNEMI ===" +
+               "\nType        : " + type +
+               "\nNiveau      : " + getNiveau() +
+               "\nHP          : " + getHpactuel() + " / " + getHpmax() +
+               "\nExpérience  : " + getExperience() +
+               "\nStatistiques: " + getStatistique() + 
+               "\n==============\n";
     }
 }

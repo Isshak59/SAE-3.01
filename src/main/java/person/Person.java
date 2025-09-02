@@ -10,13 +10,15 @@ public class Person {
     private final double LEVELUP_DEFENSE = 3.0;
     private final double LEVELUP_DODGE_CHANCE = 1.0;
     private final double LEVELUP_DROP_LUCK = 0.5;
-
+    
     private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
     private float hpmax;
     private float hpactuel;
     private int niveau;
     private float experience;
     private boolean alive = true;
+    private int healCooldown;
+    private int lastHealWave = 0;
 
     public Person(int hpmax, int niveau, Stats statistique) {
         this.hpmax = hpmax;
@@ -124,6 +126,14 @@ public class Person {
         this.hpactuel += amount;
         if (hpactuel > hpmax) {
             hpactuel = hpmax;
+        }
+    }
+
+    public void heal(int currentWave, int healAmount){
+        if(currentWave >= lastHealWave + healCooldown) {
+            heal(healAmount);
+            lastHealWave = currentWave;
+            System.out.println("Le chevalier vient de se soigné de " + healAmount + " PV !");
         }
     }
 

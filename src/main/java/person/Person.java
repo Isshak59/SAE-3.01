@@ -1,5 +1,9 @@
 package main.java.person;
 
+import java.lang.Math;
+
+import main.java.utils.io;
+
 public class Person {
     private final double LEVELUP_DAMAGE = 5.0;
     private final double LEVELUP_HEALTH = 10.0;
@@ -99,6 +103,7 @@ public class Person {
      */
     public void attack(Person target) {
         double damage = this.statistique.getDamage();
+        System.out.println("attaque");
         target.takeDamage(damage);
     }
 
@@ -115,10 +120,52 @@ public class Person {
     }
 
     public void heal(int amount) {
+        System.out.println("soin");
         this.hpactuel += amount;
         if (hpactuel > hpmax) {
             hpactuel = hpmax;
         }
     }
 
+    public void doSomething(Person other){
+        
+        io.printLine();
+        System.out.println(" 1. Attaquer");
+        System.out.println(" 2. Se soigner");
+        io.printLine();
+
+        java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2));
+
+        
+        int choiceUser = io.readInt(possibilitiesList);
+        // System.out.println("DEBUG choiceUser = " + choiceUser);
+        
+        switch (choiceUser){
+            case 1:
+                this.attack(other);
+                System.out.println("Person2 current health: " + other.getHpactuel());
+                try{
+                    Thread.sleep(1000);
+                }
+                catch(Exception e){
+                    System.err.println(e);
+                }
+                break;
+            case 2:
+                this.heal(20);
+                System.out.println("Person2 current health: " + this.getHpactuel());
+                try{
+                    Thread.sleep(1000);
+                }
+                catch(Exception e){
+                    System.err.println(e);
+                }
+                break;
+            /* default:
+                System.out.println("Choix invalide. Veuillez réessayer.");
+                
+                break; */
+        }
+    }
 }

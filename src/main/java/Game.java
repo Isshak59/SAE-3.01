@@ -9,9 +9,8 @@ public class Game {
 
     public static void main(String[] args) {
         boolean running = true;
-        printMenu("ressources/image.csv");
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8));
         // testPerson is like a player and testPerson2 can be interpret as a
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
@@ -20,6 +19,8 @@ public class Game {
         
         
         while (running) {
+            printMenu("ressources/image.csv");
+
             int choice = io.readInt(possibilitiesList);
 
             switch (choice) {
@@ -47,12 +48,28 @@ public class Game {
                     break;
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
+                    try{
+                        Thread.sleep(1000);
+                    }
+                    catch(Exception e){
+                        System.err.println(e);
+                    }
+                    io.clearTerminal();
                     break;
                 case 3:
                     System.out.println("Vous avez choisi de sauvegarder une partie.");
+                    try{
+                        Thread.sleep(1000);
+                    }
+                    catch(Exception e){
+                        System.err.println(e);
+                    }
+                    io.clearTerminal();
                     break;
                 case 4:
                     System.out.println("Vous avez choisi de quitter.");
+                    running = false;
+                    io.clearTerminal();
                     break;
                 case 5:
                     System.out.println("Vous avez choisi d'attaquer le personnage 2.");
@@ -79,12 +96,22 @@ public class Game {
                         termine = wave.estTerminee();
                     }
                     break;
-                default:
+                case 8:
+                    System.out.println("Vous allez faire un choix:");
+                    try{
+                        Thread.sleep(1000);
+                    }
+                    catch(Exception e){
+                        System.err.println(e);
+                    }
+                    io.clearTerminal();
+                    testPerson.doSomething(testPerson2);
+                /* default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
-                    break;
+                    break; */
             }
 
-            // Optional: Uncomment to stop the loop
+            // Optional: Uncomment to stop the loop8
             // running = false;
         }
     }
@@ -99,6 +126,5 @@ public class Game {
         System.out.println("                      3. Sauvegarder partie");
         System.out.println("                      4. Quitter");
         io.printLine();
-
     }
 }

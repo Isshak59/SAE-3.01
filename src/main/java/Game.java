@@ -10,7 +10,7 @@ public class Game {
         boolean running = true;
         printMenu("ressources/image.csv");
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
         // testPerson is like a player and testPerson2 can be interpret as a
         // enemy
         Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
@@ -34,14 +34,15 @@ public class Game {
                 case 5:
                     System.out.println("Person give damage to person2");
                     testPerson.attack(testPerson2);
-                    System.out.println("Person2 current health: " + testPerson2.getStatistique().getHealth());
+                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     if (!testPerson2.isAlive()) {
                         System.out.println("Person2 is dead.");
                     }
                     break;
                 case 6:
-                    System.out.println("Heal the person1");
-                    testPerson.heal(20);
+                    System.out.println("Heal the person2");
+                    testPerson2.heal(20);
+                    System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     break;
                 default:
                     System.out.println("Choix invalide. Veuillez réessayer.");
@@ -52,8 +53,6 @@ public class Game {
             // running = false;
         }
     }
-
-
 
     public static void printMenu(String cheminDuFichier) {
         io.clearTerminal();

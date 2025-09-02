@@ -17,21 +17,21 @@ public class Wave {
 
         for (int i = 0; i < nombreEnnemis; i++) {
             Stats stats = new Stats(10, 50, 5, 0.1, 0.05);
-            Enemy enemy = new Knight(50, 1, stats);
+            Enemy enemy = new Knight(10, 10, stats);
             enemies.add(enemy);
         }
     }
 
     // Retourne le prochain ennemi et avance l’index
     public Enemy prochainEnnemi() {
-        
+
         Enemy e = enemies.get(indexCourant);
         indexCourant++;
         return e;
-        
+
     }
 
-        // Vérifie si la vague est finie
+    // Vérifie si la vague est finie
     public boolean estTerminee() {
         return indexCourant >= enemies.size();
     }

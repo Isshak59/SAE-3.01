@@ -184,6 +184,21 @@ public class io {
 
     public static void printMultiEnemies(List<Enemy> enemies) {
         List<List<String>> enemyStats = new ArrayList<>();
+        // for (Enemy enemy : enemies) {
+        // String content = enemy.getAsciiContent();
+        // System.out.println("[DEBUG] reading content");
+        // enemyStats.add(new ArrayList<>());
+        // for (String line : content.split("\n")) {
+        // enemyStats.get(enemyStats.size() - 1).add(line);
+        // }
+        // }
+
+        // for (Enemy enemy : enemies) {
+        // enemyStats.add(new ArrayList<>());
+        // for (String line : enemy.getAsciiContent().split("\n")) {
+        // enemyStats.get(enemyStats.size() - 1).add(line);
+        // }
+        // }
         for (Enemy enemy : enemies) {
             enemyStats.add(new ArrayList<>());
             for (String stat : enemy.toString().split("\n")) {
@@ -191,6 +206,9 @@ public class io {
             }
         }
 
+        for (Enemy enemy : enemies) {
+            enemy.afficher();
+        }
         for (int line = 0; line < enemyStats.get(0).size(); line++) {
             for (int col = 0; col < enemyStats.size(); col++) {
                 System.out.print(enemyStats.get(col).get(line) + "\t");

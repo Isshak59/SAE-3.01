@@ -25,14 +25,14 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    io.clearTerminal();
+                    // io.clearTerminal();
                     System.out.println("\nVous avez choisi de commencer une nouvelle partie.");
                     try {
                         Thread.sleep(1000);
                     } catch (Exception e) {
                         System.err.println(e);
                     }
-                    io.clearTerminal();
+                    // io.clearTerminal();
 
                     Story.afficheStory();
                     System.out.println("\nAppuyez sur entrée pour continuer...");
@@ -40,7 +40,7 @@ public class Main {
 
                     Game.play(testPerson);
 
-                    io.clearTerminal();
+                    // io.clearTerminal();
 
                     break;
                 case 2:
@@ -50,7 +50,7 @@ public class Main {
                     } catch (Exception e) {
                         System.err.println(e);
                     }
-                    io.clearTerminal();
+                    // io.clearTerminal();
                     break;
                 case 3:
                     System.out.println("Vous avez choisi de sauvegarder une partie.");
@@ -59,12 +59,12 @@ public class Main {
                     } catch (Exception e) {
                         System.err.println(e);
                     }
-                    io.clearTerminal();
+                    // io.clearTerminal();
                     break;
                 case 4:
                     System.out.println("Vous avez choisi de quitter.");
                     running = false;
-                    io.clearTerminal();
+                    // io.clearTerminal();
                     break;
                 case 5:
                     System.out.println("Vous avez choisi d'attaquer le personnage 2.");
@@ -87,7 +87,7 @@ public class Main {
                     } catch (Exception e) {
                         System.err.println(e);
                     }
-                    io.clearTerminal();
+                    // io.clearTerminal();
                     // testPerson.doSomething(testPerson2);
                     /*
                      * default:

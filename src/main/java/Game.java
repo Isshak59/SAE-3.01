@@ -18,7 +18,7 @@ public class Game {
     }
 
     static void inGameMenu(Person player) {
-        io.clearTerminal();
+        // io.clearTerminal();
         System.out.println("=========== Menu ===========");
         System.out.println(" 1. Chercher un ennemi");
         System.out.println(" 2. Se soigner");
@@ -29,9 +29,9 @@ public class Game {
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3));
 
         int gameChoice = io.readInt(possibilitiesList);
-        
-        Wave wave = new Wave((int) (Math.random() * 5));
-        
+
+        Wave wave = new Wave((int) (Math.random() * 5) + 1);
+
         switch (gameChoice) {
             case 1:
                 combat(player, wave);
@@ -47,7 +47,7 @@ public class Game {
     }
 
     static void combat(Person player, Wave wave) {
-        io.clearTerminal();
+        // io.clearTerminal();
         while (!wave.estTerminee()) {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
@@ -101,26 +101,26 @@ public class Game {
                 } catch (Exception e) {
                     System.err.println(e);
                 }
-                io.clearTerminal();
+                // io.clearTerminal();
                 break;
             case 2:
                 System.out.println("La magie n'est pas encore complètement implémentée");
                 System.out.println("Appuyez sur entrée pour continuer...");
-                io.readString();
+                // io.readString();
                 break;
             case 3:
-                io.clearTerminal();
+                // io.clearTerminal();
                 System.out.println(player.getStatistique());
                 System.out.println("Appuyez sur entrée pour continuer...");
                 io.readString();
-                io.clearTerminal();
+                // io.clearTerminal();
                 break;
             case 4:
-                io.clearTerminal();
+                // io.clearTerminal();
                 System.out.println(enemy);
                 System.out.println("Appuyez sur entrée pour continuer...");
                 io.readString();
-                io.clearTerminal();
+                // io.clearTerminal();
                 break;
         }
     }

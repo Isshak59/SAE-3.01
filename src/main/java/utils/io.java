@@ -2,11 +2,23 @@ package main.java.utils;
 
 import java.util.List;
 import java.util.Scanner;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Arrays;
 
+/**
+ * Classe utilitaire pour la gestion des entrées/sorties.
+ */
 public class io {
     private static final Scanner in = new Scanner(System.in);
 
+    /**
+     * Lit une chaîne de caractères depuis l'entrée standard en vérifiant qu'elle fait partie des possibilités.
+     *
+     * @param possibilities Les chaînes de caractères possibles.
+     * @return La chaîne de caractères lue.
+     */
     public static String readString(String[] possibilities) {
         String choice = readString();
         while (!arrayIncludes(possibilities, choice)) {
@@ -17,6 +29,11 @@ public class io {
         return choice;
     }
 
+    /**
+     * Lit une chaîne de caractères depuis l'entrée standard.
+     *
+     * @return La chaîne de caractères lue.
+     */
     public static String readString() {
         try {
             String choice = in.nextLine();
@@ -27,6 +44,11 @@ public class io {
         }
     }
 
+    /**
+     * Lit un entier.
+     *
+     * @return L'entier lu.
+     */
     public static int readInt() {
         try {
             int choice = in.nextInt();
@@ -39,6 +61,12 @@ public class io {
         }
     }
 
+    /**
+     * Lit un entier depuis l'entrée standard en vérifiant qu'il fait partie des possibilités.
+     *
+     * @param possibilities Les entiers possibles.
+     * @return L'entier lu.
+     */
     public static int readInt(List<Integer> possibilities) {
         int choice = readInt();
 
@@ -48,6 +76,41 @@ public class io {
         }
 
         return choice;
+    }
+
+    /**
+     * Efface le terminal.
+     */
+    public static void clearTerminal() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+    }
+
+    /**
+     * Affiche une ligne 
+     */
+    public static void printLine() {
+        System.out.println("---------------------------------------------------------------------------");
+    }
+
+    /**
+     * Affiche le contenu d'un fichier CSV.
+     * @param cheminFichier
+     */
+    public static void printCSV(String cheminFichier) {
+        try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                String[] valeurs = ligne.split(",");
+                for (String val : valeurs) {
+                    System.out.print(val + "\t");
+                }
+                System.out.println();
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+        }
     }
 
     private static boolean arrayIncludes(List<Integer> possibilities, int i) {

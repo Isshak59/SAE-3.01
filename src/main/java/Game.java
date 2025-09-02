@@ -1,5 +1,6 @@
 package main.java;
 
+import main.java.ennemies.*;
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;

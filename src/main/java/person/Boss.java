@@ -1,10 +1,16 @@
 package main.java.person;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Boss extends Person {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
+    private final double SPELL_DROP_LUCK = 2;
+
     private Stats statistique;
     private int points;
+    private List<Spell> spells = new ArrayList<Spell>();
 
     Boss(int hpmax, int niveau, Stats statistique) {
         super(hpmax, niveau, statistique);
@@ -32,6 +38,13 @@ public class Boss extends Person {
         if (currentLvl != super.getNiveau()) {
             // add points when lvl up
             points += super.getNiveau() - currentLvl;
+            // random number between 0 and 100
+            int randomSpellIndex = (int) (Math.random() * 100);
+            if (randomSpellIndex < SPELL_DROP_LUCK) {
+                // add a spell (jsp comment ca marche zbi)
+                SpellType random_spell = SpellType.values()[(int) (Math.random() * SpellType.values().length)];
+                spells.add(new Spell(random_spell));
+            }
         }
     }
 

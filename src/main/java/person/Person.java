@@ -22,6 +22,10 @@ public class Person {
         this.statistique = statistique;
     }
 
+    public boolean isAlive() {
+        return alive;
+    }
+
     public Stats getStatistique() {
         return statistique;
     }

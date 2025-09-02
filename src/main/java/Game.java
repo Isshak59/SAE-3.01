@@ -1,5 +1,7 @@
 package main.java;
 
+import main.java.person.Person;
+import main.java.person.Stats;
 import main.java.utils.io;
 
 public class Game {
@@ -8,22 +10,31 @@ public class Game {
         boolean running = true;
         printMenu("ressources/image.csv");
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
+        // testPerson is like a player and testPerson2 can be interpret as a
+        // enemy
+        Person testPerson = new Person(100, 1, new Stats(10, 100, 5, 0.1, 0.5));
+        Person testPerson2 = new Person(80, 1, new Stats(8, 80, 3, 0.2, 0.3));
         while (running) {
             int choice = io.readInt(possibilitiesList);
-            if (choice==1) {
+            if (choice == 1) {
                 System.out.println("Vous avez choisi de commencer une nouvelle partie.");
-            }
-            else if (choice == 2) {
+            } else if (choice == 2) {
                 System.out.println("Vous avez choisi de charger une partie.");
-            }
-            else if (choice == 3) {
+            } else if (choice == 3) {
                 System.out.println("Vous avez choisi de sauvegarder une partie.");
-            }
-            else if (choice == 4) {
+            } else if (choice == 4) {
                 System.out.println("Vous avez choisi de quitter.");
+            } else if (choice == 5) {
+                System.out.println("Person give damage to person2");
+                testPerson.attack(testPerson2);
+                System.out.println("Person2 current health: " + testPerson2.getStatistique().getHealth());
+                if (!testPerson2.isAlive()) {
+                    System.out.println("Person2 is dead.");
+                }
+
             }
-            running = false;
+            // running = false;
         }
 
     }

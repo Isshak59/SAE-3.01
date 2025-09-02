@@ -1,14 +1,15 @@
 package main.java.person;
+
 import java.lang.Math;
 
 public class Stats {
-    private float damage;
+    private double damage;
     private double health;
     private double defense;
     private double dodge_chance;
     private double drop_luck;
 
-    public Stats(float damage, double health, double defense, double dodge_chance, double drop_luck) {
+    public Stats(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage = damage;
         this.health = health;
         this.defense = defense;
@@ -17,7 +18,7 @@ public class Stats {
         this.drop_luck = drop_luck;
     }
 
-    public float getDamage() {
+    public double getDamage() {
         return damage;
     }
 
@@ -34,23 +35,24 @@ public class Stats {
     }
 
     /*
+     * @Override
+     * public String toString() {
+     * return
+     * String.format("Stats{damage=%d, health=%d, defense=%d, dodge_chance=%d}",
+     * damage, health, defense, dodge_chance);
+     * }
+     */
     @Override
     public String toString() {
-        return String.format("Stats{damage=%d, health=%d, defense=%d, dodge_chance=%d}",
-                damage, health, defense, dodge_chance);
-    }
-    */
-        @Override
-    public String toString() {
         return "\n--- STATISTIQUES ---" +
-            "\nDégâts       : " + (damage * 10) +
-            "\nSanté        : " + (health * 10) +
-            "\nDéfense      : " + (defense * 10) +
-            "\nEsquive      : " + (Math.round(dodge_chance * 1000) / 10.0) + "%" + // converti en pourcentage car c'est mieux
-            "\nChance Loot  : " + (Math.round(drop_luck * 1000) / 10.0) + "%" +
-            "\n--------------------";
+                "\nDégâts       : " + (damage * 10) +
+                "\nSanté        : " + (health * 10) +
+                "\nDéfense      : " + (defense * 10) +
+                "\nEsquive      : " + (Math.round(dodge_chance * 1000) / 10.0) + "%" + // converti en pourcentage car
+                                                                                       // c'est mieux
+                "\nChance Loot  : " + (Math.round(drop_luck * 1000) / 10.0) + "%" +
+                "\n--------------------";
     }
-
 
     /**
      * Creates a copy of the current Stats object.
@@ -99,7 +101,5 @@ public class Stats {
         this.dodge_chance += dodge_chance;
         this.drop_luck += drop_luck;
     }
-
-      
 
 }

@@ -105,7 +105,7 @@ public class Person {
      */
     public void attack(Person target) {
         double damage = this.statistique.getDamage();
-        System.out.println("attaque");
+        System.out.println("A pris " + damage + " de dégâts");
         target.takeDamage(damage);
     }
 
@@ -177,5 +177,9 @@ public class Person {
                 
                 break; */
         }
+    }
+
+    public String toString(){
+        return 
     }
 }

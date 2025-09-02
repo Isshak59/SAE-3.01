@@ -62,11 +62,9 @@ public class Wave {
 
     // Retourne le prochain ennemi et avance l’index
     public Enemy prochainEnnemi() {
-
         Enemy e = enemies.get(indexCourant);
         indexCourant--;
         return e;
-
     }
 
     // Vérifie si la vague est finie

@@ -82,7 +82,7 @@ public class io {
      * Efface le terminal.
      */
     public static void clearTerminal() {
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 100; i++) {
             System.out.println();
         }
     }

@@ -10,7 +10,7 @@ public class Knight extends Enemy {
     @Override
     public void afficher() {
         super.afficher();
-        System.out.println("Je suis le méchant chevalier !");
+        System.out.println("Je suis un chevalier !");
     }
 
 

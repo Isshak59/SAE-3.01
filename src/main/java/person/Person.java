@@ -178,8 +178,4 @@ public class Person {
                 break; */
         }
     }
-
-    public String toString(){
-        return 
-    }
 }

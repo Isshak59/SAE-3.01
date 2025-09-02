@@ -133,6 +133,25 @@ public class io {
         }
     }
 
+    /**
+     * renvois un fichier .txt ligne par ligne
+     * @param possibilities
+     * @param i
+     */
+    public static String getTXT(String path) {
+        String ret = "";
+        
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                ret+=ligne;
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+        }
+        return ret;
+    }
+
     private static boolean arrayIncludes(List<Integer> possibilities, int i) {
         for (int j : possibilities) {
             if (j == i) {

@@ -55,7 +55,7 @@ public class Game {
                     System.out.println("Vous avez choisi de quitter.");
                     break;
                 case 5:
-                    System.out.println("Person give damage to person2");
+                    System.out.println("Vous avez choisi d'attaquer le personnage 2.");
                     testPerson.attack(testPerson2);
                     System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     if (!testPerson2.isAlive()) {
@@ -63,12 +63,12 @@ public class Game {
                     }
                     break;
                 case 6:
-                    System.out.println("Heal the person2");
+                    System.out.println("Vous avez choisi de soigner le personnage 2.");
                     testPerson2.heal(20);
                     System.out.println("Person2 current health: " + testPerson2.getHpactuel());
                     break;
                 case 7:
-                    System.out.println("Vague d'ennemie");
+                    System.out.println("Vous avez choisi de passer à la vague d'ennemis.");
                     boolean termine = false;
                     Wave wave = new Wave(5);
                     while (!termine) {

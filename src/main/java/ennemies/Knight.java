@@ -4,7 +4,7 @@ import main.java.person.*;
 
 public class Knight extends Enemy {
 
-    public Knight(int hpmax, int niveau, Stats statistique, int healCooldown) {
+    public Knight(int hpmax, int niveau, Stats statistique) {
         super("knight", hpmax, niveau, statistique);
     }
 

@@ -12,10 +12,10 @@ public class Person {
 
     private String name;
     private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
-    private float hpmax;
-    protected float hp;
+    private double hpmax;
+    protected double hp;
     private int niveau;
-    private float experience;
+    private double experience;
     private boolean alive = true;
     private int healCooldown;
     private int lastHealWave = 0;
@@ -45,19 +45,19 @@ public class Person {
         this.statistique = statistique;
     }
 
-    public float getHpmax() {
+    public double getHpmax() {
         return hpmax;
     }
 
-    public void setHpmax(float hpmax) {
+    public void setHpmax(double hpmax) {
         this.hpmax = hpmax;
     }
 
-    public float getHp() {
+    public double getHp() {
         return hp;
     }
 
-    public void setHp(float hp) {
+    public void setHp(double hp) {
         this.hp = hp;
     }
 
@@ -69,7 +69,7 @@ public class Person {
         this.niveau = niveau;
     }
 
-    public float getExperience() {
+    public double getExperience() {
         return experience;
     }
 
@@ -78,7 +78,7 @@ public class Person {
      * 
      * @param experience The amount of experience to set.
      */
-    public void setExperience(float experience) {
+    public void setExperience(double experience) {
         this.experience = experience;
         if (this.experience >= this.niveau) {
             this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
@@ -126,13 +126,14 @@ public class Person {
         }
     }
 
-    public void kill(){
+    public void kill() {
         this.alive = false;
     }
 
     /**
      * NE PAS UTILISER CE HEAL
      * Ce heal ne prends pas en compte le cooldown
+     * 
      * @param amount
      */
     public void heal() {
@@ -146,11 +147,12 @@ public class Person {
     /**
      * UTILISE CE HEAL ET PAS L'AUTRE
      * Ce heal prends en compte le cooldown
+     * 
      * @param currentWave
      * @param healAmount
      */
     public void heal(int currentWave) {
-        if(currentWave >= lastHealWave + healCooldown) {
+        if (currentWave >= lastHealWave + healCooldown) {
             heal();
             lastHealWave = currentWave;
             System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");

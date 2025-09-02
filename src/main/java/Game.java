@@ -1,6 +1,5 @@
 package main.java;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import main.java.ennemies.Boot;
@@ -29,7 +28,7 @@ public class Game {
 
             int gameChoice = io.readInt(possibilitiesList);
             Wave wave = new Wave((int) (Math.random() * 5));
-            
+
             switch (gameChoice) {
                 case 1:
                     combat(player, wave);
@@ -54,23 +53,23 @@ public class Game {
 
                     switch (enemyChoice) {
                         case 1:
-                            e = new Knight(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                             break;
                         case 2:
-                            e = new Magician(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            e = new Magician(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                             break;
                         case 3:
-                            e = new Boot(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            e = new Boot(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                             break;
                         case 4:
-                            e = new Homer(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            e = new Homer(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                             break;
                         default:
-                            e = new Knight(10, 0, new Stats(0,10 ,0 ,0.0 ,0.0));
+                            e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                             break;
                     }
 
-                    menuInCombat(player, e);
+                    menuInCombat(player, List.of(e));
 
                     break;
 
@@ -131,17 +130,25 @@ public class Game {
                     menuInCombat(player, enemies);
                 }
             }
-            
-            /* if (!player.isAlive()) {
+
+            if (!player.isAlive()) {
                 io.clearTerminal();
                 System.out.println("Vous êtes mort !");
                 continu();
             } else {
                 System.out.println("Vous avez vaincu l'ennemi !");
-                System.out.println("Vous gagnez " + enemies.getExperience() + " points d'expérience.");
-                player.setExperience(enemy.getExperience() + player.getExperience());
+                // Join le vec pour avoir les name sur une ligne join par virgule
+                String enemyNames = enemies.size() > 1
+                        ? String.join(", ", enemies.stream().map(Enemy::getName).toList())
+                        : enemies.get(0).getName();
+                System.out.println("Ennemis vaincus : " + enemyNames);
+                // fais le total des xp des enemies via map
+                System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
+                        " points d'expérience.");
+                // fais le total des xp des enemies via map et ajoute au joueur actuel
+                player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
                 continu();
-            } */
+            }
 
         }
     }
@@ -195,7 +202,9 @@ public class Game {
                 io.clearTerminal();
                 break;
             case 5:
-                /* enemy.kill(); */
+                // appel au kill sur chaque ennemi prc vasy si on cheat pas c'est pas drole
+                // ahaha xd mdrr lol drole
+                enemy.forEach(Enemy::kill);
                 break;
             case 6:
                 player.kill();
@@ -203,7 +212,7 @@ public class Game {
         }
     }
 
-    public static void continu(){
+    public static void continu() {
         System.out.println("Appuyez sur entrée pour continuer...");
         io.readString();
     }

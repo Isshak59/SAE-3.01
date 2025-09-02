@@ -48,6 +48,17 @@ public class Boss extends Person {
         }
     }
 
+    /**
+     * FUcntion to add stat to the boss using name ( name must match with : {
+     * "Health", "Damage", "Defense",
+     * // "Dodge_Chance", "Drop_Luck" } )
+     * 
+     * @param amount
+     * @param name
+     * @return
+     * @throws IllegalStateException
+     * @throws IllegalArgumentException
+     */
     public boolean addStat(int amount, String name) throws IllegalStateException, IllegalArgumentException {
         if (statistique == null) {
             throw new IllegalStateException("Statistique is not initialized");

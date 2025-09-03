@@ -9,13 +9,18 @@ import main.java.person.Enemy;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.security.Timestamp;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
 
 /**
  * Classe utilitaire pour la gestion des entrées/sorties.
@@ -248,4 +253,46 @@ public class io {
             System.out.println("Erreur lors de la sauvegarde de la partie : " + e.getMessage());
         }
     }
+
+    /**
+     * 
+     * @return list of all saved players
+     */
+    public static List<Boss> getSaves() {
+        List<Boss> saves = new ArrayList<>();
+        File folder = new File("./ressources/saves/");
+        File[] files = folder.listFiles((dir, name) -> name.endsWith(".dat"));
+        if (files != null) {
+            for (File file : files) {
+                try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
+                    Boss player = (Boss) stream.readObject();
+                    saves.add(player);
+                } catch (IOException | ClassNotFoundException e) {
+                    System.out.println("Erreur lors de la lecture de la sauvegarde : " + e.getMessage());
+                }
+            }
+        }
+        return saves;
+    }
+
+    /**
+     * @return date hashMap with key the date of creation and value the date of last
+     *         modification
+     */
+    public static List<HashMap<Date, Date>> getLastSaveDates() {
+        List<HashMap<Date, Date>> saveDates = new ArrayList<>();
+        File folder = new File("./ressources/saves/");
+        File[] files = folder.listFiles((dir, name) -> name.endsWith(".dat"));
+        if (files != null) {
+            for (File file : files) {
+                HashMap<Date, Date> saveData = new HashMap<>();
+                String tsString = file.getName().split("-")[1].split(".")[0];
+                Date ts = new Date(Long.parseLong(tsString));
+                saveData.put(ts, new Date(file.lastModified()));
+                saveDates.add(saveData);
+            }
+        }
+        return saveDates;
+    }
+
 }

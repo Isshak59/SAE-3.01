@@ -2,12 +2,11 @@ package main.java.person;
 
 import main.java.utils.io;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.utils.Couleur;;
 
-public class Boss extends Person implements Serializable {
+public class Boss extends Person {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
@@ -33,10 +32,10 @@ public class Boss extends Person implements Serializable {
 
     public void setExperience(int experience) {
         int currentLvl = this.getNiveau();
-        this.setExperience(experience);
-        if (currentLvl != this.getNiveau()) {
-            // add points when lvl up
-            while (this.getNiveau() > this.getPoints()) {
+        while (this.getNiveau() <= this.getExperience()) {
+            super.setExperience(experience);
+            if (currentLvl != this.getNiveau()) {
+                // add points when lvl up
                 points += this.getPoints() - currentLvl;
                 // random number between 0 and 100
                 int randomSpellIndex = (int) (Math.random() * 100);
@@ -69,7 +68,7 @@ public class Boss extends Person implements Serializable {
             this.points -= amount;
             switch (name) {
                 case "Health":
-                    getStatistique().setHealth(getStatistique().getHealth() + amount);
+                    getStatistique().setHealing(getStatistique().getHealth() + amount);
                     break;
                 case "Damage":
                     getStatistique().setDamage(getStatistique().getDamage() + amount);

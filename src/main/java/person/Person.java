@@ -2,7 +2,9 @@ package main.java.person;
 
 import java.io.Serializable;
 
+import main.java.utils.Couleur;
 import main.java.utils.Dice;
+import main.java.utils.io;
 
 public class Person implements Serializable {
     private final double LEVELUP_DAMAGE = 5.0;
@@ -95,6 +97,7 @@ public class Person implements Serializable {
     public void setExperience(double experience) {
         this.experience = experience;
         if (this.experience >= this.niveau) {
+            this.experience -= this.niveau;
             this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
                     LEVELUP_DODGE_CHANCE * this.niveau, LEVELUP_DROP_LUCK * this.niveau);
         }
@@ -115,6 +118,7 @@ public class Person implements Serializable {
      */
     private void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.statistique.levelUp(damage, health, defense, dodge_chance, drop_luck);
+        this.niveau++;
     }
 
     /**
@@ -124,8 +128,7 @@ public class Person implements Serializable {
      */
     public void attack(Person target) {
         double damage = this.statistique.getDamage() + Dice.roll(12);
-        System.out.println("A pris " + damage + " de dégâts");
-        target.takeDamage(damage);
+        this.attack(target, damage);
     }
 
     /**
@@ -135,7 +138,8 @@ public class Person implements Serializable {
      * @param damage The amount of damage to deal.
      */
     public void attack(Person target, double damage) {
-        System.out.println(this.getName() + " a infligé " + damage + " de dégâts");
+        Couleur.printJaune(this.getName() + " a essayé d'infliger " + damage + " de dégâts");
+        io.wait(500);
         target.takeDamage(damage);
     }
 
@@ -145,9 +149,16 @@ public class Person implements Serializable {
      * @param damage The amount of damage to take.
      */
     public void takeDamage(double damage) {
-        this.hp -= Math.max(0, damage - this.statistique.getDefense());
+        double actualDamage = Math.max(0, damage - this.statistique.getDefense());
+        this.hp -= actualDamage;
+        if (this instanceof main.java.person.Enemy) {
+            Couleur.printVert(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+        } else {
+            Couleur.printRouge(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+        }
         if (this.hp <= 0) {
             this.alive = false;
+            this.hp = 0;
         }
     }
 

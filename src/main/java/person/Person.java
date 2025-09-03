@@ -1,8 +1,10 @@
 package main.java.person;
 
+import java.io.Serializable;
+
 import main.java.utils.Dice;
 
-public class Person {
+public class Person implements Serializable {
     private final double LEVELUP_DAMAGE = 5.0;
     private final double LEVELUP_HEALTH = 10.0;
     private final double LEVELUP_DEFENSE = 3.0;
@@ -21,7 +23,6 @@ public class Person {
     private int lastHealWave = 0;
 
     public Person() {
-
     }
 
     public Person(String name, int hpmax, int niveau, Stats statistique) {

@@ -4,6 +4,7 @@ import main.java.ennemies.*;
 import main.java.person.Boss;
 import main.java.person.Enemy;
 import main.java.person.Stats;
+import main.java.utils.Saves;
 import main.java.utils.io;
 import main.java.person.Spell;
 import main.java.person.SpellType;
@@ -52,7 +53,10 @@ public class Main {
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
                     try {
+                        System.out.println("[DEBUG] Chargement des sauvegardes...");
+                        Saves.choiceSave();
                         Thread.sleep(1000);
+                        io.promptEnter();
                     } catch (Exception e) {
                         System.err.println(e);
                     }

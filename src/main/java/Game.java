@@ -8,6 +8,7 @@ import main.java.ennemies.Magician;
 import main.java.person.Boss;
 import main.java.person.Enemy;
 import main.java.person.Stats;
+import main.java.utils.Saves;
 import main.java.utils.io;
 
 public class Game {
@@ -46,7 +47,7 @@ public class Game {
             case 3:
                 final long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
                 lastSave = currentTime;
-                io.saveGame(currentTime, player);
+                Saves.saveGame(currentTime, player);
                 System.out.println("Partie sauvegardée !");
                 io.promptEnter();
                 System.exit(0);

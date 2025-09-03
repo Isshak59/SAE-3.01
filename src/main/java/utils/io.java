@@ -236,6 +236,18 @@ public class io {
         io.readString();
     }
 
+    public record SaveData(Boss player, long creationDate, long editDate) {
+    }
+
+    /**
+     * Create a vec of saveData.
+     * 
+     * @return List<SaveData> all saved data
+     */
+    public static List<SaveData> createSaveDataVec() {
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
     public static void saveGame(long currentTime, Boss player) {
         savePlayer(currentTime, player);
     }
@@ -295,4 +307,32 @@ public class io {
         return saveDates;
     }
 
+    /**
+     * Load a save from a string path
+     * 
+     * @param filePath
+     * @return
+     */
+    public static Boss loadSave(String filePath) {
+        try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(filePath))) {
+            return (Boss) stream.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Erreur lors du chargement de la sauvegarde : " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Delete a save file.
+     * 
+     * @param filePath The path of the save file to delete.
+     */
+    public static void deleteSave(String filePath) {
+        File file = new File(filePath);
+        if (file.delete()) {
+            System.out.println("Sauvegarde supprimée avec succès.");
+        } else {
+            System.out.println("Échec de la suppression de la sauvegarde.");
+        }
+    }
 }

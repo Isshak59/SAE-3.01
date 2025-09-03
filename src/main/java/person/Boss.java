@@ -12,7 +12,7 @@ public class Boss extends Person {
     private int points;
     private List<Spell> spells = new ArrayList<Spell>();
 
-    Boss(int hpmax, int niveau, Stats statistique) {
+    public Boss(int hpmax, int niveau, Stats statistique) {
         super("BOSS [WIP AUTORISER L'USER DE METTRE LE SIEN]", hpmax, niveau, statistique);
     }
 
@@ -89,52 +89,49 @@ public class Boss extends Person {
         return canUp;
     }
 
-
     public void useSpell(List<Enemy> enemies) {
-    if (spells.isEmpty()) {
-        System.out.println(" Vous n'avez encore appris aucun sort ");
-        return;
-    }
-
-    System.out.println("\n=== VOS SORTS DU BOSS ===");
-    for (int i = 0; i < spells.size(); i++) {
-        Spell s = spells.get(i);
-        String status = s.canCast() ? " disponible" : " cooldown (" + s.getType().getCooldown() + ")";
-        System.out.println((i + 1) + ". " + s.getType().getName() + " - " + status);
-    }
-    System.out.println((spells.size() + 1) + ". Annuler");
-    System.out.print(" Choisis un sort à lancer : ");
-
-    List<Integer> possibleChoices = new ArrayList<>();
-    for (int i = 1; i <= spells.size() + 1; i++) {
-        possibleChoices.add(i);
-    }
-
-    int choice = main.java.utils.io.readInt(possibleChoices);
-
-    if (choice == spells.size() + 1) {
-        System.out.println("Le boss ne lance pas de sort...");
-        return;
-    }
-
-    Spell chosen = spells.get(choice - 1);
-
-    if (!chosen.canCast()) {
-        System.out.println( chosen.getType().getName() + " est encore en recharge !");
-        return;
-    }
-
-    if (chosen.getType() == SpellType.RAY_OF_FROST) {
-        if (enemies.isEmpty()) {
-            System.out.println(" Aucun ennemi à attaquer !");
+        if (spells.isEmpty()) {
+            System.out.println(" Vous n'avez encore appris aucun sort ");
             return;
         }
-        chosen.cast(this, List.of(enemies.get(0))); 
-    } else {
-        chosen.cast(this, enemies);
+
+        System.out.println("\n=== VOS SORTS DU BOSS ===");
+        for (int i = 0; i < spells.size(); i++) {
+            Spell s = spells.get(i);
+            String status = s.canCast() ? " disponible" : " cooldown (" + s.getType().getCooldown() + ")";
+            System.out.println((i + 1) + ". " + s.getType().getName() + " - " + status);
+        }
+        System.out.println((spells.size() + 1) + ". Annuler");
+        System.out.print(" Choisis un sort à lancer : ");
+
+        List<Integer> possibleChoices = new ArrayList<>();
+        for (int i = 1; i <= spells.size() + 1; i++) {
+            possibleChoices.add(i);
+        }
+
+        int choice = main.java.utils.io.readInt(possibleChoices);
+
+        if (choice == spells.size() + 1) {
+            System.out.println("Le boss ne lance pas de sort...");
+            return;
+        }
+
+        Spell chosen = spells.get(choice - 1);
+
+        if (!chosen.canCast()) {
+            System.out.println(chosen.getType().getName() + " est encore en recharge !");
+            return;
+        }
+
+        if (chosen.getType() == SpellType.RAY_OF_FROST) {
+            if (enemies.isEmpty()) {
+                System.out.println(" Aucun ennemi à attaquer !");
+                return;
+            }
+            chosen.cast(this, List.of(enemies.get(0)));
+        } else {
+            chosen.cast(this, enemies);
+        }
     }
-}
-
-
 
 }

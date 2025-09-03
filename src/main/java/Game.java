@@ -6,13 +6,14 @@ import main.java.ennemies.Boot;
 import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
 import main.java.ennemies.Magician;
+import main.java.person.Boss;
 import main.java.person.Enemy;
 import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
 
 public class Game {
-    public static void play(Person player) {
+    public static void play(Boss player) {
 
         while (player.isAlive()) {
             io.clearTerminal();
@@ -77,8 +78,8 @@ public class Game {
         }
     }
 
-    static void inGameMenu(Person player) {
-        // io.clearTerminal();
+    static void inGameMenu(Boss player) {
+        io.clearTerminal();
         System.out.println("=========== Menu ===========");
         System.out.println(" 1. Chercher un ennemi");
         System.out.println(" 2. Se soigner");
@@ -105,8 +106,8 @@ public class Game {
         }
     }
 
-    static void combat(Person player, Wave wave) {
-        // io.clearTerminal();
+    static void combat(Boss player, Wave wave) {
+        io.clearTerminal();
         while (!wave.estTerminee() && player.isAlive()) {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
@@ -183,20 +184,20 @@ public class Game {
                 } catch (Exception e) {
                     System.err.println(e);
                 }
-                // io.clearTerminal();
+                io.clearTerminal();
                 break;
             case 2:
                 System.out.println("WIP");
                 continu();
                 break;
             case 3:
-                // io.clearTerminal();
+                io.clearTerminal();
                 System.out.println(player.getStatistique());
                 continu();
                 io.clearTerminal();
                 break;
             case 4:
-                // io.clearTerminal();
+                io.clearTerminal();
                 System.out.println(enemy);
                 continu();
                 io.clearTerminal();

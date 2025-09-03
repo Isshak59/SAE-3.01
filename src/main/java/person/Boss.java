@@ -32,7 +32,7 @@ public class Boss extends Person {
 
     public void setExperience(int experience) {
         int currentLvl = this.getNiveau();
-        while (this.getNiveau() >= this.getExperience()) {
+        while (this.getNiveau() <= this.getExperience()) {
             super.setExperience(experience);
             if (currentLvl != this.getNiveau()) {
                 // add points when lvl up

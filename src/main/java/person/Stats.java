@@ -15,7 +15,6 @@ public class Stats {
         this.defense = defense;
         this.dodge_chance = dodge_chance;
         this.drop_luck = drop_luck;
-        this.drop_luck = drop_luck;
     }
 
     public double getDamage() {

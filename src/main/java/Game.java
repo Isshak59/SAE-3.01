@@ -1,13 +1,11 @@
 package main.java;
 
 import java.util.List;
-import main.java.ennemies.Boot;
-import main.java.ennemies.Homer;
-import main.java.ennemies.Knight;
-import main.java.ennemies.Magician;
+import main.java.ennemies.*;
 import main.java.person.Boss;
 import main.java.person.Enemy;
 import main.java.person.Stats;
+import main.java.utils.Saves;
 import main.java.utils.io;
 
 public class Game {
@@ -46,7 +44,7 @@ public class Game {
             case 3:
                 final long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
                 lastSave = currentTime;
-                io.saveGame(currentTime, player);
+                Saves.saveGame(currentTime, player);
                 System.out.println("Partie sauvegardée !");
                 io.promptEnter();
                 System.exit(0);
@@ -57,9 +55,10 @@ public class Game {
                 System.out.println(" 2. Mage");
                 System.out.println(" 3. Bottes");
                 System.out.println(" 4. Homer");
+                System.out.println(" 5. Gerson");
 
                 final java.util.List<Integer> enemyList = new java.util.ArrayList<>();
-                enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+                enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
                 final int enemyChoice = io.readInt(enemyList);
 
                 Enemy e;
@@ -77,11 +76,16 @@ public class Game {
                     case 4:
                         e = new Homer(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                         break;
+                    case 5:
+                        e = new Gerson(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
                     default:
                         e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
                         break;
                 }
 
+                io.clearTerminal();
+                e.afficher();
                 menuInCombat(player, List.of(e), wave);
 
                 break;
@@ -183,7 +187,6 @@ public class Game {
                 break;
             case 5:
                 // appel au kill sur chaque ennemi prc vasy si on cheat pas c'est pas drole
-                // ahaha xd mdrr lol drole
                 enemy.forEach(Enemy::kill);
                 break;
             case 6:

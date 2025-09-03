@@ -1,11 +1,16 @@
 package main.java.person;
 
-public class Stats {
+import java.io.Serializable;
+
+public class Stats implements Serializable {
     private double damage;
     private double health;
     private double defense;
     private double dodge_chance;
     private double drop_luck;
+
+    public Stats() {
+    }
 
     public Stats(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage = damage;

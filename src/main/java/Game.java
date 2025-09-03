@@ -1,14 +1,12 @@
 package main.java;
 
 import java.util.List;
-
 import main.java.ennemies.Boot;
 import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
 import main.java.ennemies.Magician;
 import main.java.person.Boss;
 import main.java.person.Enemy;
-import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
 
@@ -156,7 +154,7 @@ public class Game {
         }
     }
 
-    static void menuInCombat(Person player, List<Enemy> enemy) {
+    static void menuInCombat(Boss player, List<Enemy> enemy) {
         io.printLine();
         System.out.println("=== Menu de Combat ===");
         System.out.println(" 1. Attaquer");
@@ -189,7 +187,7 @@ public class Game {
                 io.clearTerminal();
                 break;
             case 2:
-                System.out.println("WIP");
+                player.useSpell(enemy);
                 io.promptEnter();
                 break;
             case 3:

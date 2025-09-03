@@ -136,7 +136,7 @@ public class Boss extends Person {
 
     public void personnaliser() {
         int niveau = this.getNiveau() ;
-        while (this.getNiveau() > 0) {
+        while (niveau > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");
             System.out.println("1. Dégâts (" + getStatistique().getDamage() + ")");

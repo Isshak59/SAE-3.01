@@ -1,27 +1,26 @@
 package main.java.person;
 
 import main.java.utils.io;
+
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Boss extends Person {
+public class Boss extends Person implements Serializable {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
 
-   
     private int points;
     private List<Spell> spells = new ArrayList<Spell>();
 
-     
+    public Boss() {
+        super();
+    }
+
     public Boss(String username, int hpmax, int niveau, Stats statistique) {
         super(username, hpmax, niveau, statistique);
     }
-
-    
-    
-
-    
 
     public int getPoints() {
         return points;
@@ -133,9 +132,8 @@ public class Boss extends Person {
         }
     }
 
-
     public void personnaliser() {
-        int niveau = this.getNiveau() ;
+        int niveau = this.getNiveau();
         while (niveau > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");
@@ -148,31 +146,28 @@ public class Boss extends Person {
             int nbPoint = 0;
             do {
                 System.out.print("Choisir le nombre de Point :");
-                nbPoint = io.readInt(List.of(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20));
-                
-             
+                nbPoint = io.readInt(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20));
+
             } while (niveau - nbPoint < 0);
-            
-           
+
             niveau -= nbPoint;
-           
-            if(choix == 1) {
+
+            if (choix == 1) {
                 getStatistique().setDamage(getStatistique().getDamage() + nbPoint);
             } else if (choix == 2) {
                 getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
-                this.setHpmax(this.getHpmax() + nbPoint); 
-            }  else if (choix == 4) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint*0.05); // +5% esquive
+                this.setHpmax(this.getHpmax() + nbPoint);
+            } else if (choix == 4) {
+                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint * 0.05); // +5% esquive
             } else {
                 System.out.println("Choix invalide !");
                 continue;
             }
 
-            
         }
 
-            System.out.println("\nPersonnalisation terminée !");
+        System.out.println("\nPersonnalisation terminée !");
     }
 
 }

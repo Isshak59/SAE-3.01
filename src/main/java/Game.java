@@ -96,8 +96,10 @@ public class Game {
         while (!wave.estTerminee() && player.isAlive()) {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
-                System.out.println("Plusieurs ennemis arrivent !");
-                io.printMultiEnemies(enemies);
+                System.out.println("⚠️ Plusieurs ennemis arrivent !");
+                //io.printMultiEnemies(enemies);
+                enemies.get(0).afficher(); // est-ce qu'on a vraiment besoin de montrer *tout* les enemies alors que c'est tous le même type ?
+                System.out.println("\n⚠️ Il y a " + enemies.size() + " " + enemies.get(0).getType() + "s au total.");
                 io.promptEnter("\nContinuer...");
                 menuInCombat(player, enemies, wave);
             } else {

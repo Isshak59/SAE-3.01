@@ -97,9 +97,8 @@ public class Game {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
-                // e.act(...) // L'action des ennemis
-                // ne doit pas être là
                 io.printMultiEnemies(enemies);
+                io.promptEnter("Continuer...");
                 menuInCombat(player, enemies, wave);
             } else {
                 Enemy enemy = enemies.get(0);

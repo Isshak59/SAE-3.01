@@ -221,7 +221,7 @@ public class io {
         }
         for (int line = 0; line < enemyStats.get(0).size(); line++) {
             for (int col = 0; col < enemyStats.size(); col++) {
-                System.out.print(enemyStats.get(col).get(line) + "\t");
+                System.out.print(enemyStats.get(col).get(line) + "\t\t");
             }
             System.out.println();
         }

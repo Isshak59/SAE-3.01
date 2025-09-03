@@ -36,7 +36,7 @@ public class Main {
 
                     Story.afficheStory();
                     System.out.println("\n");
-                    Game.continu();
+                    io.promptEnter();
 
                     System.out.println("Entrez votre nom :");
                     String username = io.readString();

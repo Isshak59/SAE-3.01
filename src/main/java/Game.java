@@ -135,7 +135,7 @@ public class Game {
             if (!player.isAlive()) {
                 io.clearTerminal();
                 System.out.println("Vous êtes mort !");
-                continu();
+                io.promptEnter();
             } else {
                 System.out.println("Vous avez vaincu l'ennemi !");
                 // Join le vec pour avoir les name sur une ligne join par virgule
@@ -149,7 +149,7 @@ public class Game {
                 // fais le total des xp des enemies via map et ajoute au joueur actuel
                 player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
                 System.out.println();
-                continu();
+                io.promptEnter();
                 io.clearTerminal();
             }
 
@@ -190,18 +190,18 @@ public class Game {
                 break;
             case 2:
                 System.out.println("WIP");
-                continu();
+                io.promptEnter();
                 break;
             case 3:
                 io.clearTerminal();
                 System.out.println(player.getStatistique());
-                continu();
+                io.promptEnter();
                 io.clearTerminal();
                 break;
             case 4:
                 io.clearTerminal();
                 System.out.println(enemy);
-                continu();
+                io.promptEnter();
                 io.clearTerminal();
                 break;
             case 5:
@@ -213,10 +213,5 @@ public class Game {
                 player.kill();
                 break;
         }
-    }
-
-    public static void continu() {
-        System.out.println("Appuyez sur entrée pour continuer...");
-        io.readString();
     }
 }

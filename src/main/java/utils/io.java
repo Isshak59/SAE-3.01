@@ -217,4 +217,12 @@ public class io {
         }
     }
 
+    /**
+     * Affiche un prompt "appuyez sur entrée pour continuer..."
+     */
+    public static void promptEnter() {
+        System.out.println("Appuyez sur entrée pour continuer...");
+        io.readString();
+    }
+
 }

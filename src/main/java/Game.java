@@ -14,73 +14,9 @@ public class Game {
     private static long lastSave = 0;
 
     public static void play(Boss player) {
-
         while (player.isAlive()) {
             io.clearTerminal();
-            System.out.println("=========== Menu ===========");
-            System.out.println(" 1. Bouter un ennemi");
-            System.out.println(" 2. Se soigner");
-            System.out.println(" 3. Sauvegarder et quitter");
-            System.out.println(" 4. <DEMO>. choisir un ennemi");
-            System.out.println("============================");
-
-            java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-            possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
-
-            int gameChoice = io.readInt(possibilitiesList);
-            Wave wave = new Wave((int) (Math.random() * 5));
-
-            switch (gameChoice) {
-                case 1:
-                    combat(player, wave);
-                    break;
-                case 2:
-                    player.heal(wave.getWave());
-                    break;
-                case 3:
-                    long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
-                    lastSave = currentTime;
-                    io.saveGame(currentTime, player);
-                    System.out.println("Partie sauvegardée !");
-                    io.promptEnter();
-                    System.exit(0);
-                    break;
-                case 4:
-                    io.clearTerminal();
-                    System.out.println(" 1. Chevalier");
-                    System.out.println(" 2. Mage");
-                    System.out.println(" 3. Bottes");
-                    System.out.println(" 4. Homer");
-
-                    java.util.List<Integer> enemyList = new java.util.ArrayList<>();
-                    enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
-                    int enemyChoice = io.readInt(enemyList);
-
-                    Enemy e;
-
-                    switch (enemyChoice) {
-                        case 1:
-                            e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
-                            break;
-                        case 2:
-                            e = new Magician(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
-                            break;
-                        case 3:
-                            e = new Boot(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
-                            break;
-                        case 4:
-                            e = new Homer(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
-                            break;
-                        default:
-                            e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
-                            break;
-                    }
-
-                    menuInCombat(player, List.of(e));
-
-                    break;
-
-            }
+            inGameMenu(player);
         }
     }
 
@@ -90,10 +26,11 @@ public class Game {
         System.out.println(" 1. Chercher un ennemi");
         System.out.println(" 2. Se soigner");
         System.out.println(" 3. Sauvegarder et quitter");
+        System.out.println(" 4. <DEMO>. choisir un ennemi");
         System.out.println("============================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
-        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3));
+        possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
 
         int gameChoice = io.readInt(possibilitiesList);
 
@@ -107,9 +44,48 @@ public class Game {
                 player.heal(wave.getWave());
                 break;
             case 3:
-
+                long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
+                lastSave = currentTime;
+                io.saveGame(currentTime, player);
+                System.out.println("Partie sauvegardée !");
+                io.promptEnter();
                 System.exit(0);
                 break;
+            case 4:
+                io.clearTerminal();
+                System.out.println(" 1. Chevalier");
+                System.out.println(" 2. Mage");
+                System.out.println(" 3. Bottes");
+                System.out.println(" 4. Homer");
+
+                java.util.List<Integer> enemyList = new java.util.ArrayList<>();
+                enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
+                int enemyChoice = io.readInt(enemyList);
+
+                Enemy e;
+
+                switch (enemyChoice) {
+                    case 1:
+                        e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
+                    case 2:
+                        e = new Magician(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
+                    case 3:
+                        e = new Boot(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
+                    case 4:
+                        e = new Homer(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
+                    default:
+                        e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        break;
+                }
+
+                menuInCombat(player, List.of(e));
+
+                break;
+
         }
     }
 
@@ -119,18 +95,10 @@ public class Game {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
-                // for (Enemy enemy : enemies) {
-
-                // while (enemy.isAlive()) {
-                // System.out.println(" === Combat ===");
-                // enemy.afficher();
-                // menuInCombat(player, enemy);
-                // }
-                // }
+                //enemies.forEach(e -> e.act(wave.getWave(), player));
                 io.printMultiEnemies(enemies);
                 menuInCombat(player, enemies);
             } else {
-
                 Enemy enemy = enemies.get(0);
                 while (enemy.isAlive()) {
                     System.out.println("        === Combat ===");
@@ -164,7 +132,6 @@ public class Game {
     }
 
     static void menuInCombat(Boss player, List<Enemy> enemy) {
-        io.printLine();
         System.out.println("=== Menu de Combat ===");
         System.out.println(" 1. Attaquer");
         System.out.println(" 2. Utiliser de la magie");
@@ -172,7 +139,7 @@ public class Game {
         System.out.println(" 4. Voir les statistiques de l'ennemi");
         System.out.println(" 5. <DEMO> Tuer l'ennemi");
         System.out.println(" 6. <DEMO> Se tuer");
-        System.out.println("=======================");
+        System.out.println("======================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
@@ -192,11 +159,7 @@ public class Game {
                 }
                 Enemy enemyTarget = enemy.get(0);
                 player.attack(enemyTarget);
-                try {
-                    Thread.sleep(1000);
-                } catch (Exception e) {
-                    System.err.println(e);
-                }
+                io.promptEnter();
                 io.clearTerminal();
                 break;
             case 2:

@@ -47,10 +47,10 @@ public class Boss extends Person implements Serializable {
     }
 
     /**
-     * FUcntion to add stat to the boss using name ( name must match with : {
-     * "Health", "Damage", "Defense",
-     * // "Dodge_Chance", "Drop_Luck" } )
-     * 
+     * Function to add stat to the boss using name must match with : {
+     * "Health","Damage","Defense",
+     * "Dodge_Chance","Drop_Luck"
+     *
      * @param amount
      * @param name
      * @return
@@ -143,7 +143,7 @@ public class Boss extends Person implements Serializable {
             System.out.println("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
             int choix = io.readInt(List.of(1, 2, 3, 4));
-            int nbPoint = 0;
+            int nbPoint;
             do {
                 System.out.print("Choisir le nombre de Point :");
                 nbPoint = io.readInt(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20));

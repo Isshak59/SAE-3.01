@@ -16,7 +16,6 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.security.Timestamp;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -245,7 +244,17 @@ public class io {
      * @return List<SaveData> all saved data
      */
     public static List<SaveData> createSaveDataVec() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        List<SaveData> saveDataList = new ArrayList<>();
+        List<Boss> saves = getSaves();
+        List<HashMap<Date, Date>> saveDates = getLastSaveDates();
+        for (int i = 0; i < saves.size(); i++) {
+            Boss player = saves.get(i);
+            HashMap<Date, Date> dates = saveDates.get(i);
+            Date creationDate = (Date) dates.keySet().toArray()[0];
+            Date editDate = dates.get(creationDate);
+            saveDataList.add(new SaveData(player, creationDate.getTime(), editDate.getTime()));
+        }
+        return saveDataList;
     }
 
     public static void saveGame(long currentTime, Boss player) {

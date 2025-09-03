@@ -152,6 +152,18 @@ public class io {
         }
     }
 
+    public static void printDelayedTXT(String path) {
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                System.out.println(ligne);
+                wait(25);
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+        }
+    }
+
     /**
      * renvois un fichier .txt ligne par ligne
      * 
@@ -267,5 +279,28 @@ public class io {
                 }
             }
         }
+    }
+
+    /**
+     * Affiche un message ave un délai entre chaque lignes
+     * @param message Le message à afficher
+     * @param delay Le délai entre chaque ligne
+     * @param color La couleur du texte
+     */
+    public static void lineDelayedPrint(String message, int delay, String color) {
+        String[] lines = message.split("\n");
+        for (String line : lines) {
+            System.out.println(color + line + Couleur.RESET);
+            wait(delay);
+        }
+    }
+
+    /**
+     * Affiche un message avec un délai entre chaque ligne en couleur par défaut
+     * @param message Le message à afficher
+     * @param delay Le délai entre chaque ligne
+     */
+    public static void lineDelayedPrint(String message, int delay) {
+        lineDelayedPrint(message, delay, Couleur.RESET);
     }
 }

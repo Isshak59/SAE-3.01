@@ -19,7 +19,8 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
-        Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+        // Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1,
+        // 0.5));
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -46,6 +47,7 @@ public class Main {
 
                     currentPlayer = new Boss(username, 150, 20, new Stats(4, 100, 5, 0.1, 0.5));
                     currentPlayer.personnaliser();
+                    System.out.println("[DEBUG] currentPlayer xp: " + currentPlayer.getExperience());
                     Game.play(currentPlayer);
                     Game.play(currentPlayer);
 
@@ -91,7 +93,7 @@ public class Main {
                     targets.add(enemyTarget);
 
                     // Lancer le sort
-                    frostbite.cast(testPerson, targets);
+                    // frostbite.cast(testPerson, targets);
                     break;
             }
 

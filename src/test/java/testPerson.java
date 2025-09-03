@@ -48,5 +48,11 @@ public class testPerson {
         p1.setExperience(1);
         assertTrue(p1.getExperience() == 0);
         assertTrue(p1.getNiveau() == 2);
+        p1.setExperience(2);
+        assertTrue(p1.getExperience() == 0);
+        assertTrue(p1.getNiveau() == 3);
+        p1.setExperience(3);
+        assertTrue(p1.getExperience() == 0);
+        assertTrue(p1.getNiveau() == 4);
     }
 }

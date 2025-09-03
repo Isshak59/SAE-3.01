@@ -127,6 +127,9 @@ public class Game {
                 System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
                         " points d'expérience.");
                 // fais le total des xp des enemies via map et ajoute au joueur actuel
+                System.out.println(
+                        "[DEBUG] current new xp player:" + (enemies.stream().mapToDouble(Enemy::getExperience).sum()
+                                + player.getExperience()));
                 player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
                 System.out.println();
                 io.promptEnter();
@@ -140,7 +143,9 @@ public class Game {
 
         io.clearTerminal();
 
-        System.out.println(player.getName() + " lv " + player.getNiveau() + ": " + player.getHp() + "/" + player.getHpmax() + "PV\n=== Menu de Combat ===\n 1. Attaquer\n 2. Utiliser de la magie\n 3. Voir mes statistiques\n 4. Voir les statistiques de l'ennemi\n 5. <DEMO> Tuer l'ennemi\n 6. <DEMO> Se tuer\n======================");
+        System.out.println(player.getName() + " lv " + player.getNiveau() + ": " + player.getHp() + "/"
+                + player.getHpmax()
+                + "PV\n=== Menu de Combat ===\n 1. Attaquer\n 2. Utiliser de la magie\n 3. Voir mes statistiques\n 4. Voir les statistiques de l'ennemi\n 5. <DEMO> Tuer l'ennemi\n 6. <DEMO> Se tuer\n======================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
@@ -151,17 +156,14 @@ public class Game {
         switch (combatChoice) {
             case 1:
                 // if (enemies.size()>1) {
-                //     //...
+                // //...
                 // }
                 // else{
-                //     player.attack(enemies.get(0));
+                // player.attack(enemies.get(0));
                 // }
-            
-            
-            
-            
-                if (enemies.size() > 1){
-                    
+
+                if (enemies.size() > 1) {
+
                     for (Enemy e : enemies) {
                         player.attack(e, player.getStatistique().getDamage() / enemies.size());
                         e.act(wave.getWave(), player);

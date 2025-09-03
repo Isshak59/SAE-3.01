@@ -20,6 +20,7 @@ public class Boss extends Person {
 
     public Boss(String username, int hpmax, int niveau, Stats statistique) {
         super(username, hpmax, niveau, statistique);
+        super.setExperience(0);
     }
 
     public int getPoints() {

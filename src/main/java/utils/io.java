@@ -55,7 +55,7 @@ public class io {
             String choice = in.nextLine();
             return choice;
         } catch (Exception e) {
-            System.out.println("Il y avait une erreur : " + e.getMessage());
+            System.out.println("Il y a eu une erreur : " + e.getMessage());
             return "";
         }
     }
@@ -157,7 +157,7 @@ public class io {
             String ligne;
             while ((ligne = br.readLine()) != null) {
                 System.out.println(ligne);
-                wait(25);
+                wait(10);
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());

@@ -41,7 +41,7 @@ public class Main {
                     Story.afficheStory();
                     System.out.println("\n");
                     io.promptEnter();
-                    System.out.println("Entrez votre nom :");
+                    System.out.print("Entrez votre nom : ");
                     String username = io.readString();
                     io.clearTerminal();
 

@@ -98,14 +98,14 @@ public class Game {
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
                 io.printMultiEnemies(enemies);
-                io.promptEnter("Continuer...");
+                io.promptEnter("\nContinuer...");
                 menuInCombat(player, enemies, wave);
             } else {
                 Enemy enemy = enemies.get(0);
                 while (enemy.isAlive()) {
                     System.out.println("        === Combat ===");
                     enemy.afficher();
-                    io.promptEnter("Continuer...");
+                    io.promptEnter("\nContinuer...");
                     menuInCombat(player, enemies, wave);
                 }
             }
@@ -178,6 +178,7 @@ public class Game {
             case 2:
                 player.useSpell(enemies);
                 io.promptEnter();
+                io.clearTerminal();
                 break;
             case 3:
                 io.clearTerminal();

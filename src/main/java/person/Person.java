@@ -139,7 +139,7 @@ public class Person implements Serializable {
      * @param damage The amount of damage to deal.
      */
     public void attack(Person target, double damage) {
-        io.delayedPrint(this.getName() + " a essayé d'infliger " + damage + " de dégâts", 10, Couleur.JAUNE);
+        io.delayedPrint("🗡️ " + this.getName() + " a essayé d'infliger " + damage + " de dégâts", 10, Couleur.JAUNE);
         io.wait(500);
         target.takeDamage(damage);
     }
@@ -153,9 +153,9 @@ public class Person implements Serializable {
         double actualDamage = Math.max(0, damage - this.statistique.getDefense());
         this.hp -= actualDamage;
         if (this instanceof main.java.person.Enemy) {
-            io.delayedPrint(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.VERT);
+            io.delayedPrint("🛡️ " + this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.VERT);
         } else {
-            io.delayedPrint(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.ROUGE);
+            io.delayedPrint("❤️ " + this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.ROUGE);
         }
         io.wait(500);
         if (this.hp <= 0) {

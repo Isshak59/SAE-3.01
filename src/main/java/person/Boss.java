@@ -148,7 +148,7 @@ public class Boss extends Person {
             int choix = io.readInt(List.of(1, 2, 3, 4));
             int nbPoint;
             do {
-                System.out.print("Choisir le nombre de Point :");
+                System.out.print("Combien de points à dépenser ? ");
                 nbPoint = io.readInt(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20));
 
             } while (niveau - nbPoint < 0);

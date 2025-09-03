@@ -148,6 +148,7 @@ public class Person implements Serializable {
         this.hp -= Math.max(0, damage - this.statistique.getDefense());
         if (this.hp <= 0) {
             this.alive = false;
+            this.hp = 0;
         }
     }
 

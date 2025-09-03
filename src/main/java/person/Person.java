@@ -46,6 +46,16 @@ public class Person {
         return statistique;
     }
 
+    public String getStatsToString() {
+        return (
+            statistique.toString() +
+            "\nHP\t: [" + hp + "/" + hpmax + "]" +
+            "\nNiveau\t: " + niveau +
+            "\nExp\t: " + experience +
+            "\n--------------------"
+        );
+    }
+
     public void setStatistique(Stats statistique) {
         this.statistique = statistique;
     }

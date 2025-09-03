@@ -23,7 +23,7 @@ public class Game {
     static void inGameMenu(Boss player) {
         io.clearTerminal();
         System.out.println("=========== Menu ===========");
-        System.out.println(" 1. Chercher un ennemi");
+        System.out.println(" 1. Se battre");
         System.out.println(" 2. Se soigner");
         System.out.println(" 3. Sauvegarder et quitter");
         System.out.println(" 4. <DEMO>. choisir un ennemi");
@@ -170,7 +170,7 @@ public class Game {
                 break;
             case 3:
                 io.clearTerminal();
-                System.out.println(player.getStatistique());
+                System.out.println(player.getStatsToString());
                 io.promptEnter();
                 io.clearTerminal();
                 break;

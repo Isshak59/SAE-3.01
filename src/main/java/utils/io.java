@@ -3,11 +3,16 @@ package main.java.utils;
 import java.util.List;
 import java.util.Scanner;
 
+import main.java.person.Boss;
 import main.java.person.Enemy;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileOutputStream;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -225,4 +230,15 @@ public class io {
         io.readString();
     }
 
+    public static void savePlayer(Boss player, long currentTime) {
+        String path = "/ressources/saves/player_save-" + currentTime + ".dat";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
+            // bin serialize the players stats
+            ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(path));
+            stream.writeObject(player);
+            stream.close();
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la sauvegarde de la partie : " + e.getMessage());
+        }
+    }
 }

@@ -82,7 +82,7 @@ public class Game {
                         break;
                 }
 
-                menuInCombat(player, List.of(e));
+                menuInCombat(player, List.of(e), wave);
 
                 break;
 
@@ -95,15 +95,15 @@ public class Game {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
-                //enemies.forEach(e -> e.act(wave.getWave(), player));
+                //enemies.forEach(e -> e.act(wave.getWave(), player)); // L'action des ennemis ne doit pas être là
                 io.printMultiEnemies(enemies);
-                menuInCombat(player, enemies);
+                menuInCombat(player, enemies, wave);
             } else {
                 Enemy enemy = enemies.get(0);
                 while (enemy.isAlive()) {
                     System.out.println("        === Combat ===");
                     enemy.afficher();
-                    menuInCombat(player, enemies);
+                    menuInCombat(player, enemies, wave);
                 }
             }
 
@@ -131,7 +131,7 @@ public class Game {
         }
     }
 
-    static void menuInCombat(Boss player, List<Enemy> enemy) {
+    static void menuInCombat(Boss player, List<Enemy> enemy, Wave wave) {
         System.out.println("=== Menu de Combat ===");
         System.out.println(" 1. Attaquer");
         System.out.println(" 2. Utiliser de la magie");
@@ -154,11 +154,13 @@ public class Game {
                     // pour l'instant faire comme ca prc la flemme t'as vu
                     for (Enemy e : enemy) {
                         player.attack(e, player.getStatistique().getDamage() / enemy.size());
+                        e.act(wave.getWave(), player);
                     }
                     return;
                 }
                 Enemy enemyTarget = enemy.get(0);
                 player.attack(enemyTarget);
+                enemyTarget.act(wave.getWave(), player);
                 io.promptEnter();
                 io.clearTerminal();
                 break;

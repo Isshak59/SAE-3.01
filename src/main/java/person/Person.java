@@ -126,7 +126,7 @@ public class Person {
      * @param damage The amount of damage to deal.
      */
     public void attack(Person target, double damage) {
-        System.out.println("A infligé " + damage + " de dégâts");
+        System.out.println(this.getName() + " a infligé " + damage + " de dégâts");
         target.takeDamage(damage);
     }
 

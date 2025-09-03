@@ -2,6 +2,7 @@ package main.java;
 
 import java.util.List;
 import main.java.ennemies.*;
+import main.java.utils.Couleur;
 import main.java.utils.Saves;
 import main.java.utils.io;
 import main.java.person.*;;
@@ -99,7 +100,7 @@ public class Game {
                 System.out.println("⚠️ Plusieurs ennemis arrivent !");
                 //io.printMultiEnemies(enemies);
                 enemies.get(0).afficher(); // est-ce qu'on a vraiment besoin de montrer *tout* les enemies alors que c'est tous le même type ?
-                System.out.println("\n⚠️ Il y a " + enemies.size() + " " + enemies.get(0).getType() + "s au total.");
+                Couleur.printJaune("\n⚠️ Il y a " + enemies.size() + " " + enemies.get(0).getType() + "s au total.");
                 io.promptEnter("\nContinuer...");
                 menuInCombat(player, enemies, wave);
             } else {
@@ -121,9 +122,7 @@ public class Game {
                 String enemyNames = enemies.size() > 1
                         ? String.join(", ", enemies.stream().map(Enemy::getType).toList())
                         : enemies.get(0).getType();
-                if (enemies.size() > 1) {
-                    System.out.println("Ennemis vaincus : " + enemyNames);
-                }
+                Couleur.printVert("🏆 Vous avez vaincu " + enemyNames);
                 // fais le total des xp des enemies via map
                 System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
                         " points d'expérience.");

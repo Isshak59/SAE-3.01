@@ -307,4 +307,73 @@ public class io {
     public static void lineDelayedPrint(String message, int delay) {
         lineDelayedPrint(message, delay, Couleur.RESET);
     }
+
+    public static String bubbleString(String message) {
+        String bubbleStart = "" + //
+                        "            && \n" + //
+                        "            &&&& \n" + //
+                        "            && &&& \n" + //
+                        "     &&&&&&&&&   &&&";
+        String singleChar = "&";
+        int messageLength = message.length()-7; //-7 pour compenser le " &&&&& " ajouté avant et après le message
+
+        StringBuilder bubbleContent = new StringBuilder();
+        bubbleContent.append(bubbleStart);
+
+        // Le dessus de la bulle
+        for (int i = 0; i < messageLength; i++) {
+            bubbleContent.append(singleChar);
+        }
+
+        // Ligne 1
+        bubbleContent.append("\n  ");
+        bubbleContent.append(singleChar.repeat(3));
+        bubbleContent.append(" ".repeat(message.length() + 8));
+        bubbleContent.append(singleChar.repeat(3));
+
+        // Ligne 2
+        bubbleContent.append("\n ");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 12));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 3
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 14));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 4 (avec le message)
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(7));
+        bubbleContent.append(message);
+        bubbleContent.append(" ".repeat(7));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 5
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 14));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 6
+        bubbleContent.append("\n ");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 12));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 7
+        bubbleContent.append("\n  ");
+        bubbleContent.append(singleChar.repeat(3));
+        bubbleContent.append(" ".repeat(message.length() + 8));
+        bubbleContent.append(singleChar.repeat(3));
+
+        // Ligne 8
+        bubbleContent.append("\n     ");
+        bubbleContent.append(singleChar.repeat(messageLength+15));
+
+        return bubbleContent.toString();
+    }
+
 }

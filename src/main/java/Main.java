@@ -1,6 +1,7 @@
 package main.java;
 
 import main.java.ennemies.*;
+import main.java.errors.NoSaveFoundException;
 import main.java.person.Boss;
 import main.java.person.Enemy;
 import main.java.person.Stats;
@@ -11,6 +12,7 @@ import main.java.person.SpellType;
 import main.java.utils.Couleur;
 
 public class Main {
+    private static Boss currentPlayer;
 
     public static void main(String[] args) {
         boolean running = true;
@@ -42,10 +44,10 @@ public class Main {
                     String username = io.readString();
                     io.clearTerminal();
 
-                    Boss userBoss = new Boss(username, 100, 20, new Stats(4, 100, 5, 0.1, 0.5));
-                    userBoss.personnaliser();
-                    Game.play(userBoss);
-                    Game.play(userBoss);
+                    currentPlayer = new Boss(username, 100, 20, new Stats(4, 100, 5, 0.1, 0.5));
+                    currentPlayer.personnaliser();
+                    Game.play(currentPlayer);
+                    Game.play(currentPlayer);
 
                     io.clearTerminal();
 
@@ -54,7 +56,11 @@ public class Main {
                     System.out.println("Vous avez choisi de charger une partie.");
                     try {
                         System.out.println("[DEBUG] Chargement des sauvegardes...");
-                        Saves.choiceSave();
+                        try {
+                            currentPlayer = Saves.choiceSave();
+                        } catch (NoSaveFoundException e) {
+                            System.err.println(e.getMessage());
+                        }
                         Thread.sleep(1000);
                         io.promptEnter();
                     } catch (Exception e) {

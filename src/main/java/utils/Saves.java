@@ -13,6 +13,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
+import main.java.errors.NoSaveFoundException;
 import main.java.person.Boss;
 
 public class Saves {
@@ -136,19 +137,32 @@ public class Saves {
         }
     }
 
-    public static void choiceSave() {
+    public static Boss choiceSave() throws NoSaveFoundException {
         List<Saves.SaveData> saves = createSaveDataVec();
         if (saves.isEmpty()) {
             System.out.println("Aucune sauvegarde disponible.");
             io.promptEnter();
-            return;
+            throw new NoSaveFoundException();
         }
+
+        List<Integer> validChoices = new ArrayList<>();
         for (int i = 0; i < saves.size(); i++) {
             Saves.SaveData save = saves.get(i);
             System.out.println((i + 1) + ". " + save.player().getName() + " - Créée le : "
                     + new Date(save.creationDate()).toString() + " - Dernière modification : "
                     + new Date(save.editDate()).toString());
+            validChoices.add(i + 1);
         }
-        io.promptEnter();
+
+        int choice = io.readInt(validChoices);
+        Saves.SaveData selectedSave = saves.get(choice - 1);
+        // Charger la sauvegarde
+        Boss loadedBoss = selectedSave.player;
+        if (loadedBoss != null) {
+            System.out.println("Sauvegarde chargée avec succès : " + loadedBoss.getName());
+            io.promptEnter();
+            return loadedBoss;
+        }
+        throw new NoSaveFoundException();
     }
 }

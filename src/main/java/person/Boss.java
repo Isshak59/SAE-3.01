@@ -32,10 +32,10 @@ public class Boss extends Person {
 
     public void setExperience(int experience) {
         int currentLvl = this.getNiveau();
-        super.setExperience(experience);
-        if (currentLvl != this.getNiveau()) {
-            // add points when lvl up
-            while (this.getNiveau() > this.getPoints()) {
+        while (this.getNiveau() >= this.getExperience()) {
+            super.setExperience(experience);
+            if (currentLvl != this.getNiveau()) {
+                // add points when lvl up
                 points += this.getPoints() - currentLvl;
                 // random number between 0 and 100
                 int randomSpellIndex = (int) (Math.random() * 100);

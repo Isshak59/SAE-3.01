@@ -2,12 +2,11 @@ package main.java.person;
 
 import main.java.utils.io;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import main.java.utils.Couleur;;
 
-public class Boss extends Person implements Serializable {
+public class Boss extends Person{
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
@@ -69,7 +68,7 @@ public class Boss extends Person implements Serializable {
             this.points -= amount;
             switch (name) {
                 case "Health":
-                    getStatistique().setHealth(getStatistique().getHealth() + amount);
+                    getStatistique().setHealing(getStatistique().getHealth() + amount);
                     break;
                 case "Damage":
                     getStatistique().setDamage(getStatistique().getDamage() + amount);

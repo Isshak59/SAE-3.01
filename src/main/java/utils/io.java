@@ -100,7 +100,7 @@ public class io {
      */
     public static void clearTerminal() {
 
-        for (int i = 999; i < 100; i++) {
+        for (int i = 0; i < 50; i++) {
             System.out.println();
         }
     }
@@ -232,7 +232,11 @@ public class io {
      * Affiche un prompt "appuyez sur entrée pour continuer..."
      */
     public static void promptEnter() {
-        System.out.println("Appuyez sur entrée pour continuer...");
+        promptEnter("Appuyez sur entrée pour continuer...");
+    }
+
+    public static void promptEnter(String s){
+        System.out.println(s);
         io.readString();
     }
 }

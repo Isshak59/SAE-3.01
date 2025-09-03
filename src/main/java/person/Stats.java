@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class Stats implements Serializable {
     private double damage;
-    private double health;
+    private double healing;
     private double defense;
     private double dodge_chance;
     private double drop_luck;
@@ -12,9 +12,9 @@ public class Stats implements Serializable {
     public Stats() {
     }
 
-    public Stats(double damage, double health, double defense, double dodge_chance, double drop_luck) {
+    public Stats(double damage, double healing, double defense, double dodge_chance, double drop_luck) {
         this.damage = damage;
-        this.health = health;
+        this.healing = healing;
         this.defense = defense;
         this.dodge_chance = dodge_chance;
         this.drop_luck = drop_luck;
@@ -25,7 +25,7 @@ public class Stats implements Serializable {
     }
 
     public double getHealth() {
-        return health;
+        return healing;
     }
 
     public double getDefense() {
@@ -48,7 +48,7 @@ public class Stats implements Serializable {
     public String toString() {
         return "\n--- STATISTIQUES ---" +
                 "\nDégâts       : " + (damage) +
-                "\nPoints de vie: " + (health) +
+                "\nVie rendu    : " + (healing) +
                 "\nDéfense      : " + (defense) +
                 "\nEsquive      : " + (Math.round(dodge_chance * 100) / 10.0) + "%" + // converti en pourcentage car
                                                                                       // c'est mieux
@@ -63,7 +63,7 @@ public class Stats implements Serializable {
      *         object.
      */
     public Stats copy() {
-        return new Stats(damage, health, defense, dodge_chance, drop_luck);
+        return new Stats(damage, healing, defense, dodge_chance, drop_luck);
     }
 
     public void setDodgeChance(double dodge_chance) {
@@ -82,8 +82,8 @@ public class Stats implements Serializable {
         this.damage = damage;
     }
 
-    public void setHealth(double health) {
-        this.health = health;
+    public void setHealing(double healing) {
+        this.healing = healing;
     }
 
     public void setDefense(double defense) {
@@ -102,7 +102,7 @@ public class Stats implements Serializable {
      */
     public void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.damage += damage;
-        this.health += health;
+        this.healing += health;
         this.defense += defense;
         this.dodge_chance += dodge_chance;
         this.drop_luck += drop_luck;

@@ -15,5 +15,9 @@ public class testBoss {
         player.setExperience(1);
         assertEquals(2, player.getNiveau());
         assertTrue(0.0 == player.getExperience());
+        player.setExperience(1);
+        assertEquals(2, player.getNiveau());
+        
+        assertTrue(1.0 == player.getExperience());
     }
 }

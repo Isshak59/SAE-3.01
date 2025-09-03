@@ -1,8 +1,5 @@
 package main.java;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import main.java.ennemies.*;
 import main.java.person.Boss;
 import main.java.person.Enemy;
@@ -10,7 +7,6 @@ import main.java.person.Stats;
 import main.java.utils.io;
 import main.java.person.Spell;
 import main.java.person.SpellType;
-import main.java.person.Boss;
 
 public class Main {
 
@@ -40,8 +36,6 @@ public class Main {
                     Story.afficheStory();
                     System.out.println("\n");
                     io.promptEnter();
-
-                    System.out.println("\nAppuyez sur entrée pour continuer...");
                     io.readString();
                     System.out.println("Entrez votre nom :");
                     String username = io.readString();

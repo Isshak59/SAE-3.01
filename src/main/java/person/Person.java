@@ -20,6 +20,10 @@ public class Person {
     private int healCooldown;
     private int lastHealWave = 0;
 
+    public Person() {
+
+    }
+
     public Person(String name, int hpmax, int niveau, Stats statistique) {
         this.name = name;
         this.hpmax = hpmax;

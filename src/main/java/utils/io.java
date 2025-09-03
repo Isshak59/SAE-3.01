@@ -8,6 +8,7 @@ import main.java.person.Enemy;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -235,8 +236,11 @@ public class io {
     }
 
     private static void savePlayer(long currentTime, Boss player) {
-        String path = "/ressources/saves/player_save-" + currentTime + ".dat";
+        String path = "./ressources/saves/player_save-" + currentTime + ".dat";
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
+            new File(path).getParentFile().mkdirs();
+            // create the file before read it
+            new File(path).createNewFile();
             ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(path));
             stream.writeObject(player);
             stream.close();

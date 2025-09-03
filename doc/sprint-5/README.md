@@ -49,3 +49,8 @@ Découper et estimer plus finement chaque User Story
 
 ## Mémo
 N’oubliez pas d’ajouter une photo du radiateur d’information (kanban + BurnUp) au moment de la rétrospective. 
+
+## Radiateur d'information
+
+![Radiateur d'information 1](./radiateur_1.jpeg)
+![Radiateur d'information 2](./radiateur_2.jpeg)

@@ -45,3 +45,8 @@ Mieux s'occuper du radiateur
 
 - **Action pour le prochain sprint :**
 régler les problemes du radiateur
+
+## Radiateur d'information
+
+![Radiateur d'information 1](./radiateur_1.webp)
+![Radiateur d'information 2](./radiateur_2.webp)

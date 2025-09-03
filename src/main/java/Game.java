@@ -11,6 +11,8 @@ import main.java.person.Stats;
 import main.java.utils.io;
 
 public class Game {
+    private static long lastSave = 0;
+
     public static void play(Boss player) {
 
         while (player.isAlive()) {
@@ -36,6 +38,10 @@ public class Game {
                     player.heal(wave.getWave());
                     break;
                 case 3:
+
+                    long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
+                    lastSave = currentTime;
+                    io.saveGame(currentTime, player);
                     break;
                 case 4:
                     io.clearTerminal();

@@ -158,7 +158,8 @@ public class Person {
             lastHealWave = currentWave;
             System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");
         } else {
-            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave) + " tours avant de se soigner à nouveau.");
+            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave)
+                    + " tours avant de se soigner à nouveau.");
         }
     }
 }

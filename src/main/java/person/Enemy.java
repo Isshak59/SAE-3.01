@@ -55,7 +55,7 @@ public abstract class Enemy extends Person {
     }
 
     public void act(int currentWave, Person target) {
-        if (getHp() < getHpmax() * 0.4){
+        if (getHp() < getHpmax() * 0.4) {
             heal(currentWave);
         } else {
             attack(target);

@@ -230,10 +230,13 @@ public class io {
         io.readString();
     }
 
-    public static void savePlayer(Boss player, long currentTime) {
+    public static void saveGame(long currentTime, Boss player) {
+        savePlayer(currentTime, player);
+    }
+
+    private static void savePlayer(long currentTime, Boss player) {
         String path = "/ressources/saves/player_save-" + currentTime + ".dat";
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(path))) {
-            // bin serialize the players stats
             ObjectOutputStream stream = new ObjectOutputStream(new FileOutputStream(path));
             stream.writeObject(player);
             stream.close();

@@ -48,13 +48,11 @@ public class Person implements Serializable {
     }
 
     public String getStatsToString() {
-        return (
-            statistique.toString() +
-            "\nHP\t: [" + hp + "/" + hpmax + "]" +
-            "\nNiveau\t: " + niveau +
-            "\nExp\t: " + experience +
-            "\n--------------------"
-        );
+        return (statistique.toString() +
+                "\nHP\t: [" + hp + "/" + hpmax + "]" +
+                "\nNiveau\t: " + niveau +
+                "\nExp\t: " + experience +
+                "\n--------------------");
     }
 
     public void setStatistique(Stats statistique) {

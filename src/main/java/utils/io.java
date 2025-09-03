@@ -243,9 +243,13 @@ public class io {
      * Affiche un prompt "appuyez sur entrée pour continuer..."
      */
     public static void promptEnter() {
-        promptEnter("Appuyez sur entrée pour continuer...");
+        promptEnter("\nAppuyez sur entrée pour continuer...");
     }
 
+    /**
+     * Affiche un prompt avec un message personnalisé
+     * @param s
+     */
     public static void promptEnter(String s){
         System.out.println(s);
         io.readString();

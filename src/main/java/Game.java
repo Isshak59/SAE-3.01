@@ -174,7 +174,7 @@ public class Game {
                 break;
             case 3:
                 io.clearTerminal();
-                System.out.println(player.getStatsToString());
+                System.out.println(player.getStatistique());
                 io.promptEnter();
                 io.clearTerminal();
                 break;

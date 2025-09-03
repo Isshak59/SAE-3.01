@@ -2,11 +2,10 @@ package main.java;
 
 import java.util.List;
 import main.java.ennemies.*;
-import main.java.person.Boss;
-import main.java.person.Enemy;
 import main.java.person.Stats;
 import main.java.utils.Saves;
 import main.java.utils.io;
+import main.java.person.*;;
 
 public class Game {
     private static long lastSave = 0;

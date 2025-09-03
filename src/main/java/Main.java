@@ -58,6 +58,9 @@ public class Main {
                         System.out.println("[DEBUG] Chargement des sauvegardes...");
                         try {
                             currentPlayer = Saves.choiceSave();
+                            if (currentPlayer != null) {
+                                Game.play(currentPlayer);
+                            }
                         } catch (NoSaveFoundException e) {
                             System.err.println(e.getMessage());
                         }

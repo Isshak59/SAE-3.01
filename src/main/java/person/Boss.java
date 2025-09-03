@@ -23,7 +23,7 @@ public class Boss extends Person {
     }
 
     public int getPoints() {
-        return points;
+        return this.points;
     }
 
     public void setPoints(int points) {
@@ -32,11 +32,11 @@ public class Boss extends Person {
 
     public void setExperience(int experience) {
         int currentLvl = this.getNiveau();
+        super.setExperience(experience);
         while (this.getNiveau() <= this.getExperience()) {
-            super.setExperience(experience);
             if (currentLvl != this.getNiveau()) {
                 // add points when lvl up
-                points += this.getPoints() - currentLvl;
+                points += (this.getNiveau() - currentLvl);
                 // random number between 0 and 100
                 int randomSpellIndex = (int) (Math.random() * 100);
                 if (randomSpellIndex < SPELL_DROP_LUCK) {

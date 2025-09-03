@@ -1,26 +1,27 @@
 package main.java.person;
 
 import main.java.utils.io;
-
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Boss extends Person implements Serializable {
+public class Boss extends Person {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
 
+   
     private int points;
     private List<Spell> spells = new ArrayList<Spell>();
 
-    public Boss() {
-        super();
-    }
-
+     
     public Boss(String username, int hpmax, int niveau, Stats statistique) {
         super(username, hpmax, niveau, statistique);
     }
+
+    
+    
+
+    
 
     public int getPoints() {
         return points;
@@ -132,8 +133,9 @@ public class Boss extends Person implements Serializable {
         }
     }
 
+
     public void personnaliser() {
-        int niveau = this.getNiveau();
+        int niveau = this.getNiveau() ;
         while (this.getNiveau() > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");
@@ -145,24 +147,25 @@ public class Boss extends Person implements Serializable {
 
             int choix = io.readInt(List.of(1, 2, 3, 4));
 
-            if (choix == 1) {
+           
+            if(choix == 1) {
                 getStatistique().setDamage(getStatistique().getDamage() + 1);
             } else if (choix == 2) {
                 getStatistique().setDefense(getStatistique().getDefense() + 1);
             } else if (choix == 3) {
-                this.setHpmax(this.getHpmax() + 5);
+                this.setHpmax(this.getHpmax() + 5); 
             } else if (choix == 4) {
             } else if (choix == 5) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.05); // +1% esquive
+                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.05); // +5% esquive
             } else {
-                System.out.println("Choix invalide !");
+                 System.out.println("Choix invalide !");
                 continue;
             }
 
-            niveau--;
+            niveau --;
         }
 
-        System.out.println("\nPersonnalisation terminée !");
+            System.out.println("\nPersonnalisation terminée !");
     }
 
 }

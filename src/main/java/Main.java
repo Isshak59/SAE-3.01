@@ -47,7 +47,7 @@ public class Main {
 
                     currentPlayer = new Boss(username, 150, 1, new Stats(4, 100, 5, 0.1, 0.5));
                     currentPlayer.personnaliser();
-                    System.out.println("[DEBUG] currentPlayer xp: " + currentPlayer.getExperience());
+                    // System.out.println("[DEBUG] currentPlayer xp: " + currentPlayer.getExperience());
                     Game.play(currentPlayer);
                     Game.play(currentPlayer);
 
@@ -57,7 +57,7 @@ public class Main {
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
                     try {
-                        System.out.println("[DEBUG] Chargement des sauvegardes...");
+                        // System.out.println("[DEBUG] Chargement des sauvegardes...");
                         try {
                             currentPlayer = Saves.choiceSave();
                             if (currentPlayer != null) {

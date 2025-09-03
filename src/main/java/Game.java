@@ -126,9 +126,9 @@ public class Game {
                 System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
                         " points d'expérience.");
                 // fais le total des xp des enemies via map et ajoute au joueur actuel
-                System.out.println(
-                        "[DEBUG] current new xp player:" + (enemies.stream().mapToDouble(Enemy::getExperience).sum()
-                                + player.getExperience()));
+                // System.out.println(
+                        // "[DEBUG] current new xp player:" + (enemies.stream().mapToDouble(Enemy::getExperience).sum()
+                                // + player.getExperience()));
                 player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
                 System.out.println();
                 io.promptEnter();

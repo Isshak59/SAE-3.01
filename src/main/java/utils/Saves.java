@@ -29,7 +29,7 @@ public class Saves {
         List<SaveData> saveDataList = new ArrayList<>();
         List<Boss> saves = getSaves();
         List<HashMap<Date, Date>> saveDates = getLastSaveDates();
-        System.err.println("[DEBUG] Creating the vec");
+        // System.err.println("[DEBUG] Creating the vec");
         for (int i = 0; i < saves.size(); i++) {
             Boss player = saves.get(i);
             HashMap<Date, Date> dates = saveDates.get(i);
@@ -66,8 +66,8 @@ public class Saves {
         List<Boss> saves = new ArrayList<>();
         File folder = new File("./ressources/saves/");
         File[] files = folder.listFiles((dir, name) -> name.endsWith(".dat"));
-        System.out.println("[DEBUG] Loading saves...");
-        System.out.println("[DEBUG] Found " + (files != null ? files.length : 0) + " save files.");
+        // System.out.println("[DEBUG] Loading saves...");
+        // System.out.println("[DEBUG] Found " + (files != null ? files.length : 0) + " save files.");
         if (files != null) {
             for (File file : files) {
                 try (ObjectInputStream stream = new ObjectInputStream(new FileInputStream(file))) {
@@ -78,7 +78,7 @@ public class Saves {
                 }
             }
         }
-        System.out.println("[DEBUG] Loaded " + saves.size() + " saves.");
+        // System.out.println("[DEBUG] Loaded " + saves.size() + " saves.");
         return saves;
     }
 
@@ -87,19 +87,19 @@ public class Saves {
      *         modification
      */
     public static List<HashMap<Date, Date>> getLastSaveDates() {
-        System.out.println("[DEBUG] Loading save dates...");
+        // System.out.println("[DEBUG] Loading save dates...");
         List<HashMap<Date, Date>> saveDates = new ArrayList<>();
         File folder = new File("./ressources/saves/");
         File[] files = folder.listFiles((dir, name) -> name.endsWith(".dat"));
-        System.out.println("[DEBUG] Found " + (files != null ? files.length : 0) + " save files.");
+        // System.out.println("[DEBUG] Found " + (files != null ? files.length : 0) + " save files.");
         if (files != null) {
-            System.out.println("[DEBUG] Loading save dates...");
+            // System.out.println("[DEBUG] Loading save dates...");
             for (File file : files) {
                 HashMap<Date, Date> saveData = new HashMap<>();
-                System.out.println("[DEBUG] Loading save data from file: " + file.getName());
-                System.out.println("[DEBUG] Loading ts: " + file.getName().split("-")[1].replace(".dat", ""));
+                // System.out.println("[DEBUG] Loading save data from file: " + file.getName());
+                // System.out.println("[DEBUG] Loading ts: " + file.getName().split("-")[1].replace(".dat", ""));
                 String tsString = file.getName().split("-")[1].replace(".dat", "");
-                System.out.println("[DEBUG] Found timestamp: " + tsString);
+                // System.out.println("[DEBUG] Found timestamp: " + tsString);
                 Date ts = new Date(Long.parseLong(tsString));
                 saveData.put(ts, new Date(file.lastModified()));
                 saveDates.add(saveData);

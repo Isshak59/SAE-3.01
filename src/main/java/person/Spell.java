@@ -1,6 +1,5 @@
 package main.java.person;
 
-
 import java.util.List;
 
 public class Spell {

@@ -6,7 +6,6 @@ import java.util.List;
 import main.java.ennemies.*;
 import main.java.person.Boss;
 import main.java.person.Enemy;
-import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
 import main.java.person.Spell;
@@ -21,9 +20,13 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
+<<<<<<< HEAD
         Person testPerson = new Person("TestPerson", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
         Person testPerson2 = new Person("TestPerson2", 80, 1, new Stats(8, 80, 3, 0.2, 0.3));
         
+=======
+        Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+>>>>>>> 9181de53e6dc1674d49256a49527f9d867cf6a52
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -43,14 +46,23 @@ public class Main {
 
                     Story.afficheStory();
                     System.out.println("\n");
-                    Game.continu();
+                    io.promptEnter();
 
+<<<<<<< HEAD
                     System.out.println("\nAppuyez sur entrée pour continuer...");
                     io.readString();
                     Stats StatBoss = new Stats(1, 1, 1, 1, 1);
                     Boss boss = new Boss(100,20,StatBoss);
                     boss.personnaliser();
                     Game.play(boss);
+=======
+                    System.out.println("Entrez votre nom :");
+                    String username = io.readString();
+
+                    Boss userBoss = new Boss(username, 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+
+                    Game.play(userBoss);
+>>>>>>> 9181de53e6dc1674d49256a49527f9d867cf6a52
 
                     io.clearTerminal();
 

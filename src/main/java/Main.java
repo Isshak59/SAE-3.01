@@ -12,7 +12,6 @@ import main.java.person.Spell;
 import main.java.person.SpellType;
 import main.java.person.Boss;
 
-
 public class Main {
 
     public static void main(String[] args) {
@@ -44,7 +43,6 @@ public class Main {
 
                     System.out.println("\nAppuyez sur entrée pour continuer...");
                     io.readString();
-                  ;
                     System.out.println("Entrez votre nom :");
                     String username = io.readString();
 
@@ -66,15 +64,6 @@ public class Main {
                     io.clearTerminal();
                     break;
                 case 3:
-                    System.out.println("Vous avez choisi de sauvegarder une partie.");
-                    try {
-                        Thread.sleep(1000);
-                    } catch (Exception e) {
-                        System.err.println(e);
-                    }
-                    io.clearTerminal();
-                    break;
-                case 4:
                     System.out.println("Vous avez choisi de quitter.");
                     running = false;
                     io.clearTerminal();
@@ -110,8 +99,7 @@ public class Main {
         io.printLine();
         System.out.println("                      1. Nouvelle Partie");
         System.out.println("                      2. Charger partie");
-        System.out.println("                      3. Sauvegarder partie");
-        System.out.println("                      4. Quitter");
+        System.out.println("                      3. Quitter");
         io.printLine();
     }
 }

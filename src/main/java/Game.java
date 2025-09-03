@@ -38,10 +38,12 @@ public class Game {
                     player.heal(wave.getWave());
                     break;
                 case 3:
-
                     long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
                     lastSave = currentTime;
                     io.saveGame(currentTime, player);
+                    System.out.println("Partie sauvegardée !");
+                    io.promptEnter();
+                    System.exit(0);
                     break;
                 case 4:
                     io.clearTerminal();
@@ -105,6 +107,7 @@ public class Game {
                 player.heal(wave.getWave());
                 break;
             case 3:
+
                 System.exit(0);
                 break;
         }

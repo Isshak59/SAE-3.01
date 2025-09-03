@@ -5,6 +5,7 @@ import main.java.utils.io;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import main.java.utils.Couleur;;
 
 public class Boss extends Person implements Serializable {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
@@ -137,10 +138,10 @@ public class Boss extends Person implements Serializable {
         while (niveau > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");
-            System.out.println("1. Dégâts (" + getStatistique().getDamage() + ")");
-            System.out.println("2. Défense (" + getStatistique().getDefense() + ")");
-            System.out.println("3. PV (" + this.getHpmax() + ")");
-            System.out.println("4. Esquive (" + getStatistique().getDodgeChance() + ")");
+            Couleur.printRouge("1. Dégâts (" + getStatistique().getDamage() + ")");
+            Couleur.printBleu("2. Défense (" + getStatistique().getDefense() + ")");
+            Couleur.printVert("3. PV (" + this.getHpmax() + ")");
+            Couleur.printViolet("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
             int choix = io.readInt(List.of(1, 2, 3, 4));
             int nbPoint;

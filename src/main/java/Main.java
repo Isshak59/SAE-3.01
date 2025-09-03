@@ -7,6 +7,7 @@ import main.java.person.Stats;
 import main.java.utils.io;
 import main.java.person.Spell;
 import main.java.person.SpellType;
+import main.java.utils.Couleur;
 
 public class Main {
 
@@ -25,7 +26,7 @@ public class Main {
             switch (choice) {
                 case 1:
                     io.clearTerminal();
-                    System.out.println("\nVous avez choisi de commencer une nouvelle partie.");
+                    Couleur.printBleu("Vous avez choisi de commencer une nouvelle partie");
                     try {
                         Thread.sleep(1000);
                     } catch (Exception e) {
@@ -38,6 +39,7 @@ public class Main {
                     io.promptEnter();
                     System.out.println("Entrez votre nom :");
                     String username = io.readString();
+                    io.clearTerminal();
 
                     Boss userBoss = new Boss(username, 100, 20, new Stats(4, 100, 5, 0.1, 0.5));
                     userBoss.personnaliser();

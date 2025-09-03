@@ -158,7 +158,7 @@ public class Boss extends Person implements Serializable {
             } else if (choix == 2) {
                 getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
-                this.setHpmax(this.getHpmax() + nbPoint);
+                this.setHp(this.getHpmax() + nbPoint);
             } else if (choix == 4) {
                 getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint * 0.05); // +5% esquive
             } else {

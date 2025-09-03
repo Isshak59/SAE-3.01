@@ -97,6 +97,7 @@ public class Person implements Serializable {
         if (this.experience >= this.niveau) {
             this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
                     LEVELUP_DODGE_CHANCE * this.niveau, LEVELUP_DROP_LUCK * this.niveau);
+            this.experience -= this.niveau;
         }
     }
 
@@ -115,6 +116,7 @@ public class Person implements Serializable {
      */
     private void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.statistique.levelUp(damage, health, defense, dodge_chance, drop_luck);
+        this.niveau++;
     }
 
     /**
@@ -183,7 +185,8 @@ public class Person implements Serializable {
             lastHealWave = currentWave;
             System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");
         } else {
-            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave) + " tours avant de se soigner à nouveau.");
+            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave)
+                    + " tours avant de se soigner à nouveau.");
         }
     }
 }

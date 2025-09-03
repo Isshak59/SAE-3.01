@@ -42,4 +42,11 @@ public class testPerson {
         assertTrue(p1.getHp() > 80);
     }
 
+    @Test
+    public void testXp() {
+        p1 = new Person("Inoxtag", 100, 1, new Stats(10, 50, 0, 0, 0));
+        p1.setExperience(1);
+        assertTrue(p1.getExperience() == 0);
+        assertTrue(p1.getNiveau() == 2);
+    }
 }

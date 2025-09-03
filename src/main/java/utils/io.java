@@ -246,4 +246,26 @@ public class io {
             e.printStackTrace();
         }
     }
+
+    public static void delayedPrint(String message, int delay) {
+        delayedPrint(message, delay, Couleur.RESET);
+    }
+
+    public static void delayedPrint(String message, int delay, String color) {
+        if (message.length() > 0) {
+            for (int i=0; i < message.length(); i++) {
+                try {
+                    if (i < message.length()-1) {
+                        System.out.print(color + message.charAt(i) + Couleur.RESET);
+                        Thread.sleep(delay);
+                    }
+                    else {
+                        System.out.println(color + message.charAt(i) + Couleur.RESET);
+                    }
+                } catch (InterruptedException e) {
+                    System.out.println("Il y a eu une erreur : " + e.getMessage());
+                }
+            }
+        }
+    }
 }

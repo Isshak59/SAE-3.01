@@ -120,6 +120,17 @@ public class Person {
     }
 
     /**
+     * Attack the specified target with a specific amount of damage.
+     * 
+     * @param target The target to attack.
+     * @param damage The amount of damage to deal.
+     */
+    public void attack(Person target, double damage) {
+        System.out.println("A infligé " + damage + " de dégâts");
+        target.takeDamage(damage);
+    }
+
+    /**
      * Takes damage from an attack.
      * 
      * @param damage The amount of damage to take.

@@ -183,7 +183,11 @@ public class Game {
         switch (combatChoice) {
             case 1:
                 if (enemy.size() > 1) {
-                    System.out.println("Plusieurs ennemis détectés ! mais vsy on les attaques pas j'ai la flemme");
+                    // get all enemies and half attack both
+                    // pour l'instant faire comme ca prc la flemme t'as vu
+                    for (Enemy e : enemy) {
+                        player.attack(e, player.getStatistique().getDamage() / enemy.size());
+                    }
                     return;
                 }
                 Enemy enemyTarget = enemy.get(0);

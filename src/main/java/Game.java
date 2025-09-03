@@ -1,18 +1,18 @@
 package main.java;
 
 import java.util.List;
-
 import main.java.ennemies.Boot;
 import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
 import main.java.ennemies.Magician;
 import main.java.person.Boss;
 import main.java.person.Enemy;
-import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
 
 public class Game {
+    private static long lastSave = 0;
+
     public static void play(Boss player) {
 
         while (player.isAlive()) {
@@ -38,6 +38,12 @@ public class Game {
                     player.heal(wave.getWave());
                     break;
                 case 3:
+                    long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
+                    lastSave = currentTime;
+                    io.saveGame(currentTime, player);
+                    System.out.println("Partie sauvegardée !");
+                    io.promptEnter();
+                    System.exit(0);
                     break;
                 case 4:
                     io.clearTerminal();
@@ -101,6 +107,7 @@ public class Game {
                 player.heal(wave.getWave());
                 break;
             case 3:
+
                 System.exit(0);
                 break;
         }
@@ -135,7 +142,7 @@ public class Game {
             if (!player.isAlive()) {
                 io.clearTerminal();
                 System.out.println("Vous êtes mort !");
-                continu();
+                io.promptEnter();
             } else {
                 System.out.println("Vous avez vaincu l'ennemi !");
                 // Join le vec pour avoir les name sur une ligne join par virgule
@@ -148,13 +155,15 @@ public class Game {
                         " points d'expérience.");
                 // fais le total des xp des enemies via map et ajoute au joueur actuel
                 player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
-                continu();
+                System.out.println();
+                io.promptEnter();
+                io.clearTerminal();
             }
 
         }
     }
 
-    static void menuInCombat(Person player, List<Enemy> enemy) {
+    static void menuInCombat(Boss player, List<Enemy> enemy) {
         io.printLine();
         System.out.println("=== Menu de Combat ===");
         System.out.println(" 1. Attaquer");
@@ -187,19 +196,19 @@ public class Game {
                 io.clearTerminal();
                 break;
             case 2:
-                System.out.println("WIP");
-                continu();
+                player.useSpell(enemy);
+                io.promptEnter();
                 break;
             case 3:
                 io.clearTerminal();
                 System.out.println(player.getStatistique());
-                continu();
+                io.promptEnter();
                 io.clearTerminal();
                 break;
             case 4:
                 io.clearTerminal();
                 System.out.println(enemy);
-                continu();
+                io.promptEnter();
                 io.clearTerminal();
                 break;
             case 5:
@@ -211,10 +220,5 @@ public class Game {
                 player.kill();
                 break;
         }
-    }
-
-    public static void continu() {
-        System.out.println("Appuyez sur entrée pour continuer...");
-        io.readString();
     }
 }

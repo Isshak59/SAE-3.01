@@ -1,13 +1,16 @@
 package main.java;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import main.java.ennemies.*;
 import main.java.person.Boss;
 import main.java.person.Enemy;
-import main.java.person.Person;
 import main.java.person.Stats;
 import main.java.utils.io;
 import main.java.person.Spell;
 import main.java.person.SpellType;
+import main.java.person.Boss;
 
 public class Main {
 
@@ -16,7 +19,7 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
-        Boss testPerson = new Boss(100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+        Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -36,9 +39,16 @@ public class Main {
 
                     Story.afficheStory();
                     System.out.println("\n");
-                    Game.continu();
+                    io.promptEnter();
 
-                    Game.play(testPerson);
+                    System.out.println("\nAppuyez sur entrée pour continuer...");
+                    io.readString();
+                    System.out.println("Entrez votre nom :");
+                    String username = io.readString();
+
+                    Boss userBoss = new Boss(username, 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+
+                    Game.play(userBoss);
 
                     io.clearTerminal();
 
@@ -53,15 +63,6 @@ public class Main {
                     io.clearTerminal();
                     break;
                 case 3:
-                    System.out.println("Vous avez choisi de sauvegarder une partie.");
-                    try {
-                        Thread.sleep(1000);
-                    } catch (Exception e) {
-                        System.err.println(e);
-                    }
-                    io.clearTerminal();
-                    break;
-                case 4:
                     System.out.println("Vous avez choisi de quitter.");
                     running = false;
                     io.clearTerminal();
@@ -97,8 +98,7 @@ public class Main {
         io.printLine();
         System.out.println("                      1. Nouvelle Partie");
         System.out.println("                      2. Charger partie");
-        System.out.println("                      3. Sauvegarder partie");
-        System.out.println("                      4. Quitter");
+        System.out.println("                      3. Quitter");
         io.printLine();
     }
 }

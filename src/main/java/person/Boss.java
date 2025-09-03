@@ -1,5 +1,6 @@
 package main.java.person;
 
+import main.java.utils.io;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,21 +9,19 @@ public class Boss extends Person {
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
 
-    private Stats statistique;
+   
     private int points;
     private List<Spell> spells = new ArrayList<Spell>();
 
-    public Boss(int hpmax, int niveau, Stats statistique) {
-        super("BOSS [WIP AUTORISER L'USER DE METTRE LE SIEN]", hpmax, niveau, statistique);
+     
+    public Boss(String username, int hpmax, int niveau, Stats statistique) {
+        super(username, hpmax, niveau, statistique);
     }
 
-    public Stats getStatistique() {
-        return statistique;
-    }
+    
+    
 
-    public void setStatistique(Stats statistique) {
-        this.statistique = statistique;
-    }
+    
 
     public int getPoints() {
         return points;
@@ -33,11 +32,11 @@ public class Boss extends Person {
     }
 
     public void setExperience(int experience) {
-        int currentLvl = super.getNiveau();
-        super.setExperience(experience);
-        if (currentLvl != super.getNiveau()) {
+        int currentLvl = this.getPoints();
+        this.setExperience(experience);
+        if (currentLvl != this.getPoints()) {
             // add points when lvl up
-            points += super.getNiveau() - currentLvl;
+            points += this.getPoints() - currentLvl;
             // random number between 0 and 100
             int randomSpellIndex = (int) (Math.random() * 100);
             if (randomSpellIndex < SPELL_DROP_LUCK) {
@@ -60,7 +59,7 @@ public class Boss extends Person {
      * @throws IllegalArgumentException
      */
     public boolean addStat(int amount, String name) throws IllegalStateException, IllegalArgumentException {
-        if (statistique == null) {
+        if (getStatistique() == null) {
             throw new IllegalStateException("Statistique is not initialized");
         }
         boolean canUp = this.points >= amount;
@@ -68,19 +67,19 @@ public class Boss extends Person {
             this.points -= amount;
             switch (name) {
                 case "Health":
-                    statistique.setHealth(statistique.getHealth() + amount);
+                    getStatistique().setHealth(getStatistique().getHealth() + amount);
                     break;
                 case "Damage":
-                    statistique.setDamage(statistique.getDamage() + amount);
+                    getStatistique().setDamage(getStatistique().getDamage() + amount);
                     break;
                 case "Defense":
-                    statistique.setDefense(statistique.getDefense() + amount);
+                    getStatistique().setDefense(getStatistique().getDefense() + amount);
                     break;
                 case "Dodge_Chance":
-                    statistique.setDodgeChance(statistique.getDodgeChance() + amount);
+                    getStatistique().setDodgeChance(getStatistique().getDodgeChance() + amount);
                     break;
                 case "Drop_Luck":
-                    statistique.setDropLuck(statistique.getDropLuck() + amount);
+                    getStatistique().setDropLuck(getStatistique().getDropLuck() + amount);
                     break;
                 default:
                     throw new IllegalArgumentException("Invalid stat name: " + name);
@@ -132,6 +131,41 @@ public class Boss extends Person {
         } else {
             chosen.cast(this, enemies);
         }
+    }
+
+
+    public void personnaliser() {
+        int niveau = this.getNiveau() ;
+        while (this.getNiveau() > 0) {
+            System.out.println("\nPoints restants : " + niveau);
+            System.out.println("Choisis un attribut à augmenter :");
+            System.out.println("1. Dégâts (" + getStatistique().getDamage() + ")");
+            System.out.println("2. Défense (" + getStatistique().getDefense() + ")");
+            System.out.println("3. PV (" + this.getHpmax() + ")");
+            System.out.println("4. Esquive (" + getStatistique().getDodgeChance() + ")");
+            System.out.print("Ton choix : ");
+
+            int choix = io.readInt(List.of(1, 2, 3, 4));
+
+           
+            if(choix == 1) {
+                getStatistique().setDamage(getStatistique().getDamage() + 1);
+            } else if (choix == 2) {
+                getStatistique().setDefense(getStatistique().getDefense() + 1);
+            } else if (choix == 3) {
+                this.setHpmax(this.getHpmax() + 5); 
+            } else if (choix == 4) {
+            } else if (choix == 5) {
+                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.01); // +1% esquive
+            } else {
+                 System.out.println("Choix invalide !");
+                continue;
+            }
+
+            niveau --;
+        }
+
+            System.out.println("\nPersonnalisation terminée !");
     }
 
 }

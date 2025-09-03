@@ -32,17 +32,19 @@ public class Boss extends Person implements Serializable {
     }
 
     public void setExperience(int experience) {
-        int currentLvl = this.getPoints();
+        int currentLvl = this.getNiveau();
         this.setExperience(experience);
-        if (currentLvl != this.getPoints()) {
+        if (currentLvl != this.getNiveau()) {
             // add points when lvl up
-            points += this.getPoints() - currentLvl;
-            // random number between 0 and 100
-            int randomSpellIndex = (int) (Math.random() * 100);
-            if (randomSpellIndex < SPELL_DROP_LUCK) {
-                // add a spell (jsp comment ca marche zbi)
-                SpellType random_spell = SpellType.values()[(int) (Math.random() * SpellType.values().length)];
-                spells.add(new Spell(random_spell));
+            while (this.getNiveau() > this.getPoints()) {
+                points += this.getPoints() - currentLvl;
+                // random number between 0 and 100
+                int randomSpellIndex = (int) (Math.random() * 100);
+                if (randomSpellIndex < SPELL_DROP_LUCK) {
+                    // add a spell (jsp comment ca marche zbi)
+                    SpellType random_spell = SpellType.values()[(int) (Math.random() * SpellType.values().length)];
+                    spells.add(new Spell(random_spell));
+                }
             }
         }
     }

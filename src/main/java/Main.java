@@ -45,7 +45,7 @@ public class Main {
                     String username = io.readString();
                     io.clearTerminal();
 
-                    currentPlayer = new Boss(username, 150, 20, new Stats(4, 100, 5, 0.1, 0.5));
+                    currentPlayer = new Boss(username, 150, 1, new Stats(4, 100, 5, 0.1, 0.5));
                     currentPlayer.personnaliser();
                     System.out.println("[DEBUG] currentPlayer xp: " + currentPlayer.getExperience());
                     Game.play(currentPlayer);

@@ -156,7 +156,7 @@ public class Boss extends Person {
                 this.setHpmax(this.getHpmax() + 5); 
             } else if (choix == 4) {
             } else if (choix == 5) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.01); // +1% esquive
+                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.05); // +1% esquive
             } else {
                  System.out.println("Choix invalide !");
                 continue;

@@ -40,3 +40,8 @@ on avait travail principalement par binôme pour le sprint 3 , ça c'était plut
 
 # Mémo
 N’oubliez pas d’ajouter une photo du radiateur d’information (kanban + BurnUp) au moment de la rétrospective.
+
+## Radiateur d'information
+
+![Radiateur d'information 1](./radiateur_1.jpg)
+![Radiateur d'information 2](./radiateur_2.jpg)

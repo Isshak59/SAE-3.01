@@ -43,7 +43,7 @@ public class Stats {
     public String toString() {
         return "\n--- STATISTIQUES ---" +
                 "\nDégâts       : " + (damage) +
-                "\nSoins        : " + (health) +
+                "\nPoints de vie: " + (health) +
                 "\nDéfense      : " + (defense) +
                 "\nEsquive      : " + (Math.round(dodge_chance * 100) / 10.0) + "%" + // converti en pourcentage car
                                                                                       // c'est mieux

@@ -12,8 +12,8 @@ public class Boss extends Person {
     private int points;
     private List<Spell> spells = new ArrayList<Spell>();
 
-    public Boss(int hpmax, int niveau, Stats statistique) {
-        super("BOSS [WIP AUTORISER L'USER DE METTRE LE SIEN]", hpmax, niveau, statistique);
+    public Boss(String username, int hpmax, int niveau, Stats statistique) {
+        super(username, hpmax, niveau, statistique);
     }
 
     public Stats getStatistique() {

@@ -16,7 +16,7 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
-        Boss testPerson = new Boss(100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+        Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -38,7 +38,12 @@ public class Main {
                     System.out.println("\n");
                     Game.continu();
 
-                    Game.play(testPerson);
+                    System.out.println("Entrez votre nom :");
+                    String username = io.readString();
+
+                    Boss userBoss = new Boss(username, 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+
+                    Game.play(userBoss);
 
                     io.clearTerminal();
 

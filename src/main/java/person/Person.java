@@ -11,7 +11,7 @@ public class Person {
     private final double HEAL_PERCENTAGE = 0.2;
 
     private String name;
-    private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
+    private Stats statistique;
     private double hpmax;
     protected double hp;
     private int niveau;
@@ -21,6 +21,7 @@ public class Person {
     private int lastHealWave = 0;
 
     public Person(String name, int hpmax, int niveau, Stats statistique) {
+        this.name = name;
         this.hpmax = hpmax;
         this.hp = hpmax;
         this.niveau = niveau;
@@ -156,6 +157,8 @@ public class Person {
             heal();
             lastHealWave = currentWave;
             System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");
+        } else {
+            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave) + " tours avant de se soigner à nouveau.");
         }
     }
 }

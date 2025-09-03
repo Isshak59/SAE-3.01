@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import main.java.utils.Couleur;;
 
-public class Boss extends Person{
+public class Boss extends Person {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
@@ -32,7 +32,7 @@ public class Boss extends Person{
 
     public void setExperience(int experience) {
         int currentLvl = this.getNiveau();
-        this.setExperience(experience);
+        super.setExperience(experience);
         if (currentLvl != this.getNiveau()) {
             // add points when lvl up
             while (this.getNiveau() > this.getPoints()) {

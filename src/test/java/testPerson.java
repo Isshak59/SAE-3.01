@@ -15,11 +15,11 @@ public class testPerson {
     private Person p1;
     private Person p2;
 
-    @BeforeEach
-    public void setUp() {
-        p1 = new Person("Inoxtag", 100, 1, new Stats(10, 50, 0, 0, 0));
-        p2 = new Person("JaneOSKOUR", 25, 2, new Stats(20, 40, 0, 0, 0));
-    }
+    // @BeforeEach
+    // public void setUp() {
+    // p1 = new Person("Inoxtag", 100, 1, new Stats(10, 50, 0, 0, 0));
+    // p2 = new Person("JaneOSKOUR", 25, 2, new Stats(20, 40, 0, 0, 0));
+    // }
 
     @Test
     public void testDamageAndDeath() {
@@ -31,6 +31,15 @@ public class testPerson {
         p1.attack(p2);
         assertEquals(0.0, p2.getHp());
         assertFalse(p2.isAlive());
+    }
+
+    @Test
+    public void testHealing() {
+        p1 = new Person("Inoxtag", 100, 1, new Stats(10, 50, 0, 0, 0));
+        p2 = new Person("JaneOSKOUR", 25, 2, new Stats(20, 40, 0, 0, 0));
+        p1.attack(p2);
+        p1.heal(1);
+        assertTrue(p1.getHp() > 80);
     }
 
 }

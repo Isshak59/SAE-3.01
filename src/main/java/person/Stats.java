@@ -1,7 +1,5 @@
 package main.java.person;
 
-import java.lang.Math;
-
 public class Stats {
     private double damage;
     private double health;
@@ -48,7 +46,7 @@ public class Stats {
                 "\nSoins        : " + (health) +
                 "\nDéfense      : " + (defense) +
                 "\nEsquive      : " + (Math.round(dodge_chance * 100) / 10.0) + "%" + // converti en pourcentage car
-                                                                                       // c'est mieux
+                                                                                      // c'est mieux
                 "\nChance Loot  : " + (Math.round(drop_luck * 100) / 10.0) + "%" +
                 "\n--------------------";
     }

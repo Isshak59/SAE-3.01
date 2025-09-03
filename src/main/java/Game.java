@@ -16,11 +16,11 @@ public class Game {
     public static void play(Boss player) {
         while (player.isAlive()) {
             io.clearTerminal();
-            inGameMenu(player);
+            gameMenu(player);
         }
     }
 
-    static void inGameMenu(Boss player) {
+    static void gameMenu(Boss player) {
         io.clearTerminal();
         System.out.println("=========== Menu ===========");
         System.out.println(" 1. Chercher un ennemi");
@@ -29,10 +29,10 @@ public class Game {
         System.out.println(" 4. <DEMO>. choisir un ennemi");
         System.out.println("============================");
 
-        java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
+        final java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
 
-        int gameChoice = io.readInt(possibilitiesList);
+        final int gameChoice = io.readInt(possibilitiesList);
 
         Wave wave = new Wave((int) (Math.random() * 5) + 1);
 
@@ -44,7 +44,7 @@ public class Game {
                 player.heal(wave.getWave());
                 break;
             case 3:
-                long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
+                final long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
                 lastSave = currentTime;
                 io.saveGame(currentTime, player);
                 System.out.println("Partie sauvegardée !");
@@ -58,9 +58,9 @@ public class Game {
                 System.out.println(" 3. Bottes");
                 System.out.println(" 4. Homer");
 
-                java.util.List<Integer> enemyList = new java.util.ArrayList<>();
+                final java.util.List<Integer> enemyList = new java.util.ArrayList<>();
                 enemyList.addAll(java.util.Arrays.asList(1, 2, 3, 4));
-                int enemyChoice = io.readInt(enemyList);
+                final int enemyChoice = io.readInt(enemyList);
 
                 Enemy e;
 
@@ -95,7 +95,8 @@ public class Game {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.size() > 1) {
                 System.out.println("Plusieurs ennemis arrivent !");
-                //enemies.forEach(e -> e.act(wave.getWave(), player)); // L'action des ennemis ne doit pas être là
+                // e.act(...) // L'action des ennemis
+                // ne doit pas être là
                 io.printMultiEnemies(enemies);
                 menuInCombat(player, enemies, wave);
             } else {

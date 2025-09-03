@@ -41,7 +41,7 @@ public class Main {
                     String username = io.readString();
                     io.clearTerminal();
 
-                    Boss userBoss = new Boss(username, 100, 20, new Stats(4, 100, 5, 0.1, 0.5));
+                    Boss userBoss = new Boss(username, 150, 20, new Stats(4, 100, 5, 0.1, 0.5));
                     userBoss.personnaliser();
                     Game.play(userBoss);
                     Game.play(userBoss);

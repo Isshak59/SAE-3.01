@@ -140,7 +140,7 @@ public class Boss extends Person implements Serializable {
             System.out.println("Choisis un attribut à augmenter :");
             Couleur.printRouge("1. Dégâts (" + getStatistique().getDamage() + ")");
             Couleur.printBleu("2. Défense (" + getStatistique().getDefense() + ")");
-            Couleur.printVert("3. PV (" + this.getHpmax() + ")");
+            Couleur.printVert("3. PV (" + this.getHp() + ")");
             Couleur.printViolet("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
             int choix = io.readInt(List.of(1, 2, 3, 4));
@@ -158,7 +158,7 @@ public class Boss extends Person implements Serializable {
             } else if (choix == 2) {
                 getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
-                this.setHp(this.getHpmax() + nbPoint);
+                this.setHp(this.getHp() + nbPoint);
             } else if (choix == 4) {
                 getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint * 0.05); // +5% esquive
             } else {

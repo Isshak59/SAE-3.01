@@ -116,12 +116,13 @@ public class Game {
                 System.out.println("Vous êtes mort !");
                 io.promptEnter();
             } else {
-                System.out.println("Vous avez vaincu l'ennemi !");
                 // Join le vec pour avoir les name sur une ligne join par virgule
                 String enemyNames = enemies.size() > 1
                         ? String.join(", ", enemies.stream().map(Enemy::getType).toList())
                         : enemies.get(0).getType();
-                System.out.println("Ennemis vaincus : " + enemyNames);
+                if (enemies.size() > 1) {
+                    System.out.println("Ennemis vaincus : " + enemyNames);
+                }
                 // fais le total des xp des enemies via map
                 System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
                         " points d'expérience.");
@@ -149,12 +150,12 @@ public class Game {
 
         switch (combatChoice) {
             case 1:
-                if (enemies.size()>1) {
-                    //...
-                }
-                else{
-                    player.attack(enemies.get(0));
-                }
+                // if (enemies.size()>1) {
+                //     //...
+                // }
+                // else{
+                //     player.attack(enemies.get(0));
+                // }
             
             
             

@@ -99,8 +99,7 @@ public class io {
      * Efface le terminal.
      */
     public static void clearTerminal() {
-
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 100; i++) {
             System.out.println();
         }
     }
@@ -238,5 +237,13 @@ public class io {
     public static void promptEnter(String s){
         System.out.println(s);
         io.readString();
+    }
+
+    public static void wait(int milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

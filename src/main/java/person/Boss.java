@@ -144,25 +144,32 @@ public class Boss extends Person {
             System.out.println("3. PV (" + this.getHpmax() + ")");
             System.out.println("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
-
             int choix = io.readInt(List.of(1, 2, 3, 4));
-
+            int nbPoint = 0;
+            do {
+                System.out.print("Choisir le nombre de Point :");
+                nbPoint = io.readInt(List.of(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20));
+                
+             
+            } while (niveau - nbPoint <= 0);
+            
+           
+            niveau -= nbPoint;
            
             if(choix == 1) {
-                getStatistique().setDamage(getStatistique().getDamage() + 1);
+                getStatistique().setDamage(getStatistique().getDamage() + nbPoint);
             } else if (choix == 2) {
-                getStatistique().setDefense(getStatistique().getDefense() + 1);
+                getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
-                this.setHpmax(this.getHpmax() + 5); 
-            } else if (choix == 4) {
-            } else if (choix == 5) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + 0.05); // +5% esquive
+                this.setHpmax(this.getHpmax() + nbPoint); 
+            }  else if (choix == 4) {
+                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint*0.05); // +5% esquive
             } else {
-                 System.out.println("Choix invalide !");
+                System.out.println("Choix invalide !");
                 continue;
             }
 
-            niveau --;
+            
         }
 
             System.out.println("\nPersonnalisation terminée !");

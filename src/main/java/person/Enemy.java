@@ -63,4 +63,9 @@ public abstract class Enemy extends Person {
         }
     }
 
+    public String smallToString() {
+        return getName() + " :\t ❤️  " + getHp() + "/" + getHpmax() + " | ⚔️  " + getStatistique().getDamage()
+                + " | 🛡️  " + getStatistique().getDefense() + " | ⭐ " + getExperience();
+    }
+
 }

@@ -92,20 +92,21 @@ public class Wave {
     }
 
     public List<Enemy> prochainEnnemi() {
-        List<Enemy> emptyList = new ArrayList<>();
+        List<Enemy> result = new ArrayList<>();
 
         int random = (int) (Math.random() * 100);
+        int numEnemies = 1;
         if (random <= LUCK_GET_MULTI_ENNEMY) {
-            int rd = (int) (Math.random() * RANDOM_NUMBER_TO_ADD);
-            for (int i = 0; i < rd; i++) {
-                emptyList.add(enemies.get(indexCourant));
-            }
+            numEnemies += (int) (Math.random() * RANDOM_NUMBER_TO_ADD); // 1 to RANDOM_NUMBER_TO_ADD more
         }
 
-        Enemy e = enemies.get(indexCourant);
-        emptyList.add(e);
-        indexCourant--;
-        return emptyList;
+        // Ensure we don't go below 0
+        int startIdx = Math.max(0, indexCourant - numEnemies + 1);
+        for (int i = indexCourant; i >= startIdx; i--) {
+            result.add(enemies.get(i));
+        }
+        indexCourant = startIdx - 1;
+        return result;
     }
 
     public boolean estTerminee() {

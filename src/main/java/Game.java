@@ -94,58 +94,72 @@ public class Game {
 
     static void combat(Boss player, Wave wave) {
         io.clearTerminal();
+        // Loop principale du combat: ça continue tant que la vague n'est pas terminée et que le joueur est en vie
         while (!wave.estTerminee() && player.isAlive()) {
             List<Enemy> enemies = wave.prochainEnnemi();
+            if (enemies.isEmpty()) {
+                break;
+            }
+
             if (enemies.size() > 1) {
                 System.out.println("⚠️ Plusieurs ennemis arrivent !");
-                //io.printMultiEnemies(enemies);
-                enemies.get(0).afficher(); // est-ce qu'on a vraiment besoin de montrer *tout* les enemies alors que c'est tous le même type ?
+                io.wait(500);
+                enemies.get(0).afficher();
                 Couleur.printJaune("\n⚠️ Il y a " + enemies.size() + " " + enemies.get(0).getType() + "s au total.");
                 io.promptEnter("\nContinuer...");
-                menuInCombat(player, enemies, wave);
+                
+                while (player.isAlive() && enemies.stream().anyMatch(Enemy::isAlive)) {
+                    menuInCombatMultipleEnemies(player, enemies, wave);
+                }
             } else {
                 Enemy enemy = enemies.get(0);
-                while (enemy.isAlive()) {
+                
+                while (player.isAlive() && enemy.isAlive()) {
                     System.out.println("        === Combat ===");
                     enemy.afficher();
                     io.promptEnter("\nContinuer...");
-                    menuInCombat(player, enemies, wave);
+                    menuInCombat(player, List.of(enemy), wave);
                 }
             }
 
+            // Après le combat, on check l'état du joueur
             if (!player.isAlive()) {
                 io.clearTerminal();
-                System.out.println("Vous êtes mort !");
+                Couleur.printRouge("💀 Vous êtes mort !");
                 io.promptEnter();
-            } else {
-                // Join le vec pour avoir les name sur une ligne join par virgule
+                break;
+            }
+
+            // Après le combat, on check l'état des ennemis
+            boolean allEnemiesDead = enemies.stream().noneMatch(Enemy::isAlive);
+            if (allEnemiesDead) {
                 String enemyNames = enemies.size() > 1
                         ? String.join(", ", enemies.stream().map(Enemy::getType).toList())
                         : enemies.get(0).getType();
-                Couleur.printVert("🏆 Vous avez vaincu " + enemyNames);
-                // fais le total des xp des enemies via map
-                System.out.println("Vous gagnez " + enemies.stream().mapToDouble(Enemy::getExperience).sum() +
-                        " points d'expérience.");
-                // fais le total des xp des enemies via map et ajoute au joueur actuel
-                // System.out.println(
-                        // "[DEBUG] current new xp player:" + (enemies.stream().mapToDouble(Enemy::getExperience).sum()
-                                // + player.getExperience()));
-                player.setExperience(enemies.stream().mapToDouble(Enemy::getExperience).sum() + player.getExperience());
+                Couleur.printVert("\n🏆 Vous avez vaincu " + enemyNames + "\n");
+                double totalXP = enemies.stream().mapToDouble(Enemy::getExperience).sum();
+                System.out.println("Vous gagnez " + totalXP + " points d'expérience.");
+                player.setExperience(player.getExperience() + totalXP);
                 System.out.println();
                 io.promptEnter();
                 io.clearTerminal();
             }
-
         }
     }
 
-    static void menuInCombat(Boss player, List<Enemy> enemies, Wave wave) {
-
+    static void menuInCombatMultipleEnemies(Boss player, List<Enemy> enemies, Wave wave) {
         io.clearTerminal();
 
         System.out.println(player.getName() + " lv " + player.getNiveau() + ": " + player.getHp() + "/"
-                + player.getHpmax()
-                + "PV\n=== Menu de Combat ===\n 1. Attaquer\n 2. Utiliser de la magie\n 3. Voir mes statistiques\n 4. Voir les statistiques de l'ennemi\n 5. <DEMO> Tuer l'ennemi\n 6. <DEMO> Se tuer\n======================");
+                + player.getHpmax() + " PV");
+        System.out.println("=== Menu de Combat ===");
+        System.out.println(" 1. Attaquer");
+        System.out.println(" 2. Utiliser de la magie");
+        System.out.println(" 3. Voir mes statistiques");
+        System.out.println(" 4. Voir les statistiques de l'ennemi");
+        System.out.println(" 5. <DEMO> Tuer l'ennemi");
+        System.out.println(" 6. <DEMO> Se tuer");
+        System.out.println("======================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5, 6));
@@ -155,24 +169,13 @@ public class Game {
 
         switch (combatChoice) {
             case 1:
-                // if (enemies.size()>1) {
-                // //...
+                Enemy e = pickEnemy(enemies);
+                player.attack(e);
+                // for (Enemy enemy : enemies) {
+                //     System.out.println("[DEBUG]");
+                //     System.out.println(enemy);
                 // }
-                // else{
-                // player.attack(enemies.get(0));
-                // }
-
-                if (enemies.size() > 1) {
-
-                    for (Enemy e : enemies) {
-                        player.attack(e, player.getStatistique().getDamage() / enemies.size());
-                        e.act(wave.getWave(), player);
-                    }
-                    return;
-                }
-                Enemy enemyTarget = enemies.get(0);
-                player.attack(enemyTarget);
-                enemyTarget.act(wave.getWave(), player);
+                enemies.stream().filter(Enemy::isAlive).forEach(enemy -> enemy.act(wave.getWave(), player));
                 io.promptEnter();
                 io.clearTerminal();
                 break;
@@ -199,6 +202,71 @@ public class Game {
                 break;
             case 6:
                 player.kill();
+                break;
+        }
+    }
+
+    private static Enemy pickEnemy(List<Enemy> enemies) {
+        // Montrer la liste des ennemis et laisser l'utilisateur choisir
+        System.out.println("Choisissez un ennemi:");
+        for (int i = 0; i < enemies.size(); i++) {
+            System.out.println(" " + (i + 1) + ". " + enemies.get(i).smallToString());
+        }
+        System.out.print("\n> ");
+        int choice = io.readInt(java.util.stream.IntStream.rangeClosed(1, enemies.size()).boxed().toList());
+        return enemies.get(choice - 1);
+    }
+
+    private static void menuInCombat(Boss player, List<Enemy> enemies, Wave wave) {
+        io.clearTerminal();
+
+        Enemy enemy = enemies.get(0);
+        System.out.println(player.getName() + " lv " + player.getNiveau() + ": " + player.getHp() + "/"
+                + player.getHpmax() + " PV");
+        System.out.println("=== Menu de Combat ===");
+        System.out.println(" 1. Attaquer");
+        System.out.println(" 2. Utiliser de la magie");
+        System.out.println(" 3. Voir mes statistiques");
+        System.out.println(" 4. Voir les statistiques de l'ennemi");
+        System.out.println(" 5. <DEMO> Tuer l'ennemi");
+        System.out.println(" 6. <DEMO> Se tuer");
+        System.out.println("======================");
+
+        List<Integer> choices = java.util.Arrays.asList(1, 2, 3, 4, 5, 6);
+        int choice = io.readInt(choices);
+        io.clearTerminal();
+
+        switch (choice) {
+            case 1: // Attaquer
+                player.attack(enemy);
+                enemy.act(wave.getWave(), player);
+                io.promptEnter();
+                io.clearTerminal();
+                break;
+            case 2: // Utiliser de la magie
+                player.useSpell(List.of(enemy));
+                io.promptEnter();
+                io.clearTerminal();
+                break;
+            case 3: // Voir mes statistiques
+                System.out.println(player.getStatistique());
+                io.promptEnter();
+                io.clearTerminal();
+                break;
+            case 4: // Voir les statistiques de l'ennemi
+                System.out.println(enemy);
+                io.promptEnter();
+                io.clearTerminal();
+                break;
+            case 5: // <DEMO> Tuer l'ennemi
+                enemy.kill();
+                io.promptEnter("Ennemi tué (cheat mode). Continuer...");
+                io.clearTerminal();
+                break;
+            case 6: // <DEMO> Se tuer
+                player.kill();
+                io.promptEnter("Vous vous êtes tué (cheat mode). Continuer...");
+                io.clearTerminal();
                 break;
         }
     }

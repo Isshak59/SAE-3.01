@@ -47,49 +47,48 @@ public class Wave {
 
         for (int i = 0; i < nombreEnnemis; i++) {
             Enemy enemy;
-            int choice = (int) (Math.random() * 4); 
+            int choice = (int) (Math.random() * 4);
 
             switch (choice) {
-            case 0 :
-            Stats s = new Stats(knightDmg, knightHp, knightDef, 0.1, 0.05);
-            enemy = new Knight(knightHp, 1, s);
-            
-            case 1 :
-            Stats s1 = new Stats(bootDmg, bootHp, bootDef, 0.1, 0.05);
-            enemy = new Boot(bootHp, 1, s1);
-            
-            case 2 :
-                Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef, 0.1, 0.05);
-                enemy = new Magician(magicianHp, 1, s2);
-            
-            default : 
-                Stats s3 = new Stats(homerDmg, homerHp, homerDef, 0.1, 0.05);
-                enemy = new Homer(homerHp, 1, s3);
-            
-        }
+                case 0:
+                    Stats s = new Stats(knightDmg, knightHp, knightDef, 0.1, 0.05);
+                    enemy = new Knight(knightHp, 1, s);
+                    break;
+                case 1:
+                    Stats s1 = new Stats(bootDmg, bootHp, bootDef, 0.1, 0.05);
+                    enemy = new Boot(bootHp, 1, s1);
+                    break;
+                case 2:
+                    Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef, 0.1, 0.05);
+                    enemy = new Magician(magicianHp, 1, s2);
+                    break;
+                default:
+                    Stats s3 = new Stats(homerDmg, homerHp, homerDef, 0.1, 0.05);
+                    enemy = new Homer(homerHp, 1, s3);
+                    break;
+            }
 
-        enemies.add(enemy);
+            enemies.add(enemy);
         }
     }
 
     private void evolveAllStats() {
-        knightHp += (int)(knightHp * 1.2);
-        knightDmg += (int)(knightDmg * 1.2);
-        knightDef += (int)(knightDef * 1.2);
+        knightHp += (int) (knightHp * 1.2);
+        knightDmg += (int) (knightDmg * 1.2);
+        knightDef += (int) (knightDef * 1.2);
 
-        bootHp += (int)(bootHp * 1.2);
-        bootDmg += (int)(bootDmg * 1.2);
-        bootDef += (int)(bootDef * 1.2);
+        bootHp += (int) (bootHp * 1.2);
+        bootDmg += (int) (bootDmg * 1.2);
+        bootDef += (int) (bootDef * 1.2);
 
-        magicianHp += (int)(magicianHp * 1.2);
-        magicianDmg += (int)(magicianDmg * 1.2);
-        magicianDef += (int)(magicianDef * 1.2);
+        magicianHp += (int) (magicianHp * 1.2);
+        magicianDmg += (int) (magicianDmg * 1.2);
+        magicianDef += (int) (magicianDef * 1.2);
 
-        homerHp += (int)(homerHp * 1.2);
-        homerDmg += (int)(homerDmg * 1.2);
-        homerDef += (int)(homerDef * 1.2);
+        homerHp += (int) (homerHp * 1.2);
+        homerDmg += (int) (homerDmg * 1.2);
+        homerDef += (int) (homerDef * 1.2);
 
-   
     }
 
     public List<Enemy> prochainEnnemi() {
@@ -98,9 +97,9 @@ public class Wave {
         int random = (int) (Math.random() * 100);
         if (random <= LUCK_GET_MULTI_ENNEMY) {
             int rd = (int) (Math.random() * RANDOM_NUMBER_TO_ADD);
-        for (int i = 0; i < rd; i++) {
-            emptyList.add(enemies.get(indexCourant));
-        }
+            for (int i = 0; i < rd; i++) {
+                emptyList.add(enemies.get(indexCourant));
+            }
         }
 
         Enemy e = enemies.get(indexCourant);
@@ -109,7 +108,6 @@ public class Wave {
         return emptyList;
     }
 
-    
     public boolean estTerminee() {
         return indexCourant < 0;
     }

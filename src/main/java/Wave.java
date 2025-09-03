@@ -1,42 +1,120 @@
 package main.java;
+
+import main.java.ennemies.Boot;
+import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
+import main.java.ennemies.Magician;
 import main.java.person.Enemy;
 import main.java.person.Stats;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class Wave {
-    private List<Enemy> enemies;
-    private int indexCourant; // pour suivre quel ennemi vient ensuite
-    public static int numeroVague = 0;
+    private final int LUCK_GET_MULTI_ENNEMY = 50;
+    private final int RANDOM_NUMBER_TO_ADD = 3;
+    private final List<Enemy> enemies;
+    private int indexCourant;
+    public static int wave = 0;
+
+    private static int knightHp = 60;
+    private static int knightDmg = 12;
+    private static int knightDef = 8;
+
+    private static int bootHp = 40;
+    private static int bootDmg = 8;
+    private static int bootDef = 12;
+
+    private static int magicianHp = 45;
+    private static int magicianDmg = 15;
+    private static int magicianDef = 5;
+
+    private static int homerHp = 55;
+    private static int homerDmg = 10;
+    private static int homerDef = 7;
 
     public Wave(int nombreEnnemis) {
+        wave++;
+
+        if (wave % 2 == 0) {
+            evolveAllStats();
+        }
+
+        indexCourant = nombreEnnemis - 1;
         enemies = new ArrayList<>();
-        indexCourant = 0;
-        numeroVague++;
+
+        System.out.println("Debut de la vague " + wave + " avec " + nombreEnnemis + " ennemies.");
 
         for (int i = 0; i < nombreEnnemis; i++) {
-            Stats stats = new Stats(10, 50, 5, 0.1, 0.05);
-            Enemy enemy = new Knight(10, 10, stats);
-            enemies.add(enemy);
+            Enemy enemy;
+            int choice = (int) (Math.random() * 4); 
+
+            switch (choice) {
+            case 0 :
+            Stats s = new Stats(knightDmg, knightHp, knightDef, 0.1, 0.05);
+            enemy = new Knight(knightHp, 1, s);
+            
+            case 1 :
+            Stats s1 = new Stats(bootDmg, bootHp, bootDef, 0.1, 0.05);
+            enemy = new Boot(bootHp, 1, s1);
+            
+            case 2 :
+                Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef, 0.1, 0.05);
+                enemy = new Magician(magicianHp, 1, s2);
+            
+            default : 
+                Stats s3 = new Stats(homerDmg, homerHp, homerDef, 0.1, 0.05);
+                enemy = new Homer(homerHp, 1, s3);
+            
+        }
+
+        enemies.add(enemy);
         }
     }
 
-    // Retourne le prochain ennemi et avance l’index
-    public Enemy prochainEnnemi() {
+    private void evolveAllStats() {
+        knightHp = (int)(knightHp * 1.2);
+        knightDmg = (int)(knightDmg * 1.2);
+        knightDef = (int)(knightDef * 1.2);
+
+        bootHp = (int)(bootHp * 1.2);
+        bootDmg = (int)(bootDmg * 1.2);
+        bootDef = (int)(bootDef * 1.2);
+
+        magicianHp = (int)(magicianHp * 1.2);
+        magicianDmg = (int)(magicianDmg * 1.2);
+        magicianDef = (int)(magicianDef * 1.2);
+
+        homerHp = (int)(homerHp * 1.2);
+        homerDmg = (int)(homerDmg * 1.2);
+        homerDef = (int)(homerDef * 1.2);
+
+   
+    }
+
+    public List<Enemy> prochainEnnemi() {
+        List<Enemy> emptyList = new ArrayList<>();
+
+        int random = (int) (Math.random() * 100);
+        if (random <= LUCK_GET_MULTI_ENNEMY) {
+            int rd = (int) (Math.random() * RANDOM_NUMBER_TO_ADD);
+        for (int i = 0; i < rd; i++) {
+            emptyList.add(enemies.get(indexCourant));
+        }
+        }
 
         Enemy e = enemies.get(indexCourant);
-        indexCourant++;
-        return e;
-
+        emptyList.add(e);
+        indexCourant--;
+        return emptyList;
     }
 
-    // Vérifie si la vague est finie
+    
     public boolean estTerminee() {
-        return indexCourant >= enemies.size();
+        return indexCourant < 0;
     }
 
-    public void afficherEtat() {
-        System.out.println("Ennemis restants : " + (enemies.size() - indexCourant));
+    public int getWave() {
+        return wave;
     }
 }

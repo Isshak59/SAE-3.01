@@ -2,10 +2,24 @@ package main.java.utils;
 
 import java.util.List;
 import java.util.Scanner;
+
+import main.java.person.Boss;
+import main.java.person.Enemy;
+
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
 
 /**
  * Classe utilitaire pour la gestion des entrées/sorties.
@@ -14,7 +28,8 @@ public class io {
     private static final Scanner in = new Scanner(System.in);
 
     /**
-     * Lit une chaîne de caractères depuis l'entrée standard en vérifiant qu'elle fait partie des possibilités.
+     * Lit une chaîne de caractères depuis l'entrée standard en vérifiant qu'elle
+     * fait partie des possibilités.
      *
      * @param possibilities Les chaînes de caractères possibles.
      * @return La chaîne de caractères lue.
@@ -22,7 +37,8 @@ public class io {
     public static String readString(String[] possibilities) {
         String choice = readString();
         while (!arrayIncludes(possibilities, choice)) {
-            System.out.println("Choix invalide! Pour rappel, voici les possibilitées : " + Arrays.toString(possibilities));
+            System.out.println(
+                    "Choix invalide! Pour rappel, voici les possibilitées : " + Arrays.toString(possibilities));
             choice = readString();
         }
 
@@ -62,7 +78,8 @@ public class io {
     }
 
     /**
-     * Lit un entier depuis l'entrée standard en vérifiant qu'il fait partie des possibilités.
+     * Lit un entier depuis l'entrée standard en vérifiant qu'il fait partie des
+     * possibilités.
      *
      * @param possibilities Les entiers possibles.
      * @return L'entier lu.
@@ -88,7 +105,7 @@ public class io {
     }
 
     /**
-     * Affiche une ligne 
+     * Affiche une ligne
      */
     public static void printLine() {
         System.out.println("---------------------------------------------------------------------------");
@@ -96,6 +113,7 @@ public class io {
 
     /**
      * Affiche le contenu d'un fichier CSV.
+     * 
      * @param cheminFichier
      */
     public static void printCSV(String cheminFichier) {
@@ -115,6 +133,7 @@ public class io {
 
     /**
      * Affiche un fichier .txt ligne par ligne
+     * 
      * @param possibilities
      * @param i
      */
@@ -135,16 +154,17 @@ public class io {
 
     /**
      * renvois un fichier .txt ligne par ligne
+     * 
      * @param possibilities
      * @param i
      */
-    public static String getTXT(String path) {
+    public static String readFile(String path) {
         String ret = "";
-        
+
         try (BufferedReader br = new BufferedReader(new FileReader(path))) {
             String ligne;
             while ((ligne = br.readLine()) != null) {
-                ret+=ligne;
+                ret += ligne;
             }
         } catch (IOException e) {
             System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
@@ -170,5 +190,60 @@ public class io {
         }
 
         return false;
+    }
+
+    public static void printMultiEnemies(List<Enemy> enemies) {
+        List<List<String>> enemyStats = new ArrayList<>();
+        // for (Enemy enemy : enemies) {
+        // String content = enemy.getAsciiContent();
+        // System.out.println("[DEBUG] reading content");
+        // enemyStats.add(new ArrayList<>());
+        // for (String line : content.split("\n")) {
+        // enemyStats.get(enemyStats.size() - 1).add(line);
+        // }
+        // }
+
+        // for (Enemy enemy : enemies) {
+        // enemyStats.add(new ArrayList<>());
+        // for (String line : enemy.getAsciiContent().split("\n")) {
+        // enemyStats.get(enemyStats.size() - 1).add(line);
+        // }
+        // }
+        for (Enemy enemy : enemies) {
+            enemyStats.add(new ArrayList<>());
+            for (String stat : enemy.toString().split("\n")) {
+                enemyStats.get(enemyStats.size() - 1).add(stat);
+            }
+        }
+
+        for (Enemy enemy : enemies) {
+            enemy.afficher();
+        }
+        for (int line = 0; line < enemyStats.get(0).size(); line++) {
+            for (int col = 0; col < enemyStats.size(); col++) {
+                System.out.print(enemyStats.get(col).get(line) + "\t");
+            }
+            System.out.println();
+        }
+    }
+
+    /**
+     * Affiche un prompt "appuyez sur entrée pour continuer..."
+     */
+    public static void promptEnter() {
+        promptEnter("Appuyez sur entrée pour continuer...");
+    }
+
+    public static void promptEnter(String s){
+        System.out.println(s);
+        io.readString();
+    }
+
+    public static void wait(int milliseconds) {
+        try {
+            Thread.sleep(milliseconds);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 }

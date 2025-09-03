@@ -1,27 +1,44 @@
 package main.java.person;
 
-import java.lang.Math;
+import java.io.Serializable;
 
-public class Person {
+import main.java.utils.Couleur;
+import main.java.utils.Dice;
+import main.java.utils.io;
+
+public class Person implements Serializable {
     private final double LEVELUP_DAMAGE = 5.0;
     private final double LEVELUP_HEALTH = 10.0;
     private final double LEVELUP_DEFENSE = 3.0;
     private final double LEVELUP_DODGE_CHANCE = 1.0;
     private final double LEVELUP_DROP_LUCK = 0.5;
+    private final double HEAL_PERCENTAGE = 0.2;
 
-    private Stats statistique; // à changé en fonction de la classe (je sais pas que ce que t'as fais)
-    private float hpmax;
-    private float hpactuel;
+    private String name;
+    private Stats statistique;
+    private double hpmax;
+    protected double hp;
     private int niveau;
-    private float experience;
+    private double experience;
     private boolean alive = true;
+    private int healCooldown;
+    private int lastHealWave = 0;
 
-    public Person(int hpmax, int niveau, Stats statistique) {
+    public Person() {
+    }
+
+    public Person(String name, int hpmax, int niveau, Stats statistique) {
+        this.name = name;
         this.hpmax = hpmax;
-        this.hpactuel = hpmax;
+        this.hp = hpmax;
         this.niveau = niveau;
-        this.experience = 0;
+        this.experience = (niveau * (niveau + 10)) / 2;
         this.statistique = statistique;
+        this.healCooldown = 3; // Cooldown de 3 vagues avant de pouvoir se soigner à nouveau
+    }
+
+    public String getName() {
+        return name;
     }
 
     public boolean isAlive() {
@@ -32,36 +49,44 @@ public class Person {
         return statistique;
     }
 
+    public String getStatsToString() {
+        return (statistique.toString() +
+                "\nHP\t: [" + hp + "/" + hpmax + "]" +
+                "\nNiveau\t: " + niveau +
+                "\nExp\t: " + experience +
+                "\n--------------------");
+    }
+
     public void setStatistique(Stats statistique) {
         this.statistique = statistique;
     }
 
-    public float getHpmax() {
+    public double getHpmax() {
         return hpmax;
     }
 
-    public void setHpmax(float hpmax) {
+    public void setHpmax(double hpmax) {
         this.hpmax = hpmax;
     }
 
-    public float getHpactuel() {
-        return hpactuel;
+    public double getHp() {
+        return hp;
     }
 
-    public void setHpactuel(float hpactuel) {
-        this.hpactuel = hpactuel;
+    public void setHp(double hp) {
+        this.hp = hp;
     }
 
     public int getNiveau() {
-        return niveau;
+        return this.niveau;
     }
 
     public void setNiveau(int niveau) {
         this.niveau = niveau;
     }
 
-    public float getExperience() {
-        return experience;
+    public double getExperience() {
+        return this.experience;
     }
 
     /**
@@ -69,9 +94,10 @@ public class Person {
      * 
      * @param experience The amount of experience to set.
      */
-    public void setExperience(float experience) {
+    public void setExperience(double experience) {
         this.experience = experience;
         if (this.experience >= this.niveau) {
+            this.experience -= this.niveau;
             this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
                     LEVELUP_DODGE_CHANCE * this.niveau, LEVELUP_DROP_LUCK * this.niveau);
         }
@@ -92,6 +118,7 @@ public class Person {
      */
     private void levelUp(double damage, double health, double defense, double dodge_chance, double drop_luck) {
         this.statistique.levelUp(damage, health, defense, dodge_chance, drop_luck);
+        this.niveau++;
     }
 
     /**
@@ -100,7 +127,19 @@ public class Person {
      * @param target The target to attack.
      */
     public void attack(Person target) {
-        double damage = this.statistique.getDamage();
+        double damage = this.statistique.getDamage() + Dice.roll(12);
+        this.attack(target, damage);
+    }
+
+    /**
+     * Attack the specified target with a specific amount of damage.
+     * 
+     * @param target The target to attack.
+     * @param damage The amount of damage to deal.
+     */
+    public void attack(Person target, double damage) {
+        Couleur.printJaune(this.getName() + " a essayé d'infliger " + damage + " de dégâts");
+        io.wait(500);
         target.takeDamage(damage);
     }
 
@@ -109,18 +148,53 @@ public class Person {
      * 
      * @param damage The amount of damage to take.
      */
-    private void takeDamage(double damage) {
-        this.hpactuel -= Math.max(0, damage - this.statistique.getDefense());
-        if (this.hpactuel <= 0) {
+    public void takeDamage(double damage) {
+        double actualDamage = Math.max(0, damage - this.statistique.getDefense());
+        this.hp -= actualDamage;
+        if (this instanceof main.java.person.Enemy) {
+            Couleur.printVert(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+        } else {
+            Couleur.printRouge(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+        }
+        if (this.hp <= 0) {
             this.alive = false;
+            this.hp = 0;
         }
     }
 
-    public void heal(int amount) {
-        this.hpactuel += amount;
-        if (hpactuel > hpmax) {
-            hpactuel = hpmax;
+    public void kill() {
+        this.alive = false;
+    }
+
+    /**
+     * NE PAS UTILISER CE HEAL
+     * Ce heal ne prends pas en compte le cooldown
+     * 
+     * @param amount
+     */
+    public void heal() {
+        int amount = (int) (hpmax * HEAL_PERCENTAGE);
+        hp += amount;
+        if (hp > hpmax) {
+            hp = hpmax;
         }
     }
 
+    /**
+     * UTILISE CE HEAL ET PAS L'AUTRE
+     * Ce heal prends en compte le cooldown
+     * 
+     * @param currentWave
+     * @param healAmount
+     */
+    public void heal(int currentWave) {
+        if (currentWave >= lastHealWave + healCooldown) {
+            heal();
+            lastHealWave = currentWave;
+            System.out.println(getName() + " s'est soigné de " + (int) (hpmax * HEAL_PERCENTAGE) + " PV !");
+        } else {
+            System.out.println(getName() + " doit attendre " + (lastHealWave + healCooldown - currentWave)
+                    + " tours avant de se soigner à nouveau.");
+        }
+    }
 }

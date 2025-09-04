@@ -211,6 +211,12 @@ public class Game {
     private static Enemy pickEnemy(List<Enemy> enemies) {
         // Montrer la liste des ennemis et laisser l'utilisateur choisir
         System.out.println("Choisissez un ennemi:");
+        // sort enemies and remove dead ones
+        enemies = enemies.stream().filter(Enemy::isAlive).toList();
+        if (enemies.isEmpty()) {
+            System.out.println("Il n'y a plus d'ennemis vivants.");
+            return null;
+        }
         for (int i = 0; i < enemies.size(); i++) {
             System.out.println(" " + (i + 1) + ". " + enemies.get(i).smallToString());
         }

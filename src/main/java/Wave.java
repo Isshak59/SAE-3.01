@@ -82,21 +82,21 @@ public class Wave {
     }
 
     private void evolveAllStats() {
-        knightHp += (int) (knightHp * 1.2);
-        knightDmg += (int) (knightDmg * 1.2);
-        knightDef += (int) (knightDef * 1.2);
+        knightHp += (int) (knightHp + 1.2);
+        knightDmg += (int) (knightDmg + 1.2);
+        knightDef += (int) (knightDef + 1.2);
 
-        bootHp += (int) (bootHp * 1.2);
-        bootDmg += (int) (bootDmg * 1.2);
-        bootDef += (int) (bootDef * 1.2);
+        bootHp += (int) (bootHp + 1.2);
+        bootDmg += (int) (bootDmg + 1.2);
+        bootDef += (int) (bootDef + 1.2);
 
-        magicianHp += (int) (magicianHp * 1.2);
-        magicianDmg += (int) (magicianDmg * 1.2);
-        magicianDef += (int) (magicianDef * 1.2);
+        magicianHp += (int) (magicianHp + 1.2);
+        magicianDmg += (int) (magicianDmg + 1.2);
+        magicianDef += (int) (magicianDef + 1.2);
 
-        homerHp += (int) (homerHp * 1.2);
-        homerDmg += (int) (homerDmg * 1.2);
-        homerDef += (int) (homerDef * 1.2);
+        homerHp += (int) (homerHp + 1.2);
+        homerDmg += (int) (homerDmg + 1.2);
+        homerDef += (int) (homerDef + 1.2);
 
     }
 

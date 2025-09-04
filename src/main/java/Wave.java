@@ -1,6 +1,7 @@
 package main.java;
 
 import main.java.ennemies.Boot;
+import main.java.ennemies.Gerson;
 import main.java.ennemies.Homer;
 import main.java.ennemies.Knight;
 import main.java.ennemies.Magician;
@@ -33,6 +34,10 @@ public class Wave {
     private static int homerDmg = 10;
     private static int homerDef = 7;
 
+    private static int gersonHp = 50;
+    private static int gersonDmg = 15;
+    private static int gersonDef = 10;
+
     public Wave(int nombreEnnemis) {
         wave++;
 
@@ -47,7 +52,7 @@ public class Wave {
 
         for (int i = 0; i < nombreEnnemis; i++) {
             Enemy enemy;
-            int choice = (int) (Math.random() * 4);
+            int choice = (int) (Math.random() * 5);
 
             switch (choice) {
                 case 0:
@@ -62,9 +67,13 @@ public class Wave {
                     Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef, 0.1, 0.05);
                     enemy = new Magician(magicianHp, 1, s2);
                     break;
-                default:
+                case 3:
                     Stats s3 = new Stats(homerDmg, homerHp, homerDef, 0.1, 0.05);
                     enemy = new Homer(homerHp, 1, s3);
+                    break;
+                default:
+                    Stats s4 = new Stats(gersonDmg, gersonHp, gersonDef, 0.1, 0.05);
+                    enemy = new Gerson(gersonHp, 1, s4);
                     break;
             }
 

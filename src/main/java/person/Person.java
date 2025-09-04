@@ -96,7 +96,7 @@ public class Person implements Serializable {
      */
     public void setExperience(double experience) {
         this.experience = experience;
-        System.out.println("Experience set to: " + experience);
+        // System.out.println("Experience set to: " + experience);
         if (this.experience >= this.niveau) {
             this.experience -= this.niveau;
             this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,

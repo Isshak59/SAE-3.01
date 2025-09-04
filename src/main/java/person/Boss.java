@@ -31,22 +31,41 @@ public class Boss extends Person {
         this.points = points;
     }
 
-    public void setExperience(int experience) {
-        int currentLvl = this.getNiveau();
-        super.setExperience(experience);
-        while (this.getNiveau() <= this.getExperience()) {
-            if (currentLvl != this.getNiveau()) {
-                // add points when lvl up
-                points += (this.getNiveau() - currentLvl);
-                // random number between 0 and 100
+    // public void setExperience(int experience) {
+    // int currentLvl = this.getNiveau();
+    // super.setExperience(experience);
+    // while (super.getNiveau() <= super.getExperience()) {
+    // if (currentLvl != this.getNiveau()) {
+    // // add points when lvl up
+    // points += (this.getNiveau() - currentLvl);
+    // // random number between 0 and 100
+    // int randomSpellIndex = (int) (Math.random() * 100);
+    // if (randomSpellIndex < SPELL_DROP_LUCK) {
+    // // add a spell (jsp comment ca marche zbi)
+    // SpellType random_spell = SpellType.values()[(int) (Math.random() *
+    // SpellType.values().length)];
+    // spells.add(new Spell(random_spell));
+    // }
+    // }
+    // }
+    // }
+
+    public void setExperience(double experience) {
+        int currentLvl;
+        do {
+            currentLvl = super.getNiveau();
+            super.setExperience(experience);
+            if (super.getNiveau() > currentLvl) {
+                points += (super.getNiveau() - currentLvl);
                 int randomSpellIndex = (int) (Math.random() * 100);
                 if (randomSpellIndex < SPELL_DROP_LUCK) {
-                    // add a spell (jsp comment ca marche zbi)
                     SpellType random_spell = SpellType.values()[(int) (Math.random() * SpellType.values().length)];
                     spells.add(new Spell(random_spell));
+                    Couleur.printVert("Félicitations ! Vous avez appris un nouveau sort : " + random_spell.getName());
+                    io.promptEnter();
                 }
             }
-        }
+        } while (super.getExperience() >= super.getNiveau());
     }
 
     /**

@@ -96,13 +96,14 @@ public class Person implements Serializable {
      */
     public void setExperience(double experience) {
         this.experience = experience;
-        System.out.println("Experience set to: " + experience);
+        // System.out.println("Experience set to: " + experience);
         if (this.experience >= this.niveau) {
             this.experience -= this.niveau;
-            this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
-                    LEVELUP_DODGE_CHANCE * this.niveau, LEVELUP_DROP_LUCK * this.niveau);
+            this.levelUp(LEVELUP_DAMAGE + this.niveau * 2 , LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE + this.niveau * 2,
+                    LEVELUP_DODGE_CHANCE + this.niveau * 2, LEVELUP_DROP_LUCK + this.niveau * 2);
         }
     }
+    
 
     /**
      * Levels up the character by increasing their stats.
@@ -139,7 +140,7 @@ public class Person implements Serializable {
      * @param damage The amount of damage to deal.
      */
     public void attack(Person target, double damage) {
-        Couleur.printJaune(this.getName() + " a essayé d'infliger " + damage + " de dégâts");
+        io.delayedPrint("🗡️ " + this.getName() + " a essayé d'infliger " + damage + " de dégâts", 10, Couleur.JAUNE);
         io.wait(500);
         target.takeDamage(damage);
     }
@@ -153,10 +154,11 @@ public class Person implements Serializable {
         double actualDamage = Math.max(0, damage - this.statistique.getDefense());
         this.hp -= actualDamage;
         if (this instanceof main.java.person.Enemy) {
-            Couleur.printVert(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+            io.delayedPrint("🛡️ " + this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.VERT);
         } else {
-            Couleur.printRouge(this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts");
+            io.delayedPrint("❤️ " + this.getName() + " a pris " + Math.round(actualDamage) + " de dégâts", 10, Couleur.ROUGE);
         }
+        io.wait(500);
         if (this.hp <= 0) {
             this.alive = false;
             this.hp = 0;
@@ -173,7 +175,7 @@ public class Person implements Serializable {
      * 
      * @param amount
      */
-    public void heal() {
+    private void heal() {
         int amount = (int) (hpmax * HEAL_PERCENTAGE);
         hp += amount;
         if (hp > hpmax) {

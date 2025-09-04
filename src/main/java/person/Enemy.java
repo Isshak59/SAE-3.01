@@ -1,5 +1,6 @@
 package main.java.person;
 
+import main.java.utils.Couleur;
 import main.java.utils.io;
 
 public abstract class Enemy extends Person {
@@ -51,7 +52,7 @@ public abstract class Enemy extends Person {
      * Affiche l'ennemi avec son Ascii Art
      */
     public void afficher() {
-        io.printTXT(this.asciiPath);
+        io.printDelayedTXT(asciiPath);
     }
 
     public void act(int currentWave, Person target) {
@@ -60,6 +61,11 @@ public abstract class Enemy extends Person {
         } else {
             attack(target);
         }
+    }
+
+    public String smallToString() {
+        return getName() + " :\t ❤️  " + getHp() + "/" + getHpmax() + " | ⚔️  " + getStatistique().getDamage()
+                + " | 🛡️  " + getStatistique().getDefense() + " | ⭐ " + getExperience();
     }
 
 }

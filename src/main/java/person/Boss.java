@@ -11,7 +11,7 @@ public class Boss extends Person {
     // "Dodge_Chance", "Drop_Luck" };
     private final double SPELL_DROP_LUCK = 2;
 
-    private int points;
+    private int points = 1;
     private List<Spell> spells = new ArrayList<Spell>();
 
     public Boss() {
@@ -20,6 +20,7 @@ public class Boss extends Person {
 
     public Boss(String username, int hpmax, int niveau, Stats statistique) {
         super(username, hpmax, niveau, statistique);
+        super.setExperience(0);
     }
 
     public int getPoints() {
@@ -30,22 +31,41 @@ public class Boss extends Person {
         this.points = points;
     }
 
-    public void setExperience(int experience) {
-        int currentLvl = this.getNiveau();
-        super.setExperience(experience);
-        while (this.getNiveau() <= this.getExperience()) {
-            if (currentLvl != this.getNiveau()) {
-                // add points when lvl up
-                points += (this.getNiveau() - currentLvl);
-                // random number between 0 and 100
+    // public void setExperience(int experience) {
+    // int currentLvl = this.getNiveau();
+    // super.setExperience(experience);
+    // while (super.getNiveau() <= super.getExperience()) {
+    // if (currentLvl != this.getNiveau()) {
+    // // add points when lvl up
+    // points += (this.getNiveau() - currentLvl);
+    // // random number between 0 and 100
+    // int randomSpellIndex = (int) (Math.random() * 100);
+    // if (randomSpellIndex < SPELL_DROP_LUCK) {
+    // // add a spell (jsp comment ca marche zbi)
+    // SpellType random_spell = SpellType.values()[(int) (Math.random() *
+    // SpellType.values().length)];
+    // spells.add(new Spell(random_spell));
+    // }
+    // }
+    // }
+    // }
+
+    public void setExperience(double experience) {
+        int currentLvl;
+        do {
+            currentLvl = super.getNiveau();
+            super.setExperience(experience);
+            if (super.getNiveau() > currentLvl) {
+                points += (super.getNiveau() - currentLvl);
                 int randomSpellIndex = (int) (Math.random() * 100);
                 if (randomSpellIndex < SPELL_DROP_LUCK) {
-                    // add a spell (jsp comment ca marche zbi)
                     SpellType random_spell = SpellType.values()[(int) (Math.random() * SpellType.values().length)];
                     spells.add(new Spell(random_spell));
+                    Couleur.printVert("Félicitations ! Vous avez appris un nouveau sort : " + random_spell.getName());
+                    io.promptEnter();
                 }
             }
-        }
+        } while (super.getExperience() >= super.getNiveau());
     }
 
     /**
@@ -75,12 +95,6 @@ public class Boss extends Person {
                     break;
                 case "Defense":
                     getStatistique().setDefense(getStatistique().getDefense() + amount);
-                    break;
-                case "Dodge_Chance":
-                    getStatistique().setDodgeChance(getStatistique().getDodgeChance() + amount);
-                    break;
-                case "Drop_Luck":
-                    getStatistique().setDropLuck(getStatistique().getDropLuck() + amount);
                     break;
                 default:
                     throw new IllegalArgumentException("Invalid stat name: " + name);
@@ -135,33 +149,31 @@ public class Boss extends Person {
     }
 
     public void personnaliser() {
-        int niveau = this.getNiveau();
+        int niveau = this.getPoints();
         while (niveau > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");
             Couleur.printRouge("1. Dégâts (" + getStatistique().getDamage() + ")");
             Couleur.printBleu("2. Défense (" + getStatistique().getDefense() + ")");
             Couleur.printVert("3. PV (" + this.getHp() + ")");
-            Couleur.printViolet("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
-            int choix = io.readInt(List.of(1, 2, 3, 4));
+            int choix = io.readInt(List.of(1, 2, 3));
             int nbPoint;
             do {
-                System.out.print("Choisir le nombre de Point :");
+                System.out.print("Combien de points à dépenser ? ");
                 nbPoint = io.readInt(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20));
-
+                if (niveau - nbPoint < 0) {
+                    System.out.println("Vous n'avez pas assez de points !");
+                }
             } while (niveau - nbPoint < 0);
-
             niveau -= nbPoint;
-
+            this.setPoints(niveau);
             if (choix == 1) {
                 getStatistique().setDamage(getStatistique().getDamage() + nbPoint);
             } else if (choix == 2) {
                 getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
                 this.setHp(this.getHp() + nbPoint);
-            } else if (choix == 4) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint * 0.05); // +5% esquive
             } else {
                 System.out.println("Choix invalide !");
                 continue;

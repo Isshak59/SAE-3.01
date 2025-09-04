@@ -19,7 +19,8 @@ public class Main {
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
         possibilitiesList.addAll(java.util.Arrays.asList(1, 2, 3, 4, 5));
 
-        Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1, 0.5));
+        // Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1,
+        // 0.5));
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -40,22 +41,23 @@ public class Main {
                     Story.afficheStory();
                     System.out.println("\n");
                     io.promptEnter();
-                    System.out.println("Entrez votre nom :");
-                    String username = io.readString();
+                    System.out.print("Entrez votre nom : ");
+                    String username = io.readString(3);
                     io.clearTerminal();
 
-                    currentPlayer = new Boss(username, 150, 20, new Stats(4, 100, 5, 0.1, 0.5));
+                    currentPlayer = new Boss(username, 200, 1, new Stats(20, 100, 10));
                     currentPlayer.personnaliser();
+                    // System.out.println("[DEBUG] currentPlayer xp: " +
+                    // currentPlayer.getExperience());
                     Game.play(currentPlayer);
                     Game.play(currentPlayer);
-
                     io.clearTerminal();
 
                     break;
                 case 2:
                     System.out.println("Vous avez choisi de charger une partie.");
                     try {
-                        System.out.println("[DEBUG] Chargement des sauvegardes...");
+                        // System.out.println("[DEBUG] Chargement des sauvegardes...");
                         try {
                             currentPlayer = Saves.choiceSave();
                             if (currentPlayer != null) {
@@ -87,11 +89,11 @@ public class Main {
                     // On doit caster Frostbite sur un Enemy, mais testPerson2 est un Person
                     // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort
                     // directement sur HP
-                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5));
+                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5));
                     targets.add(enemyTarget);
 
                     // Lancer le sort
-                    frostbite.cast(testPerson, targets);
+                    // frostbite.cast(testPerson, targets);
                     break;
             }
 

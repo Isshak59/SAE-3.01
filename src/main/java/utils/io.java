@@ -55,9 +55,23 @@ public class io {
             String choice = in.nextLine();
             return choice;
         } catch (Exception e) {
-            System.out.println("Il y avait une erreur : " + e.getMessage());
+            System.out.println("Il y a eu une erreur : " + e.getMessage());
             return "";
         }
+    }
+
+    /**
+     * Lit une chaine de caractères depuis l'entrée standard en vérifiant qu'elle fait au moins le nombre de caractères demandé
+     * @param minLength Le nombre minimum de caractères
+     * @return La chaîne de caractères lue.
+     */
+    public static String readString(int minLength) {
+        String choice = readString();
+        while (choice.length() < minLength) {
+            System.out.println("Choix invalide! La chaîne doit faire au moins " + minLength + " caractères.");
+            choice = readString();
+        }
+        return choice;
     }
 
     /**
@@ -152,6 +166,18 @@ public class io {
         }
     }
 
+    public static void printDelayedTXT(String path) {
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String ligne;
+            while ((ligne = br.readLine()) != null) {
+                System.out.println(ligne);
+                wait(10);
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la lecture du fichier : " + e.getMessage());
+        }
+    }
+
     /**
      * renvois un fichier .txt ligne par ligne
      * 
@@ -221,7 +247,7 @@ public class io {
         }
         for (int line = 0; line < enemyStats.get(0).size(); line++) {
             for (int col = 0; col < enemyStats.size(); col++) {
-                System.out.print(enemyStats.get(col).get(line) + "\t");
+                System.out.print(enemyStats.get(col).get(line) + "\t\t");
             }
             System.out.println();
         }
@@ -231,9 +257,13 @@ public class io {
      * Affiche un prompt "appuyez sur entrée pour continuer..."
      */
     public static void promptEnter() {
-        promptEnter("Appuyez sur entrée pour continuer...");
+        promptEnter("\nAppuyez sur entrée pour continuer...");
     }
 
+    /**
+     * Affiche un prompt avec un message personnalisé
+     * @param s
+     */
     public static void promptEnter(String s){
         System.out.println(s);
         io.readString();
@@ -246,4 +276,118 @@ public class io {
             e.printStackTrace();
         }
     }
+
+    public static void delayedPrint(String message, int delay) {
+        delayedPrint(message, delay, Couleur.RESET);
+    }
+
+    public static void delayedPrint(String message, int delay, String color) {
+        if (message.length() > 0) {
+            for (int i=0; i < message.length(); i++) {
+                try {
+                    if (i < message.length()-1) {
+                        System.out.print(color + message.charAt(i) + Couleur.RESET);
+                        Thread.sleep(delay);
+                    }
+                    else {
+                        System.out.println(color + message.charAt(i) + Couleur.RESET);
+                    }
+                } catch (InterruptedException e) {
+                    System.out.println("Il y a eu une erreur : " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    /**
+     * Affiche un message ave un délai entre chaque lignes
+     * @param message Le message à afficher
+     * @param delay Le délai entre chaque ligne
+     * @param color La couleur du texte
+     */
+    public static void lineDelayedPrint(String message, int delay, String color) {
+        String[] lines = message.split("\n");
+        for (String line : lines) {
+            System.out.println(color + line + Couleur.RESET);
+            wait(delay);
+        }
+    }
+
+    /**
+     * Affiche un message avec un délai entre chaque ligne en couleur par défaut
+     * @param message Le message à afficher
+     * @param delay Le délai entre chaque ligne
+     */
+    public static void lineDelayedPrint(String message, int delay) {
+        lineDelayedPrint(message, delay, Couleur.RESET);
+    }
+
+    public static String bubbleString(String message) {
+        String bubbleStart = "" + //
+                        "            && \n" + //
+                        "            &&&& \n" + //
+                        "            && &&& \n" + //
+                        "     &&&&&&&&&   &&&";
+        String singleChar = "&";
+        int messageLength = message.length()-7; //-7 pour compenser le " &&&&& " ajouté avant et après le message
+
+        StringBuilder bubbleContent = new StringBuilder();
+        bubbleContent.append(bubbleStart);
+
+        // Le dessus de la bulle
+        for (int i = 0; i < messageLength; i++) {
+            bubbleContent.append(singleChar);
+        }
+
+        // Ligne 1
+        bubbleContent.append("\n  ");
+        bubbleContent.append(singleChar.repeat(3));
+        bubbleContent.append(" ".repeat(message.length() + 8));
+        bubbleContent.append(singleChar.repeat(3));
+
+        // Ligne 2
+        bubbleContent.append("\n ");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 12));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 3
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 14));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 4 (avec le message)
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(7));
+        bubbleContent.append(message);
+        bubbleContent.append(" ".repeat(7));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 5
+        bubbleContent.append("\n");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 14));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 6
+        bubbleContent.append("\n ");
+        bubbleContent.append(singleChar.repeat(2));
+        bubbleContent.append(" ".repeat(message.length() + 12));
+        bubbleContent.append(singleChar.repeat(2));
+
+        // Ligne 7
+        bubbleContent.append("\n  ");
+        bubbleContent.append(singleChar.repeat(3));
+        bubbleContent.append(" ".repeat(message.length() + 8));
+        bubbleContent.append(singleChar.repeat(3));
+
+        // Ligne 8
+        bubbleContent.append("\n     ");
+        bubbleContent.append(singleChar.repeat(messageLength+15));
+
+        return bubbleContent.toString();
+    }
+
 }

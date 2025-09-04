@@ -21,9 +21,9 @@ public class Game {
         io.clearTerminal();
         System.out.println("=========== Menu ===========");
         System.out.println(" 1. Se battre");
-        System.out.println(" 2. Se soigner");
-        System.out.println(" 3. Sauvegarder et quitter");
-        System.out.println(" 4. <DEMO>. choisir un ennemi");
+        // System.out.println(" 2. Se soigner");
+        System.out.println(" 2. Sauvegarder et quitter");
+        System.out.println(" 3. <DEMO>. choisir un ennemi");
         System.out.println("============================");
 
         final java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
@@ -37,12 +37,13 @@ public class Game {
             case 1:
                 combat(player, wave);
                 break;
+            // case 2:
+            // player.heal(wave.getWave());
+            // io.promptEnter("Vous avez été soigné de " + wave.getWave() + " points de vie.
+            // Continuer...");
+            // io.clearTerminal();
+            // break;
             case 2:
-                player.heal(wave.getWave());
-                io.promptEnter("Vous avez été soigné de " + wave.getWave() + " points de vie. Continuer...");
-                io.clearTerminal();
-                break;
-            case 3:
                 final long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;
                 lastSave = currentTime;
                 Saves.saveGame(currentTime, player);
@@ -50,7 +51,7 @@ public class Game {
                 io.promptEnter();
                 System.exit(0);
                 break;
-            case 4:
+            case 3:
                 io.clearTerminal();
                 System.out.println(" 1. Chevalier");
                 System.out.println(" 2. Mage");

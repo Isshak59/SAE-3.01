@@ -18,25 +18,25 @@ public class Wave {
     private int indexCourant;
     public static int wave = 0;
 
-    private static int knightHp = 60;
-    private static int knightDmg = 12;
-    private static int knightDef = 8;
+    private static int knightHp = 50;
+    private static int knightDmg = 10;
+    private static int knightDef = 10;
 
     private static int bootHp = 40;
     private static int bootDmg = 8;
     private static int bootDef = 12;
 
-    private static int magicianHp = 45;
+    private static int magicianHp = 35;
     private static int magicianDmg = 15;
     private static int magicianDef = 5;
 
-    private static int homerHp = 55;
-    private static int homerDmg = 10;
-    private static int homerDef = 7;
+    private static int homerHp = 60;
+    private static int homerDmg = 1;
+    private static int homerDef = 0;
 
     private static int gersonHp = 50;
-    private static int gersonDmg = 15;
-    private static int gersonDef = 10;
+    private static int gersonDmg = 8;
+    private static int gersonDef = 8;
 
     public Wave(int nombreEnnemis) {
         wave++;
@@ -76,6 +76,7 @@ public class Wave {
                     enemy = new Gerson(gersonHp, 1, s4);
                     break;
             }
+
             enemies.add(enemy);
         }
     }

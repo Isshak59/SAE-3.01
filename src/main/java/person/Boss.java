@@ -9,9 +9,9 @@ import main.java.utils.Couleur;;
 public class Boss extends Person {
     // private final String[] allowedStatsToAdd = { "Health", "Damage", "Defense",
     // "Dodge_Chance", "Drop_Luck" };
-    private final double SPELL_DROP_LUCK = 2;
+    private final double SPELL_DROP_LUCK = 100;
 
-    private int points;
+    private int points = 1;
     private List<Spell> spells = new ArrayList<Spell>();
 
     public Boss() {
@@ -149,7 +149,7 @@ public class Boss extends Person {
     }
 
     public void personnaliser() {
-        int niveau = this.getNiveau();
+        int niveau = this.getPoints();
         while (niveau > 0) {
             System.out.println("\nPoints restants : " + niveau);
             System.out.println("Choisis un attribut à augmenter :");

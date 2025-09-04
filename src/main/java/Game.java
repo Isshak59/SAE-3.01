@@ -39,6 +39,8 @@ public class Game {
                 break;
             case 2:
                 player.heal(wave.getWave());
+                io.promptEnter("Vous avez été soigné de " + wave.getWave() + " points de vie. Continuer...");
+                io.clearTerminal();
                 break;
             case 3:
                 final long currentTime = lastSave == 0 ? System.currentTimeMillis() : lastSave;

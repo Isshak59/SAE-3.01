@@ -72,7 +72,7 @@ public class Wave {
                     enemy = new Homer(homerHp, 1, s3);
                     break;
                 default:
-                    Stats s4 = new Stats(gersonDmg, gersonHp, gersonDef, 0.1, 0.05);
+                    Stats s4 = new Stats(gersonDmg, gersonHp, gersonDef);
                     enemy = new Gerson(gersonHp, 1, s4);
                     break;
             }

@@ -99,10 +99,11 @@ public class Person implements Serializable {
         // System.out.println("Experience set to: " + experience);
         if (this.experience >= this.niveau) {
             this.experience -= this.niveau;
-            this.levelUp(LEVELUP_DAMAGE * this.niveau, LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE * this.niveau,
-                    LEVELUP_DODGE_CHANCE * this.niveau, LEVELUP_DROP_LUCK * this.niveau);
+            this.levelUp(LEVELUP_DAMAGE + this.niveau * 2 , LEVELUP_HEALTH * this.niveau, LEVELUP_DEFENSE + this.niveau * 2,
+                    LEVELUP_DODGE_CHANCE + this.niveau * 2, LEVELUP_DROP_LUCK + this.niveau * 2);
         }
     }
+    
 
     /**
      * Levels up the character by increasing their stats.

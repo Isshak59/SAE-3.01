@@ -45,12 +45,12 @@ public class Main {
                     String username = io.readString();
                     io.clearTerminal();
 
-                    currentPlayer = new Boss(username, 150, 1, new Stats(4, 100, 5, 0.1, 0.5));
+                    currentPlayer = new Boss(username, 200, 1, new Stats(20, 100, 10));
                     currentPlayer.personnaliser();
-                    // System.out.println("[DEBUG] currentPlayer xp: " + currentPlayer.getExperience());
+                    // System.out.println("[DEBUG] currentPlayer xp: " +
+                    // currentPlayer.getExperience());
                     Game.play(currentPlayer);
                     Game.play(currentPlayer);
-
                     io.clearTerminal();
 
                     break;
@@ -89,7 +89,7 @@ public class Main {
                     // On doit caster Frostbite sur un Enemy, mais testPerson2 est un Person
                     // Pour tester, on peut créer une classe Enemy temporaire ou caster le sort
                     // directement sur HP
-                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5, 0.1, 0.5));
+                    Enemy enemyTarget = new Knight(200, 20000, new Stats(10, 100, 5));
                     targets.add(enemyTarget);
 
                     // Lancer le sort

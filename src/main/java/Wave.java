@@ -56,19 +56,19 @@ public class Wave {
 
             switch (choice) {
                 case 0:
-                    Stats s = new Stats(knightDmg, knightHp, knightDef, 0.1, 0.05);
+                    Stats s = new Stats(knightDmg, knightHp, knightDef);
                     enemy = new Knight(knightHp, 1, s);
                     break;
                 case 1:
-                    Stats s1 = new Stats(bootDmg, bootHp, bootDef, 0.1, 0.05);
+                    Stats s1 = new Stats(bootDmg, bootHp, bootDef);
                     enemy = new Boot(bootHp, 1, s1);
                     break;
                 case 2:
-                    Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef, 0.1, 0.05);
+                    Stats s2 = new Stats(magicianDmg, magicianHp, magicianDef);
                     enemy = new Magician(magicianHp, 1, s2);
                     break;
                 case 3:
-                    Stats s3 = new Stats(homerDmg, homerHp, homerDef, 0.1, 0.05);
+                    Stats s3 = new Stats(homerDmg, homerHp, homerDef);
                     enemy = new Homer(homerHp, 1, s3);
                     break;
                 default:

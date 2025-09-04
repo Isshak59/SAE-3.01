@@ -11,7 +11,7 @@ import main.java.person.Stats;
 public class testBoss {
     @Test
     public void testBossLvlUp() {
-        Boss player = new Boss("BossTest", 100, 1, new Stats(10, 50, 0, 0, 0));
+        Boss player = new Boss("BossTest", 100, 1, new Stats(10, 50, 0));
         player.setExperience(1);
         assertEquals(2, player.getNiveau());
         assertTrue(0.0 == player.getExperience());

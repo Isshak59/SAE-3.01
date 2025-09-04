@@ -23,7 +23,6 @@ public class Game {
         System.out.println(" 1. Se battre");
         System.out.println(" 2. Dépenser des points de compétence");
         System.out.println(" 3. Sauvegarder et quitter");
-        System.out.println(" 4. <DEMO>. choisir un ennemi");
         System.out.println("============================");
 
         final java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
@@ -159,8 +158,6 @@ public class Game {
         System.out.println(" 2. Utiliser de la magie");
         System.out.println(" 3. Voir mes statistiques");
         System.out.println(" 4. Voir les statistiques de l'ennemi");
-        System.out.println(" 5. <DEMO> Tuer l'ennemi");
-        System.out.println(" 6. <DEMO> Se tuer");
         System.out.println("======================");
 
         java.util.List<Integer> possibilitiesList = new java.util.ArrayList<>();
@@ -236,8 +233,6 @@ public class Game {
         System.out.println(" 2. Utiliser de la magie");
         System.out.println(" 3. Voir mes statistiques");
         System.out.println(" 4. Voir les statistiques de l'ennemi");
-        System.out.println(" 5. <DEMO> Tuer l'ennemi");
-        System.out.println(" 6. <DEMO> Se tuer");
         System.out.println("======================");
 
         List<Integer> choices = java.util.Arrays.asList(1, 2, 3, 4, 5, 6);

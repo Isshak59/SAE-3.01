@@ -162,11 +162,12 @@ public class Boss extends Person {
             do {
                 System.out.print("Combien de points à dépenser ? ");
                 nbPoint = io.readInt(List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20));
-
+                if (niveau - nbPoint < 0) {
+                    System.out.println("Vous n'avez pas assez de points !");
+                }
             } while (niveau - nbPoint < 0);
-
             niveau -= nbPoint;
-
+            this.setPoints(niveau);
             if (choix == 1) {
                 getStatistique().setDamage(getStatistique().getDamage() + nbPoint);
             } else if (choix == 2) {

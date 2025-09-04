@@ -6,18 +6,14 @@ public class Stats implements Serializable {
     private double damage;
     private double healing;
     private double defense;
-    private double dodge_chance;
-    private double drop_luck;
 
     public Stats() {
     }
 
-    public Stats(double damage, double healing, double defense, double dodge_chance, double drop_luck) {
+    public Stats(double damage, double healing, double defense) {
         this.damage = damage;
         this.healing = healing;
         this.defense = defense;
-        this.dodge_chance = dodge_chance;
-        this.drop_luck = drop_luck;
     }
 
     public double getDamage() {
@@ -32,27 +28,12 @@ public class Stats implements Serializable {
         return defense;
     }
 
-    public double getDodgeChance() {
-        return dodge_chance;
-    }
-
-    /*
-     * @Override
-     * public String toString() {
-     * return
-     * String.format("Stats{damage=%d, health=%d, defense=%d, dodge_chance=%d}",
-     * damage, health, defense, dodge_chance);
-     * }
-     */
     @Override
     public String toString() {
         return "\n--- STATISTIQUES ---" +
                 "\nDégâts       : " + (damage) +
                 "\nVie rendu    : " + (healing) +
                 "\nDéfense      : " + (defense) +
-                "\nEsquive      : " + (Math.round(dodge_chance * 100) / 10.0) + "%" + // converti en pourcentage car
-                                                                                      // c'est mieux
-                "\nChance Loot  : " + (Math.round(drop_luck * 100) / 10.0) + "%" +
                 "\n--------------------";
     }
 
@@ -62,22 +43,6 @@ public class Stats implements Serializable {
      * @return (Stats): A new Stats object with the same values as the current
      *         object.
      */
-    public Stats copy() {
-        return new Stats(damage, healing, defense, dodge_chance, drop_luck);
-    }
-
-    public void setDodgeChance(double dodge_chance) {
-        this.dodge_chance = dodge_chance;
-    }
-
-    public double getDropLuck() {
-        return drop_luck;
-    }
-
-    public void setDropLuck(double drop_luck) {
-        this.drop_luck = drop_luck;
-    }
-
     public void setDamage(double damage) {
         this.damage = damage;
     }
@@ -104,8 +69,6 @@ public class Stats implements Serializable {
         this.damage += damage;
         this.healing += health;
         this.defense += defense;
-        this.dodge_chance += dodge_chance;
-        this.drop_luck += drop_luck;
     }
 
 }

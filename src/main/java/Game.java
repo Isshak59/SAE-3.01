@@ -64,22 +64,22 @@ public class Game {
 
                 switch (enemyChoice) {
                     case 1:
-                        e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Knight(10, 0, new Stats(0, 10, 0));
                         break;
                     case 2:
-                        e = new Magician(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Magician(10, 0, new Stats(0, 10, 0));
                         break;
                     case 3:
-                        e = new Boot(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Boot(10, 0, new Stats(0, 10, 0));
                         break;
                     case 4:
-                        e = new Homer(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Homer(10, 0, new Stats(0, 10, 0));
                         break;
                     case 5:
-                        e = new Gerson(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Gerson(10, 0, new Stats(0, 10, 0));
                         break;
                     default:
-                        e = new Knight(10, 0, new Stats(0, 10, 0, 0.0, 0.0));
+                        e = new Knight(10, 0, new Stats(0, 10, 0));
                         break;
                 }
 
@@ -94,7 +94,8 @@ public class Game {
 
     static void combat(Boss player, Wave wave) {
         io.clearTerminal();
-        // Loop principale du combat: ça continue tant que la vague n'est pas terminée et que le joueur est en vie
+        // Loop principale du combat: ça continue tant que la vague n'est pas terminée
+        // et que le joueur est en vie
         while (!wave.estTerminee() && player.isAlive()) {
             List<Enemy> enemies = wave.prochainEnnemi();
             if (enemies.isEmpty()) {
@@ -107,13 +108,13 @@ public class Game {
                 enemies.get(0).afficher();
                 Couleur.printJaune("\n⚠️ Il y a " + enemies.size() + " " + enemies.get(0).getType() + "s au total.");
                 io.promptEnter("\nContinuer...");
-                
+
                 while (player.isAlive() && enemies.stream().anyMatch(Enemy::isAlive)) {
                     menuInCombatMultipleEnemies(player, enemies, wave);
                 }
             } else {
                 Enemy enemy = enemies.get(0);
-                
+
                 while (player.isAlive() && enemy.isAlive()) {
                     System.out.println("        === Combat ===");
                     enemy.afficher();
@@ -172,8 +173,8 @@ public class Game {
                 Enemy e = pickEnemy(enemies);
                 player.attack(e);
                 // for (Enemy enemy : enemies) {
-                //     System.out.println("[DEBUG]");
-                //     System.out.println(enemy);
+                // System.out.println("[DEBUG]");
+                // System.out.println(enemy);
                 // }
                 enemies.stream().filter(Enemy::isAlive).forEach(enemy -> enemy.act(wave.getWave(), player));
                 io.promptEnter();

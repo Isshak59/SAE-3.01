@@ -96,12 +96,6 @@ public class Boss extends Person {
                 case "Defense":
                     getStatistique().setDefense(getStatistique().getDefense() + amount);
                     break;
-                case "Dodge_Chance":
-                    getStatistique().setDodgeChance(getStatistique().getDodgeChance() + amount);
-                    break;
-                case "Drop_Luck":
-                    getStatistique().setDropLuck(getStatistique().getDropLuck() + amount);
-                    break;
                 default:
                     throw new IllegalArgumentException("Invalid stat name: " + name);
             }
@@ -162,9 +156,8 @@ public class Boss extends Person {
             Couleur.printRouge("1. Dégâts (" + getStatistique().getDamage() + ")");
             Couleur.printBleu("2. Défense (" + getStatistique().getDefense() + ")");
             Couleur.printVert("3. PV (" + this.getHp() + ")");
-            Couleur.printViolet("4. Esquive (" + getStatistique().getDodgeChance() + ")");
             System.out.print("Ton choix : ");
-            int choix = io.readInt(List.of(1, 2, 3, 4));
+            int choix = io.readInt(List.of(1, 2, 3));
             int nbPoint;
             do {
                 System.out.print("Combien de points à dépenser ? ");
@@ -180,8 +173,6 @@ public class Boss extends Person {
                 getStatistique().setDefense(getStatistique().getDefense() + nbPoint);
             } else if (choix == 3) {
                 this.setHp(this.getHp() + nbPoint);
-            } else if (choix == 4) {
-                getStatistique().setDodgeChance(getStatistique().getDodgeChance() + nbPoint * 0.05); // +5% esquive
             } else {
                 System.out.println("Choix invalide !");
                 continue;

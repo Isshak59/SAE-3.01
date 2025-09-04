@@ -10,6 +10,8 @@ import main.java.utils.io;
 import main.java.person.Spell;
 import main.java.person.SpellType;
 import main.java.utils.Couleur;
+import sun.misc.Signal;
+import sun.misc.SignalHandler;
 
 public class Main {
     private static Boss currentPlayer;
@@ -21,6 +23,13 @@ public class Main {
 
         // Boss testPerson = new Boss("TestBoss", 100, 1, new Stats(4, 100, 5, 0.1,
         // 0.5));
+
+        try {
+            Signal.handle(new Signal("INT"), new IgnoreHandler()); // Ignore Ctrl+C
+            Signal.handle(new Signal("TSTP"), new IgnoreHandler()); // Ignore Ctrl+Z
+        } catch (IllegalArgumentException e) {
+            System.err.println("Signal handling not supported on this platform.");
+        }
 
         while (running) {
             printMenu("ressources/image.csv");
@@ -112,4 +121,12 @@ public class Main {
         System.out.println("                      3. Quitter");
         io.printLine();
     }
+
+    static class IgnoreHandler implements SignalHandler {
+        @Override
+        public void handle(Signal sig) {
+            // Ignote Ctrl+C / Ctrl+Z
+        }
+    }
+
 }

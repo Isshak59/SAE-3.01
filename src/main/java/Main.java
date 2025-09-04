@@ -42,7 +42,7 @@ public class Main {
                     System.out.println("\n");
                     io.promptEnter();
                     System.out.print("Entrez votre nom : ");
-                    String username = io.readString();
+                    String username = io.readString(3);
                     io.clearTerminal();
 
                     currentPlayer = new Boss(username, 200, 1, new Stats(20, 100, 10));

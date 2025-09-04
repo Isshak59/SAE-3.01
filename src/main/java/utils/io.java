@@ -61,6 +61,20 @@ public class io {
     }
 
     /**
+     * Lit une chaine de caractères depuis l'entrée standard en vérifiant qu'elle fait au moins le nombre de caractères demandé
+     * @param minLength Le nombre minimum de caractères
+     * @return La chaîne de caractères lue.
+     */
+    public static String readString(int minLength) {
+        String choice = readString();
+        while (choice.length() < minLength) {
+            System.out.println("Choix invalide! La chaîne doit faire au moins " + minLength + " caractères.");
+            choice = readString();
+        }
+        return choice;
+    }
+
+    /**
      * Lit un entier.
      *
      * @return L'entier lu.

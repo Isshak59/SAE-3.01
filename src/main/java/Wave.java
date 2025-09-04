@@ -76,7 +76,6 @@ public class Wave {
                     enemy = new Gerson(gersonHp, 1, s4);
                     break;
             }
-
             enemies.add(enemy);
         }
     }
